@@ -207,6 +207,7 @@
             <span>💎 水晶: <strong id="hud-crystals" class="text-sky-300">0</strong></span>
             <span>🖼️ 景點: <strong id="hud-landmarks" class="text-emerald-300">0 / 41</strong></span>
             <span>💰 <strong id="hud-dollars" class="text-amber-300">$0</strong></span>
+            <span id="hud-daily-status" class="bg-slate-800 text-amber-200 px-2 py-0.5 rounded-md border border-amber-500/30 text-[11px]">📅 今日水晶：0 / 1 粒</span>
           </div>
         </div>
       </div>
@@ -467,10 +468,12 @@
             <div id="rep-topic-info" class="text-xs font-bold text-amber-800 mt-0.5">範疇：數與代數 | 課題：四則混合計算</div>
           </div>
           <div class="bg-sky-600 text-white px-4 py-2 rounded-xl text-center shadow">
-            <div class="text-[10px] font-bold opacity-90">獲得魔法水晶</div>
+            <div id="rep-reward-label" class="text-[10px] font-bold opacity-90">獲得魔法水晶</div>
             <div id="rep-crystals-earned" class="text-xl font-black">+1 顆 ◇</div>
           </div>
         </div>
+
+        <div id="rep-daily-quota-note" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-3 text-xs font-bold text-amber-950"></div>
 
         <div class="grid grid-cols-3 gap-3 text-center">
           <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm">
@@ -1383,7 +1386,11 @@
       playSFX('correct');
       const pad = String(parseInt(state.inputNum, 10)).padStart(2, '0');
       state.userKey = `${state.selectedClass}-${pad}`;
-      getPlayer(state.userKey);
+      const p = getPlayer(state.userKey);
+      // 自動定位到目前最新解鎖且尚未覺醒的城市
+      const unlockedCities = CITIES_DATA.filter((_, idx) => isCityUnlocked(p, idx));
+      const targetCity = unlockedCities.find(c => !p.cities[c.id].awakened) || unlockedCities[unlockedCities.length - 1] || CITIES_DATA[0];
+      state.activeCityId = targetCity.id;
       document.getElementById('confirm-modal').classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('game-view').classList.remove('hidden');
@@ -1400,10 +1407,36 @@
     }
 
     // ---------------------------------------------------------
-    // 6. 遊戲主世界與 41 景點圖鑑渲染
+    // 6. 遊戲主世界與 41 景點圖鑑渲染（含循序城市解鎖與每日限額顯示）
     // ---------------------------------------------------------
+    function getTodayDateStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function ensureDailyStats(player) {
+      const today = getTodayDateStr();
+      if (!player.dailyStats || player.dailyStats.date !== today) {
+        player.dailyStats = {
+          date: today,
+          crystalsEarned: 0,
+          extraQuestionsCount: 0,
+          extraDollarsEarned: 0
+        };
+        saveLocalDB();
+      }
+      return player.dailyStats;
+    }
+
+    function isCityUnlocked(player, cityIndex) {
+      if (cityIndex === 0) return true;
+      const prevCity = CITIES_DATA[cityIndex - 1];
+      return Boolean(player.cities[prevCity.id] && player.cities[prevCity.id].awakened);
+    }
+
     function renderGameWorld() {
       const player = getPlayer(state.userKey);
+      const daily = ensureDailyStats(player);
       document.getElementById('hud-player-id').textContent = `${player.class} 班 ${player.number} 號`;
 
       let totalCrystals = 0, unlockedLandmarksCount = 0, awakenedCitiesCount = 0, totalLandmarksAll = 0;
@@ -1421,6 +1454,16 @@
       document.getElementById('hud-landmarks').textContent = `${unlockedLandmarksCount} / ${totalLandmarksAll}`;
       document.getElementById('hud-dollars').textContent = `$${player.dollars}`;
 
+      const dailyHud = document.getElementById('hud-daily-status');
+      if (daily.crystalsEarned >= 1) {
+        const remToNext10 = 10 - (daily.extraQuestionsCount % 10);
+        dailyHud.textContent = `📅 今日水晶已滿(1/1) • 再玩 ${remToNext10} 題獲 $10`;
+        dailyHud.className = 'bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded-md border border-emerald-500/40 text-[11px]';
+      } else {
+        dailyHud.textContent = `📅 今日水晶：0 / 1 粒`;
+        dailyHud.className = 'bg-slate-800 text-amber-200 px-2 py-0.5 rounded-md border border-amber-500/30 text-[11px]';
+      }
+
       const rankEl = document.getElementById('hud-rank-title');
       if (awakenedCitiesCount >= 6) rankEl.textContent = '👑 皇家數學大魔導師';
       else if (awakenedCitiesCount >= 3) rankEl.textContent = '🌟 神州巡遊大賢者';
@@ -1428,10 +1471,29 @@
       else if (totalCrystals >= 6) rankEl.textContent = '🔮 進階魔法使';
       else rankEl.textContent = '🧭 見習魔法冒險者';
 
+      // 若目前選中城市尚未解鎖，自動切回第一個已解鎖城市
+      const activeIdx = CITIES_DATA.findIndex(c => c.id === state.activeCityId);
+      if (activeIdx === -1 || !isCityUnlocked(player, activeIdx)) {
+        state.activeCityId = CITIES_DATA[0].id;
+      }
+
       const cityBar = document.getElementById('city-selector-bar');
-      cityBar.innerHTML = CITIES_DATA.map(city => {
+      cityBar.innerHTML = CITIES_DATA.map((city, idx) => {
+        const unlocked = isCityUnlocked(player, idx);
         const active = city.id === state.activeCityId;
         const awakened = player.cities[city.id].awakened;
+        const prevCityName = idx > 0 ? CITIES_DATA[idx - 1].name : '';
+
+        if (!unlocked) {
+          return `
+            <button type="button" onclick="notifyLockedCity('${prevCityName}', '${city.name}')" class="py-2 px-2 rounded-2xl border-2 text-center relative bg-slate-900/60 text-slate-500 border-slate-700/70 opacity-75 cursor-not-allowed">
+              <span class="absolute -top-2 -right-1 text-sm">🔒</span>
+              <div class="text-[10px] opacity-70">CITY ${city.num}</div>
+              <div class="font-serif-tc text-sm sm:text-lg">${city.name}</div>
+            </button>
+          `;
+        }
+
         return `
           <button type="button" onclick="selectCityTab('${city.id}')" class="game-btn py-2 px-2 rounded-2xl border-2 text-center relative transition ${
             active 
@@ -1532,375 +1594,31 @@
     }
 
     function selectCityTab(cityId) {
+      const player = getPlayer(state.userKey);
+      const idx = CITIES_DATA.findIndex(c => c.id === cityId);
+      if (idx === -1 || !isCityUnlocked(player, idx)) return;
       playSFX('click');
       state.activeCityId = cityId;
       state.previewLandmarkIdx = 0;
       renderGameWorld();
     }
 
-    function cyclePreviewLandmark(dir) {
-      playSFX('click');
-      const city = CITIES_DATA.find(c => c.id === state.activeCityId);
-      state.previewLandmarkIdx = (state.previewLandmarkIdx + dir + city.landmarks.length) % city.landmarks.length;
-      renderGameWorld();
-    }
-
-    // ---------------------------------------------------------
-    // 7. 雙軌工作紙、降級跨級挑戰與防偏食範疇選擇器
-    // ---------------------------------------------------------
-    function openTrackModal(energyId) {
-      playSFX('click');
-      state.activeEnergyId = energyId;
-      const player = getPlayer(state.userKey);
-      const city = CITIES_DATA.find(c => c.id === state.activeCityId);
-      const energy = ENERGIES.find(e => e.id === energyId);
-      const currentCrystals = player.cities[city.id].crystals[energyId] || 0;
-
-      document.getElementById('track-quest-tag').textContent = `${city.name} • ${energy.name}能量`;
-      document.getElementById('track-crystal-status').textContent = `目前水晶：${currentCrystals} / 3 顆`;
-
-      // 預設為學生本年級 (4A -> P4, 5A -> P5)
-      state.selectedGrade = player.class === '4A' ? 'P4' : 'P5';
-      state.targetCorrectNeeded = 5;
-
-      // 檢查防偏食：若某範疇佔比過高，自動引導學生選最少練習的範疇
-      const counts = player.strandCounts || { number: 0, measure: 0, shape: 0, data: 0 };
-      const values = Object.values(counts);
-      const maxC = Math.max(...values);
-      const minC = Math.min(...values);
-      const warnBox = document.getElementById('balance-warning-box');
-      let lockedStrandId = null;
-
-      if (maxC - minC >= 2) {
-        lockedStrandId = Object.keys(counts).find(k => counts[k] === maxC);
-        const leastStrandId = Object.keys(counts).find(k => counts[k] === minC);
-        const maxName = CURRICULUM.find(s => s.strandId === lockedStrandId).strandName;
-        const leastName = CURRICULUM.find(s => s.strandId === leastStrandId).strandName;
-        warnBox.classList.remove('hidden');
-        document.getElementById('balance-warning-text').textContent = `🛡️ 均衡修煉護盾：你最近已練習多次「${maxName}」，本回合已暫時鎖定該範疇，系統推薦你挑戰「${leastName}」！`;
-        state.selectedStrandId = leastStrandId;
-      } else {
-        warnBox.classList.add('hidden');
-      }
-
-      renderGradeAndCurriculumUI(lockedStrandId);
-      document.getElementById('track-modal').classList.remove('hidden');
-    }
-
-    function closeTrackModal() {
-      playSFX('click');
-      document.getElementById('track-modal').classList.add('hidden');
-    }
-
-    function renderGradeAndCurriculumUI(lockedStrandId = null) {
-      const player = getPlayer(state.userKey);
-      const gradeOptions = player.class === '4A'
-        ? [
-            { grade: 'P4', title: '小四（本年級）', needed: 5, badge: '需答對 5 題' },
-            { grade: 'P3', title: '小三（低1年級）', needed: 8, badge: '需答對 8 題' },
-            { grade: 'P2', title: '小二（低2年級）', needed: 10, badge: '需答對 10 題' }
-          ]
-        : [
-            { grade: 'P5', title: '小五（本年級）', needed: 5, badge: '需答對 5 題' },
-            { grade: 'P4', title: '小四（低1年級）', needed: 8, badge: '需答對 8 題' },
-            { grade: 'P3', title: '小三（低2年級）', needed: 10, badge: '需答對 10 題' }
-          ];
-
-      document.getElementById('grade-selector-grid').innerHTML = gradeOptions.map(opt => {
-        const active = opt.grade === state.selectedGrade;
-        return `
-          <button type="button" onclick="selectChallengeGrade('${opt.grade}', ${opt.needed})" class="game-btn p-2.5 rounded-xl border-2 text-center transition ${
-            active ? 'bg-sky-600 text-white border-sky-300 font-black' : 'bg-white text-slate-800 border-slate-300 font-bold hover:bg-sky-50'
-          }">
-            <div class="text-xs sm:text-sm">${opt.title}</div>
-            <div class="text-[10px] mt-0.5 ${active ? 'text-sky-100' : 'text-sky-700'}">${opt.badge}</div>
-          </button>
-        `;
-      }).join('');
-
-      document.getElementById('grade-target-badge').textContent = `目標：累積答對 ${state.targetCorrectNeeded} 題`;
-      document.getElementById('star-btn-grade-tag').textContent = GRADE_INFO[state.selectedGrade].label;
-      document.getElementById('star-btn-goal-text').textContent = `累積答對 ${state.targetCorrectNeeded} 題（+1 水晶）`;
-
-      // 渲染四大數學範疇
-      document.getElementById('strand-selector-grid').innerHTML = CURRICULUM.map(strand => {
-        const isLocked = strand.strandId === lockedStrandId;
-        const active = strand.strandId === state.selectedStrandId;
-        return `
-          <button type="button" ${isLocked ? 'disabled' : `onclick="selectStrand('${strand.strandId}')"`} class="p-2.5 rounded-xl border-2 text-center transition ${
-            isLocked
-              ? 'bg-slate-200 text-slate-400 border-slate-300 cursor-not-allowed opacity-60'
-              : active
-                ? 'game-btn bg-amber-400 text-slate-950 border-amber-600 font-black'
-                : 'game-btn bg-white text-slate-800 border-slate-300 font-bold hover:bg-amber-50'
-          }">
-            <div class="text-lg">${isLocked ? '🔒' : strand.icon}</div>
-            <div class="text-xs mt-0.5">${strand.strandName}</div>
-          </button>
-        `;
-      }).join('');
-
-      // 渲染課題列表
-      const strandObj = CURRICULUM.find(s => s.strandId === state.selectedStrandId) || CURRICULUM[0];
-      const topicsList = strandObj.topics[state.selectedGrade] || [];
-      if (!topicsList.some(t => t.id === state.selectedTopicId)) {
-        state.selectedTopicId = topicsList[0].id;
-      }
-
-      document.getElementById('topic-selector-grid').innerHTML = topicsList.map(t => {
-        const active = t.id === state.selectedTopicId;
-        return `
-          <button type="button" onclick="selectTopic('${t.id}')" class="p-2.5 rounded-xl border-2 text-left transition ${
-            active ? 'bg-indigo-600 text-white border-indigo-300 font-black shadow' : 'bg-white text-slate-800 border-slate-300 font-bold hover:bg-indigo-50'
-          }">
-            <div class="text-xs sm:text-sm">${t.name}</div>
-          </button>
-        `;
-      }).join('');
-
-      const activeTopic = topicsList.find(t => t.id === state.selectedTopicId) || topicsList[0];
-      document.getElementById('pre-learning-focus').textContent = activeTopic.focus;
-      document.getElementById('pre-learning-tips').textContent = `💡 解題心法：${activeTopic.tips}`;
-    }
-
-    function selectChallengeGrade(grade, needed) {
-      playSFX('click');
-      state.selectedGrade = grade;
-      state.targetCorrectNeeded = needed;
-      renderGradeAndCurriculumUI();
-    }
-
-    function selectStrand(strandId) {
-      playSFX('click');
-      state.selectedStrandId = strandId;
-      renderGradeAndCurriculumUI();
-    }
-
-    function selectTopic(topicId) {
-      playSFX('click');
-      state.selectedTopicId = topicId;
-      renderGradeAndCurriculumUI();
-    }
-
-    // ---------------------------------------------------------
-    // 7B. 工作紙作答、適異難度、自動轉選擇題與 1.5s 防亂答
-    // ---------------------------------------------------------
-    function launchWorksheet(mode) {
-      playSFX('click');
-      state.wsMode = mode;
-      state.wsAdaptiveLevel = 2;
-      state.wsWrongCount = 0;
-      state.wsCorrectCount = 0;
-      state.wsTotalAttempts = 0;
-      state.wsSessionWeaknesses = [];
-      state.wsAnswer = '';
-
-      const strandObj = CURRICULUM.find(s => s.strandId === state.selectedStrandId);
-      const topicObj = (strandObj.topics[state.selectedGrade] || [])[0];
-      const activeTopic = strandObj.topics[state.selectedGrade].find(t => t.id === state.selectedTopicId) || topicObj;
-
-      document.getElementById('track-modal').classList.add('hidden');
-      document.getElementById('worksheet-modal').classList.remove('hidden');
-
-      if (mode === 'star') {
-        document.getElementById('ws-mode-badge').textContent = `⭐ 星級工作紙（${GRADE_INFO[state.selectedGrade].label}）`;
-        document.getElementById('ws-mode-badge').className = 'text-xs font-black bg-sky-400 text-slate-950 px-2.5 py-0.5 rounded-full';
-        document.getElementById('ws-topic-title').textContent = `${strandObj.strandName} • ${activeTopic.name}`;
-        document.getElementById('ws-star-progress-wrap').classList.remove('hidden');
-      } else {
-        const city = CITIES_DATA.find(c => c.id === state.activeCityId);
-        document.getElementById('ws-mode-badge').textContent = '🔥 超級工作紙（奧數拔尖）';
-        document.getElementById('ws-mode-badge').className = 'text-xs font-black bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-full';
-        document.getElementById('ws-topic-title').textContent = `${city.name} • 高階思維挑戰`;
-        document.getElementById('ws-star-progress-wrap').classList.add('hidden');
-      }
-
-      loadNextWorksheetQuestion();
-    }
-
-    function closeWorksheetModal() {
-      playSFX('click');
-      document.getElementById('worksheet-modal').classList.add('hidden');
-    }
-
-    function loadNextWorksheetQuestion() {
-      state.wsAnswer = '';
-      document.getElementById('ws-answer-display').textContent = '?';
-      document.getElementById('ws-feedback-box').classList.add('hidden');
-
-      const player = getPlayer(state.userKey);
-      const city = CITIES_DATA.find(c => c.id === state.activeCityId);
-
-      if (state.wsMode === 'star') {
-        const forceMC = state.wsWrongCount >= 2;
-        state.wsCurrentQ = generateDynamicQuestion(state.selectedTopicId, state.wsAdaptiveLevel, city.name, forceMC);
-
-        document.getElementById('ws-q-tag').textContent = `第 ${state.wsTotalAttempts + 1} 題（目標答對 ${state.targetCorrectNeeded} 題）`;
-        document.getElementById('ws-star-progress-label').textContent = `水晶充能進度：已答對 ${state.wsCorrectCount} / ${state.targetCorrectNeeded} 題`;
-
-        let dotsHtml = '';
-        for (let i = 1; i <= state.targetCorrectNeeded; i++) {
-          dotsHtml += `<span class="w-4 h-4 rounded-full border ${i <= state.wsCorrectCount ? 'bg-sky-400 border-white shadow' : 'bg-slate-700 border-slate-500'}"></span>`;
-        }
-        document.getElementById('ws-star-dots').innerHTML = dotsHtml;
-
-        const adaptBadge = document.getElementById('ws-adaptive-badge');
-        if (state.wsAdaptiveLevel === 1) adaptBadge.classList.remove('hidden');
-        else adaptBadge.classList.add('hidden');
-
-        const mcTag = document.getElementById('ws-mc-fallback-tag');
-        if (state.wsCurrentQ.isAutoConvertedMC) mcTag.classList.remove('hidden');
-        else mcTag.classList.add('hidden');
-      } else {
-        const superQ = SUPER_BANK[player.class][city.id];
-        state.wsCurrentQ = { ...superQ };
-        document.getElementById('ws-q-tag').textContent = '🔥 奧數終極挑戰（答對直取 3 顆水晶）';
-        document.getElementById('ws-adaptive-badge').classList.add('hidden');
-        document.getElementById('ws-mc-fallback-tag').classList.add('hidden');
-      }
-
-      document.getElementById('ws-question-text').textContent = state.wsCurrentQ.q;
-
-      const numBox = document.getElementById('ws-number-box');
-      const choiceBox = document.getElementById('ws-choice-box');
-
-      if (state.wsCurrentQ.type === 'choice') {
-        numBox.classList.add('hidden');
-        choiceBox.classList.remove('hidden');
-        choiceBox.innerHTML = state.wsCurrentQ.options.map(opt => `
-          <button type="button" onclick="submitChoiceAnswer('${opt.value}')" class="game-btn w-full bg-white hover:bg-amber-50 border-2 border-slate-300 hover:border-amber-500 rounded-2xl p-3.5 text-left flex items-center justify-between">
-            <span class="font-black text-base sm:text-lg text-slate-900">${opt.label}</span>
-            <span class="text-xs font-bold text-slate-500">${opt.sub || ''}</span>
-          </button>
-        `).join('');
-      } else {
-        choiceBox.classList.add('hidden');
-        numBox.classList.remove('hidden');
-        document.getElementById('ws-unit-display').textContent = state.wsCurrentQ.unit || '';
-      }
-
-      // 記錄題目出現時間，啟動 1.5 秒防亂答檢測
-      state.questionShownAt = Date.now();
-    }
-
-    function wsKey(ch) {
-      playSFX('click');
-      if (state.wsAnswer.length >= 10) return;
-      if (ch === '.' && state.wsAnswer.includes('.')) return;
-      if (ch === '.' && state.wsAnswer === '') state.wsAnswer = '0';
-      state.wsAnswer += ch;
-      document.getElementById('ws-answer-display').textContent = state.wsAnswer;
-    }
-
-    function wsBackspace() {
-      playSFX('click');
-      state.wsAnswer = state.wsAnswer.slice(0, -1);
-      document.getElementById('ws-answer-display').textContent = state.wsAnswer || '?';
-    }
-
-    function wsClear() {
-      playSFX('click');
-      state.wsAnswer = '';
-      document.getElementById('ws-answer-display').textContent = '?';
-    }
-
-    function checkAntiSpamSpeed() {
-      const elapsed = Date.now() - state.questionShownAt;
-      if (elapsed < 1500) {
-        triggerSpamLockdown();
-        return true;
-      }
-      return false;
-    }
-
-    function triggerSpamLockdown() {
+    function notifyLockedCity(prevCityName, targetCityName) {
       playSFX('wrong');
-      const modal = document.getElementById('spam-lock-modal');
-      const timerEl = document.getElementById('spam-lock-timer');
-      modal.classList.remove('hidden');
-
-      let sec = 10;
-      timerEl.textContent = `${sec} 秒`;
-      if (state.spamLockTimerId) clearInterval(state.spamLockTimerId);
-
-      state.spamLockTimerId = setInterval(() => {
-        sec--;
-        if (sec <= 0) {
-          clearInterval(state.spamLockTimerId);
-          state.spamLockTimerId = null;
-          modal.classList.add('hidden');
-          state.questionShownAt = Date.now();
-        } else {
-          timerEl.textContent = `${sec} 秒`;
-        }
-      }, 1000);
-    }
-
-    function submitChoiceAnswer(val) {
-      if (checkAntiSpamSpeed()) return;
-      state.wsAnswer = val;
-      evaluateWorksheetAnswer();
-    }
-
-    function submitWorksheetAnswer() {
-      if (checkAntiSpamSpeed()) return;
-      if (!state.wsAnswer) return;
-      evaluateWorksheetAnswer();
-    }
-
-    function evaluateWorksheetAnswer() {
-      const userAns = String(state.wsAnswer).trim();
-      const correctAns = String(state.wsCurrentQ.answer).trim();
-      const isCorrect = (userAns === correctAns) || (!isNaN(userAns) && !isNaN(correctAns) && Math.abs(parseFloat(userAns) - parseFloat(correctAns)) < 0.001);
-
-      state.wsTotalAttempts++;
-      const fbBox = document.getElementById('ws-feedback-box');
-      fbBox.classList.remove('hidden');
-
-      if (isCorrect) {
-        playSFX('correct');
-        state.wsCorrectCount++;
-        // 答對後逐步恢復標準難度
-        if (state.wsAdaptiveLevel === 1) state.wsAdaptiveLevel = 2;
-
-        if (state.wsMode === 'super') {
-          fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-black border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-          fbBox.textContent = '🎉 太厲害了！奧數挑戰一次通關，獲得 3 顆水晶！正在生成學習成績單...';
-          setTimeout(() => showDiagnosticReport(3), 900);
-          return;
-        }
-
-        if (state.wsCorrectCount >= state.targetCorrectNeeded) {
-          fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-black border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-          fbBox.textContent = `💎 恭喜！已累積答對 ${state.targetCorrectNeeded} 題，成功凝聚 1 顆魔法水晶！正在生成成績單...`;
-          setTimeout(() => showDiagnosticReport(1), 900);
-        } else {
-          fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-black border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-          fbBox.textContent = `✅ 答對了！（已答對 ${state.wsCorrectCount} / ${state.targetCorrectNeeded} 題）準備下一題...`;
-          setTimeout(() => loadNextWorksheetQuestion(), 850);
-        }
-      } else {
-        playSFX('wrong');
-        state.wsWrongCount++;
-        state.wsAdaptiveLevel = 1; // 適異化教學：答錯自動調降難度
-        if (state.wsCurrentQ.concept && !state.wsSessionWeaknesses.includes(state.wsCurrentQ.concept)) {
-          state.wsSessionWeaknesses.push(state.wsCurrentQ.concept);
-        }
-
-        // 絕不直接公佈答案，只給予解題方向引導，並切換下一題新題目！
-        fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-rose-100 border-rose-400 text-rose-950';
-        fbBox.innerHTML = `❌ 這題還差一點點喔！（不直接公佈答案，先記住提示：<strong>${state.wsCurrentQ.hint}</strong>）<br>🌱 系統已為你調整為基礎適異題，繼續加油！`;
-        setTimeout(() => loadNextWorksheetQuestion(), 2200);
+      const descEl = document.getElementById('stage-city-desc');
+      if (descEl) {
+        descEl.innerHTML = `<span class="text-amber-300 font-black">🔒 必須先完成並覺醒「${prevCityName}」（集齊 6 個能量印章），才可以解鎖前往「${targetCityName}」！</span>`;
       }
     }
 
     let pendingCrystalsReward = 0;
+    let pendingDollarsReward = 0;
 
-    function showDiagnosticReport(crystalsEarned) {
-      pendingCrystalsReward = crystalsEarned;
+    function showDiagnosticReport(rawCrystalsEarned) {
       document.getElementById('worksheet-modal').classList.add('hidden');
 
       const player = getPlayer(state.userKey);
+      const daily = ensureDailyStats(player);
       const city = CITIES_DATA.find(c => c.id === state.activeCityId);
       const energy = ENERGIES.find(e => e.id === state.activeEnergyId);
       const strandObj = CURRICULUM.find(s => s.strandId === state.selectedStrandId);
@@ -1911,12 +1629,51 @@
         player.strandCounts[state.selectedStrandId] = (player.strandCounts[state.selectedStrandId] || 0) + 1;
       }
 
+      // 每日水晶上限 1 粒 & 取得後每玩 10 題獲 $10 Maths Dollars 結算邏輯
+      let actualCrystals = 0;
+      let earnedDollars = 0;
+      const quotaNoteEl = document.getElementById('rep-daily-quota-note');
+      quotaNoteEl.classList.remove('hidden');
+
+      if (daily.crystalsEarned < 1) {
+        // 今日尚未領取水晶：今日最多只可得 1 粒水晶
+        actualCrystals = Math.min(1, rawCrystalsEarned);
+        daily.crystalsEarned = 1;
+        document.getElementById('rep-reward-label').textContent = '獲得今日魔法水晶';
+        document.getElementById('rep-crystals-earned').textContent = `+1 顆 ◇`;
+        quotaNoteEl.innerHTML = `💎 <strong>今日水晶配額已達成（1 / 1 粒）！</strong><br>你今日仍可繼續無限次練習，之後同一日內<strong>每累積作答滿 10 題</strong>，即可額外獲得 <strong>+$10 Maths Dollars</strong>！`;
+      } else {
+        // 今日已獲得過 1 粒水晶：累計今日額外作答題數，每滿 10 題獎 $10
+        actualCrystals = 0;
+        const prevTenBlocks = Math.floor(daily.extraQuestionsCount / 10);
+        daily.extraQuestionsCount += state.wsTotalAttempts;
+        const newTenBlocks = Math.floor(daily.extraQuestionsCount / 10);
+        const blocksGained = Math.max(0, newTenBlocks - prevTenBlocks);
+        earnedDollars = blocksGained * 10;
+        daily.extraDollarsEarned += earnedDollars;
+
+        const modProgress = daily.extraQuestionsCount % 10;
+        const leftToNext = 10 - modProgress;
+
+        document.getElementById('rep-reward-label').textContent = earnedDollars > 0 ? '達成10題額外獎勵' : '今日水晶已達上限';
+        document.getElementById('rep-crystals-earned').textContent = earnedDollars > 0 ? `+$${earnedDollars} 💰` : `0 顆 (已滿1/1)`;
+
+        if (earnedDollars > 0) {
+          quotaNoteEl.innerHTML = `💰 <strong>太棒了！</strong>今日取得水晶後已累積額外作答 <strong>${daily.extraQuestionsCount} 題</strong>，達成 10 題里程碑，獲得 <strong>+$${earnedDollars} Maths Dollars</strong>！（再答 ${leftToNext} 題可再獲 $10）`;
+        } else {
+          quotaNoteEl.innerHTML = `📅 <strong>今日已獲得 1 粒水晶（每日上限 1 粒）</strong>：本次練習共 ${state.wsTotalAttempts} 題已計入額外練習進度（目前累積 <strong>${modProgress} / 10 題</strong>，再玩 <strong>${leftToNext} 題</strong>即可獲得 $10 Maths Dollars！）。`;
+        }
+      }
+
+      pendingCrystalsReward = actualCrystals;
+      pendingDollarsReward = earnedDollars;
+      saveLocalDB();
+
       const acc = Math.round((state.wsCorrectCount / Math.max(1, state.wsTotalAttempts)) * 100);
       document.getElementById('rep-student-info').textContent = `${player.class} 班 ${player.number} 號 • ${city.name}（${energy.name}能量）`;
       document.getElementById('rep-topic-info').textContent = state.wsMode === 'star'
         ? `挑戰年級：${GRADE_INFO[state.selectedGrade].label} | 範疇：${strandObj.strandName} | 課題：${topicObj.name}`
         : `模式：超級工作紙（高階奧數拔尖挑戰）`;
-      document.getElementById('rep-crystals-earned').textContent = `+${crystalsEarned} 顆 ◇`;
       document.getElementById('rep-total-attempts').textContent = `${state.wsTotalAttempts} 題`;
       document.getElementById('rep-correct-count').textContent = `${state.wsCorrectCount} 題`;
       document.getElementById('rep-accuracy').textContent = `${acc}%`;
@@ -1950,7 +1707,8 @@
         totalAttempts: state.wsTotalAttempts,
         correctCount: state.wsCorrectCount,
         weaknesses: weaknessSummaryText,
-        crystalsEarned
+        crystalsEarned: actualCrystals,
+        extraDollarsEarned: earnedDollars
       });
 
       document.getElementById('report-modal').classList.remove('hidden');
@@ -1959,20 +1717,26 @@
     function closeReportAndCollect() {
       playSFX('correct');
       document.getElementById('report-modal').classList.add('hidden');
-      grantCrystals(pendingCrystalsReward);
+      grantRewards(pendingCrystalsReward, pendingDollarsReward);
       pendingCrystalsReward = 0;
+      pendingDollarsReward = 0;
     }
 
     // ---------------------------------------------------------
-    // 7C. 水晶頒發與城市覺醒判定
+    // 7C. 水晶、額外 Maths Dollars 頒發與城市覺醒判定
     // ---------------------------------------------------------
-    function grantCrystals(amount) {
+    function grantRewards(crystalAmount, dollarAmount) {
       const player = getPlayer(state.userKey);
       const cityId = state.activeCityId;
       const energyId = state.activeEnergyId;
       const cProg = player.cities[cityId];
 
-      cProg.crystals[energyId] = Math.min(3, (cProg.crystals[energyId] || 0) + amount);
+      if (crystalAmount > 0) {
+        cProg.crystals[energyId] = Math.min(3, (cProg.crystals[energyId] || 0) + crystalAmount);
+      }
+      if (dollarAmount > 0) {
+        player.dollars = (player.dollars || 0) + dollarAmount;
+      }
 
       const allSixDone = ENERGIES.every(e => (cProg.crystals[e.id] || 0) >= 3);
       let newlyAwakened = false;
@@ -1989,7 +1753,11 @@
       if (newlyAwakened) {
         playSFX('victory');
         const city = CITIES_DATA.find(c => c.id === cityId);
-        document.getElementById('awaken-title').textContent = `${city.name} • 城市覺醒！`;
+        const cityIdx = CITIES_DATA.findIndex(c => c.id === cityId);
+        const nextCity = CITIES_DATA[cityIdx + 1];
+        document.getElementById('awaken-title').textContent = nextCity
+          ? `${city.name}覺醒！已解鎖「${nextCity.name}」`
+          : `${city.name} • 全部六城大覺醒！`;
         document.getElementById('awaken-modal').classList.remove('hidden');
       }
     }
@@ -2243,6 +2011,7 @@
       });
       if (!state.db[userKey].strandCounts) state.db[userKey].strandCounts = { number: 0, measure: 0, shape: 0, data: 0 };
       if (!state.db[userKey].logs) state.db[userKey].logs = [];
+      ensureDailyStats(state.db[userKey]);
       return state.db[userKey];
     }
 
