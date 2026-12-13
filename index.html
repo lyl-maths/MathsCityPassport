@@ -116,10 +116,15 @@
   <!-- ========================================================= -->
   <div id="login-view" class="flex-1 flex items-center justify-center p-3 sm:p-6">
     <div class="game-panel rounded-3xl max-w-4xl w-full p-4 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-center relative overflow-hidden">
-      <!-- 右上角教師控制台隱蔽入口（需輸入教師密碼 257626） -->
-      <button type="button" onclick="openTeacherModal()" title="教師管理入口" class="absolute top-2.5 right-2.5 z-10 text-[11px] font-bold bg-slate-900/20 hover:bg-slate-800 text-slate-600 hover:text-amber-300 px-2.5 py-1 rounded-full transition">
-        🔒 管理
-      </button>
+      <!-- 右上角規則說明與教師控制台隱蔽入口 -->
+      <div class="absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
+        <button type="button" onclick="openRulesModal()" title="查看遊戲規則" class="text-[11px] font-black bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-400 px-2.5 py-1 rounded-full transition shadow-sm">
+          📜 遊戲規則
+        </button>
+        <button type="button" onclick="openTeacherModal()" title="教師管理入口" class="text-[11px] font-bold bg-slate-900/20 hover:bg-slate-800 text-slate-600 hover:text-amber-300 px-2.5 py-1 rounded-full transition">
+          🔒 管理
+        </button>
+      </div>
 
       <!-- 左側：數學魔法護照封面海報 (images/image_00.jpg) -->
       <div class="md:col-span-5 flex flex-col items-center text-center">
@@ -213,6 +218,9 @@
       </div>
 
       <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button type="button" onclick="openRulesModal()" class="game-btn bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-black px-3 py-2 rounded-xl border border-amber-400 flex items-center gap-1">
+          📜 遊戲規則
+        </button>
         <button type="button" onclick="openLeaderboardModal()" class="game-btn game-btn-gold text-xs font-black px-3 py-2 rounded-xl flex items-center gap-1">
           🏆 排行榜與進步
         </button>
@@ -622,6 +630,87 @@
       <button type="button" onclick="closeAwakenModal()" class="game-btn game-btn-gold w-full py-3.5 rounded-2xl font-black text-base">
         太棒了！繼續冒險 ✨
       </button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 7A. 魔法冒險指南與遊戲規則專頁彈窗                        -->
+  <!-- ========================================================= -->
+  <div id="rules-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-[60] flex items-center justify-center p-3 sm:p-5">
+    <div class="game-panel rounded-3xl max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden">
+      <!-- 頂部標題欄 -->
+      <div class="bg-slate-900 text-white px-5 sm:px-6 py-4 flex items-center justify-between border-b-2 border-amber-500">
+        <div>
+          <span class="text-[11px] font-black text-amber-400 tracking-widest uppercase">ADVENTURE HANDBOOK & RULES</span>
+          <h3 class="font-serif-tc text-xl sm:text-2xl font-black text-white">📜 魔法冒險指南與遊戲規則</h3>
+        </div>
+        <button type="button" onclick="closeRulesModal()" class="w-9 h-9 rounded-full bg-slate-700 hover:bg-rose-600 text-white font-black flex items-center justify-center">✕</button>
+      </div>
+
+      <!-- 規則內容滾動區 -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 text-slate-800">
+        <!-- 規則 1：核心任務與城市覺醒 -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-2xl">🗺️</span>
+            <h4 class="font-serif-tc text-base sm:text-lg font-black text-amber-950">1. 六大城市巡遊與「城市覺醒」</h4>
+          </div>
+          <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 font-medium list-disc pl-5 leading-relaxed">
+            <li>旅程共有 <strong class="text-amber-800">6 大城市</strong>（香港 ➔ 成都 ➔ 重慶 ➔ 西安 ➔ 敦煌 ➔ 北京），必須<strong class="text-indigo-700">按順序完成並覺醒上一個城市</strong>，才能解鎖前往下一個城市！</li>
+            <li>每個城市均有 <strong class="text-amber-800">6 枚能量印章</strong>（勇氣、成長、智慧、突破、堅持、星耀），每枚印章需集齊 <strong class="text-sky-700">3 顆魔法水晶</strong> 即可點亮。</li>
+            <li>當點亮全部 6 枚能量印章後，該城市即會<strong class="text-emerald-700">「👑 城市覺醒」</strong>，自動解鎖該城全部高清彩色景點明信片，並額外獲頒 <strong class="text-amber-700">💰 +$500 Maths Dollars</strong>！</li>
+          </ul>
+        </div>
+
+        <!-- 規則 2：雙軌工作紙與年級挑戰 -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-sky-300 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-2xl">📝</span>
+            <h4 class="font-serif-tc text-base sm:text-lg font-black text-sky-950">2. 雙軌工作紙與自選年級制度</h4>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="bg-sky-50 p-3 rounded-xl border border-sky-200">
+              <div class="font-black text-sky-900 mb-1">⭐ 星級工作紙（補底鞏固）</div>
+              <p class="text-slate-700 leading-relaxed">可自由選擇本年級或低一至兩年級的題目（4A 班可選小二至小四；5A 班可選小三至小五）。累積答對指定題數即可獲得水晶！</p>
+            </div>
+            <div class="bg-amber-50 p-3 rounded-xl border border-amber-200">
+              <div class="font-black text-amber-900 mb-1">🔥 超級工作紙（拔尖奧數）</div>
+              <p class="text-slate-700 leading-relaxed">高階數學思維挑戰題，考驗邏輯與策略運用，完成後可獲得水晶獎勵，助你更快點亮能量印章！</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 規則 3：每日水晶限額與額外獎勵 -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-emerald-300 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-2xl">💎</span>
+            <h4 class="font-serif-tc text-base sm:text-lg font-black text-emerald-950">3. 每日水晶上限與額外 $10 獎勵機制</h4>
+          </div>
+          <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 font-medium list-disc pl-5 leading-relaxed">
+            <li><strong class="text-sky-700">每日水晶上限 1 粒：</strong>為鼓勵每天持之以恆溫習，每位同學每日最多可獲得 <strong class="text-sky-700">1 粒魔法水晶</strong>（翌日自動重置配額）。</li>
+            <li><strong class="text-emerald-700">額外練習獎賞：</strong>當日領取 1 粒水晶後，仍可繼續無限次練習！同一日內<strong>每累積作答滿 10 題</strong>，即可額外獲得 <strong class="text-amber-700">💰 +$10 Maths Dollars</strong>（無上限）。</li>
+          </ul>
+        </div>
+
+        <!-- 規則 4：魔法護盾（防亂答冷卻）與草稿工具 -->
+        <div class="bg-white rounded-2xl p-4 border-2 border-rose-300 shadow-sm">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="text-2xl">🛡️</span>
+            <h4 class="font-serif-tc text-base sm:text-lg font-black text-rose-950">4. 細心作答守則與魔法工具</h4>
+          </div>
+          <ul class="text-xs sm:text-sm space-y-1.5 text-slate-700 font-medium list-disc pl-5 leading-relaxed">
+            <li><strong class="text-rose-700">防亂答冷卻鎖定：</strong>若在題目出現後 <strong>1.5 秒內</strong> 倉促提交答案，系統會啟動魔法護盾並<strong>鎖定 10 秒</strong>，提醒你靜心審題與計算。</li>
+            <li><strong class="text-indigo-700">善用魔法草稿紙：</strong>作答時可隨時點擊右上角「✏️ 魔法草稿紙」，使用手指或觸控筆列寫直式與算式！</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 底部確認按鈕 -->
+      <div class="p-4 bg-amber-50 border-t-2 border-amber-300">
+        <button type="button" onclick="closeRulesModal()" class="game-btn game-btn-gold w-full py-3 rounded-2xl font-black text-base">
+          我明白規則了！開始冒險 ✨
+        </button>
+      </div>
     </div>
   </div>
 
@@ -1765,6 +1854,16 @@
     function closeAwakenModal() {
       playSFX('click');
       document.getElementById('awaken-modal').classList.add('hidden');
+    }
+
+    function openRulesModal() {
+      playSFX('click');
+      document.getElementById('rules-modal').classList.remove('hidden');
+    }
+
+    function closeRulesModal() {
+      playSFX('click');
+      document.getElementById('rules-modal').classList.add('hidden');
     }
 
     // ---------------------------------------------------------
