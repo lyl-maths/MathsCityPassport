@@ -7,15 +7,13 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script>
-    // 提前定義在 <head>，確保 HTML 頂部圖片載入觸發 onerror 時立即可用
+    // 任務令圖片載入備援 (images/image_000.jpeg)
     window.handleMissionImgError = function(imgEl) {
       const fallbacks = [
-        'images/image_000.jpeg',
-        'image_000.jpg',
+        'image_000.jpeg',
         'images/image_000.jpg',
-        'image_000.png',
-        'images/image_000.png',
-        'images/image_00.jpg'
+        'image_000.jpg',
+        'images/image_000.png'
       ];
       const step = parseInt(imgEl.dataset.fbStep || '0', 10);
       if (step < fallbacks.length) {
@@ -24,6 +22,24 @@
       } else {
         imgEl.onerror = null;
         imgEl.src = 'https://placehold.co/600x900/FDF8EE/B45309?text=Professor+%CF%80+%E7%9A%84%E4%BB%BB%E5%8B%99%E4%BB%A4';
+      }
+    };
+
+    // Passport Cover 圖片載入備援 (images/image_00.jpg)
+    window.handlePassportImgError = function(imgEl) {
+      const fallbacks = [
+        'image_00.jpg',
+        'images/image_00.jpeg',
+        'images/image_00.png',
+        'image_00.png'
+      ];
+      const step = parseInt(imgEl.dataset.fbStep || '0', 10);
+      if (step < fallbacks.length) {
+        imgEl.dataset.fbStep = String(step + 1);
+        imgEl.src = fallbacks[step];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = 'https://placehold.co/600x800/0F172A/FBBF24?text=MAGIC+PASSPORT';
       }
     };
   </script>
@@ -133,20 +149,18 @@
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- ========================================================= -->
-  <!-- 0. 開場全螢幕「Professor π 的任務令」(INTRO SPLASH VIEW)   -->
+  <!-- 0. 開場全螢幕「Professor π 的任務令」(images/image_000.jpeg) -->
   <!-- ========================================================= -->
   <div id="intro-view" class="flex-1 flex items-center justify-center p-3 sm:p-6">
     <div class="game-panel rounded-3xl max-w-5xl w-full p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center relative overflow-hidden">
-      <!-- 左側：整張「Professor π 的任務令」大圖展示 (image_000) -->
       <div class="lg:col-span-6 flex flex-col items-center">
         <div class="w-full max-w-[360px] sm:max-w-[400px] rounded-2xl overflow-hidden border-4 border-amber-500 shadow-2xl bg-amber-50">
-          <img id="intro-mission-img" src="image_000.jpeg" alt="Professor π 的任務令"
+          <img id="intro-mission-img" src="images/image_000.jpeg" alt="Professor π 的任務令"
                onerror="handleMissionImgError(this)"
                class="w-full h-auto block animate-float">
         </div>
       </div>
 
-      <!-- 右側：任務令重點與通關守則簡介 -->
       <div class="lg:col-span-6 flex flex-col justify-between space-y-4">
         <div class="bg-white/95 rounded-2xl p-4 sm:p-6 border-2 border-amber-300 shadow-inner space-y-3">
           <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-200 pb-2.5">
@@ -186,11 +200,10 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 1. 登入畫面 (LOGIN VIEW - 封面 image_00 + 班別學號小鍵盤)  -->
+  <!-- 1. 登入畫面 (LOGIN VIEW - 只顯示 Passport Cover image_00)   -->
   <!-- ========================================================= -->
   <div id="login-view" class="hidden flex-1 flex items-center justify-center p-3 sm:p-6">
     <div class="game-panel rounded-3xl max-w-4xl w-full p-4 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-center relative overflow-hidden">
-      <!-- 右上角規則說明與教師控制台隱蔽入口 -->
       <div class="absolute top-2.5 right-2.5 z-10 flex items-center gap-1.5">
         <button type="button" onclick="backToIntroMission()" title="重看 Professor π 的任務令" class="text-[11px] font-black bg-indigo-100 hover:bg-indigo-200 text-indigo-900 border border-indigo-400 px-2.5 py-1 rounded-full transition shadow-sm">
           🦉 重看任務令
@@ -203,21 +216,15 @@
         </button>
       </div>
 
-      <!-- 左側：數學魔法護照封面 / Professor π 任務令切換預覽 -->
       <div class="md:col-span-5 flex flex-col items-center text-center">
-        <div class="w-full max-w-[300px] sm:max-w-[330px] aspect-[3/4] rounded-2xl overflow-hidden border-4 border-amber-500 shadow-2xl bg-slate-900 relative">
-          <img id="login-cover-img" src="image_000.jpeg" alt="Professor π 的任務令" 
-               onerror="handleMissionImgError(this)"
+        <div class="w-full max-w-[300px] sm:max-w-[330px] aspect-[3/4] rounded-2xl overflow-hidden border-4 border-amber-500 shadow-2xl bg-slate-900">
+          <img id="login-passport-img" src="images/image_00.jpg" alt="數學魔法護照封面 Passport Cover" 
+               onerror="handlePassportImgError(this)"
                class="w-full h-full object-cover animate-float">
-          <div class="absolute bottom-2 inset-x-2 flex justify-center gap-1.5 bg-slate-950/75 backdrop-blur-xs p-1 rounded-xl border border-amber-500/40">
-            <button type="button" id="btn-preview-mission" onclick="switchLoginCover('mission')" class="flex-1 text-[11px] font-black py-1 px-2 rounded-lg bg-amber-400 text-slate-950 transition">📜 任務令</button>
-            <button type="button" id="btn-preview-passport" onclick="switchLoginCover('passport')" class="flex-1 text-[11px] font-bold py-1 px-2 rounded-lg text-amber-200 hover:bg-white/10 transition">📘 護照封面</button>
-          </div>
         </div>
-        <p class="text-xs text-amber-950 font-black mt-3">選擇班別並輸入學號，開啟 6 大城市 • 41 景點解鎖之旅！</p>
+        <p class="text-xs text-amber-950 font-black mt-3">選擇班別並輸入學號，開啟你的專屬數學魔法護照！</p>
       </div>
 
-      <!-- 右側：班別與小鍵盤登入 -->
       <div class="md:col-span-7 bg-white/90 rounded-2xl p-4 sm:p-6 border-2 border-amber-300 shadow-inner">
         <div class="mb-3 border-b border-amber-200 pb-2.5">
           <span class="text-[10px] font-black tracking-widest text-amber-600 uppercase">PROFESSOR π • MAGIC ACADEMY</span>
@@ -280,7 +287,6 @@
   <!-- 3. 主遊戲冒險世界 (MAIN RPG ADVENTURE VIEW)               -->
   <!-- ========================================================= -->
   <div id="game-view" class="hidden flex-1 flex flex-col max-w-6xl w-full mx-auto p-2.5 sm:p-5 gap-3 sm:gap-4">
-    <!-- 頂部 RPG 狀態欄 (HUD) -->
     <header class="bg-slate-900/95 text-white rounded-2xl px-3.5 sm:px-5 py-2.5 sm:py-3 border-2 border-amber-500/70 shadow-xl flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black text-lg shadow">π</div>
@@ -318,10 +324,8 @@
       </div>
     </header>
 
-    <!-- 六大城市分頁選擇器 -->
     <div id="city-selector-bar" class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-2.5"></div>
 
-    <!-- 常駐通關守則速覽橫幅（點都睇得到，點擊可展開完整任務令與規則） -->
     <div onclick="openRulesModal()" class="cursor-pointer bg-gradient-to-r from-amber-950 via-slate-900 to-amber-950 hover:from-amber-900 hover:to-amber-900 text-amber-100 rounded-2xl px-3.5 sm:px-5 py-2.5 border-2 border-amber-500/80 shadow-lg flex flex-wrap items-center justify-between gap-2 transition">
       <div class="flex items-center gap-2 flex-wrap text-xs sm:text-sm">
         <span class="bg-amber-400 text-slate-950 font-black px-2.5 py-0.5 rounded-full text-[11px] shrink-0">📜 通關守則</span>
@@ -334,9 +338,7 @@
       <span class="text-[11px] font-black text-amber-300 underline shrink-0">查看任務令與完整守則 ▶</span>
     </div>
 
-    <!-- 城市舞台主面板 -->
     <main class="game-panel rounded-3xl p-3.5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 flex-1">
-      <!-- 左側：景點明信片輪播預覽 -->
       <div class="lg:col-span-5 flex flex-col justify-between bg-slate-900 rounded-2xl p-3.5 text-white border-2 border-amber-500 shadow-lg">
         <div>
           <div class="flex items-center justify-between mb-2">
@@ -373,7 +375,6 @@
         </div>
       </div>
 
-      <!-- 右側：六大能量修煉任務卡 -->
       <div class="lg:col-span-7 flex flex-col">
         <div class="flex items-center justify-between mb-2.5">
           <h3 class="font-serif-tc text-base sm:text-lg font-black text-amber-950">✨ 點選能量徽章開始修煉（集滿 3 顆水晶點亮印章）</h3>
@@ -400,12 +401,10 @@
       </div>
 
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
-        <!-- 防偏食均衡護盾提示 -->
         <div id="balance-warning-box" class="hidden bg-amber-100 border-2 border-amber-500 rounded-2xl p-3 text-xs font-bold text-amber-950">
           <span id="balance-warning-text"></span>
         </div>
 
-        <!-- 步驟一：選擇挑戰年級 -->
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <span class="text-xs font-black text-amber-950">1️⃣ 選擇挑戰年級程度（支援低年級重溫補強）</span>
@@ -414,25 +413,21 @@
           <div id="grade-selector-grid" class="grid grid-cols-3 gap-2"></div>
         </div>
 
-        <!-- 步驟二：選擇數學範疇 -->
         <div>
           <div class="text-xs font-black text-amber-950 mb-1.5">2️⃣ 選擇數學學習範疇</div>
           <div id="strand-selector-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
-        <!-- 步驟三：選擇具體課題 -->
         <div>
           <div class="text-xs font-black text-amber-950 mb-1.5">3️⃣ 選擇修煉課題</div>
           <div id="topic-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
         </div>
 
-        <!-- 課前魔法心法預習卡 -->
         <div class="bg-indigo-50 border-2 border-indigo-300 rounded-2xl p-3.5 text-xs">
           <div class="font-black text-indigo-950 mb-1">📖 學習重點：<span id="pre-learning-focus" class="font-medium text-slate-700"></span></div>
           <div id="pre-learning-tips" class="font-bold text-indigo-800"></div>
         </div>
 
-        <!-- 步驟四：啟動星級或超級工作紙 -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <button type="button" onclick="launchWorksheet('star')" class="game-btn bg-gradient-to-b from-sky-400 to-sky-600 text-white border-2 border-sky-200 rounded-2xl p-3.5 text-left">
             <div class="flex items-center justify-between mb-1">
@@ -455,7 +450,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 5. 工作紙答題與魔法草稿紙彈窗 (WORKSHEET MODAL)           -->
+  <!-- 5. 工作紙答題、雙語切換與題目/提示朗讀彈窗 (WORKSHEET MODAL) -->
   <!-- ========================================================= -->
   <div id="worksheet-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4">
     <div class="game-panel rounded-3xl max-w-5xl w-full max-h-[94dvh] flex flex-col overflow-hidden">
@@ -471,7 +466,13 @@
           <h3 id="ws-topic-title" class="font-serif-tc text-sm sm:text-base font-black text-white mt-1">數與代數 • 四則混合運算</h3>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <!-- 題目語言切換器（中文 / English） -->
+          <div class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-600">
+            <button type="button" id="btn-lang-zh" onclick="setQuestionLang('zh')" class="px-2.5 py-1 rounded-lg text-xs font-black bg-amber-400 text-slate-950 transition">中文</button>
+            <button type="button" id="btn-lang-en" onclick="setQuestionLang('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">English</button>
+          </div>
+
           <button type="button" id="ws-step-hint-btn" onclick="openStepHintPanel()" class="hidden game-btn bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black px-3 py-1.5 rounded-xl border border-indigo-300">
             🧭 逐步引導提示
           </button>
@@ -505,9 +506,36 @@
             </div>
           </div>
 
-          <!-- 題目顯示區 -->
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-amber-300 shadow-inner">
+          <!-- 題目顯示區（含語速調節、只讀題目與提示的朗讀按鈕） -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-amber-300 shadow-inner space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-100 pb-2">
+              <span id="ws-lang-indicator" class="text-[11px] font-black text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+                🇭🇰 中文題目模式
+              </span>
+              <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                <!-- 語速調節控制 -->
+                <div class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-300" title="調節朗讀語速">
+                  <span class="text-[11px] font-black text-slate-600 px-1.5">🐢 語速</span>
+                  <button type="button" id="btn-rate-slow" onclick="setSpeechRate(0.7, 'slow')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white transition">慢</button>
+                  <button type="button" id="btn-rate-normal" onclick="setSpeechRate(1.0, 'normal')" class="px-2 py-1 rounded-lg text-[11px] font-black bg-amber-400 text-slate-950 shadow-xs transition">正常</button>
+                  <button type="button" id="btn-rate-fast" onclick="setSpeechRate(1.25, 'fast')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white transition">快</button>
+                </div>
+
+                <button type="button" id="btn-read-question" onclick="speakOnlyQuestion()" class="game-btn bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-400 text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1">
+                  🔊 朗讀題目
+                </button>
+                <button type="button" id="btn-read-hint" onclick="speakOnlyHint()" class="game-btn bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 text-xs font-black px-3 py-1.5 rounded-xl flex items-center gap-1">
+                  💡 朗讀提示
+                </button>
+              </div>
+            </div>
+
             <p id="ws-question-text" class="text-base sm:text-xl font-black text-slate-900 leading-relaxed"></p>
+
+            <!-- 提示文字顯示框（點擊朗讀提示時同步顯示，只包含提示） -->
+            <div id="ws-hint-display-box" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold text-amber-950">
+              💡 <span id="ws-hint-display-text"></span>
+            </div>
           </div>
 
           <!-- 回饋提示區 -->
@@ -643,10 +671,9 @@
       </div>
 
       <div class="p-4 sm:p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-start text-slate-800">
-        <!-- 左側：Professor π 的任務令卷軸圖片 (image_000) -->
         <div class="lg:col-span-5 flex flex-col items-center">
           <div class="w-full max-w-[340px] rounded-2xl overflow-hidden border-4 border-amber-500 shadow-2xl bg-amber-50">
-            <img src="image_000.jpeg" alt="Professor π 的任務令"
+            <img src="images/image_000.jpeg" alt="Professor π 的任務令"
                  onerror="handleMissionImgError(this)"
                  class="w-full h-auto block">
           </div>
@@ -655,7 +682,6 @@
           </div>
         </div>
 
-        <!-- 右側：四大通關守則 -->
         <div class="lg:col-span-7 space-y-3.5">
           <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-amber-300 shadow-sm">
             <div class="flex items-center gap-2 mb-1.5">
@@ -709,8 +735,8 @@
       </div>
 
       <div class="p-3.5 sm:p-4 bg-amber-50 border-t-2 border-amber-300">
-        <button type="button" id="rules-modal-confirm-btn" onclick="closeRulesModal()" class="game-btn game-btn-gold w-full py-3.5 rounded-2xl font-black text-base sm:text-lg">
-          ⚔️ 我已閱讀任務令與通關守則，開始冒險！ ✨
+        <button type="button" onclick="closeRulesModal()" class="game-btn game-btn-gold w-full py-3.5 rounded-2xl font-black text-base sm:text-lg">
+          ⚔️ 我已閱讀任務令與通關守則，返回冒險！ ✨
         </button>
       </div>
     </div>
@@ -928,7 +954,6 @@
           </div>
         </div>
 
-        <!-- 全班高頻錯題熱點分析面板 -->
         <div class="bg-rose-50/90 border-2 border-rose-200 rounded-2xl p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
@@ -964,11 +989,11 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT 完整遊戲邏輯與互動引擎                         -->
+  <!-- JAVASCRIPT 完整遊戲邏輯、雙語題庫與語音朗讀引擎             -->
   <!-- ========================================================= -->
   <script>
     // ---------------------------------------------------------
-    // 1. Web Audio API 遊戲音效合成器
+    // 1. Web Audio API 遊戲音效 & Web Speech API 朗讀引擎 (含語速)
     // ---------------------------------------------------------
     let audioCtx = null;
     function playSFX(type) {
@@ -1016,6 +1041,84 @@
       } catch (e) {}
     }
 
+    function stopSpeech() {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
+    }
+
+    function setSpeechRate(rateVal, modeKey) {
+      playSFX('click');
+      stopSpeech();
+      state.speechRate = rateVal;
+      ['slow', 'normal', 'fast'].forEach(k => {
+        const btn = document.getElementById(`btn-rate-${k}`);
+        if (!btn) return;
+        if (k === modeKey) {
+          btn.className = 'px-2 py-1 rounded-lg text-[11px] font-black bg-amber-400 text-slate-950 shadow-xs transition';
+        } else {
+          btn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white transition';
+        }
+      });
+    }
+
+    function speakText(text, lang) {
+      if (!('speechSynthesis' in window)) return;
+      stopSpeech();
+      const cleanText = String(text || '')
+        .replace(/【|】/g, ' ')
+        .replace(/×/g, lang === 'en' ? ' times ' : ' 乘 ')
+        .replace(/÷/g, lang === 'en' ? ' divided by ' : ' 除以 ')
+        .replace(/=/g, lang === 'en' ? ' equals ' : ' 等於 ')
+        .trim();
+      if (!cleanText) return;
+
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const voices = window.speechSynthesis.getVoices();
+      const rateMultiplier = state.speechRate || 1.0;
+
+      if (lang === 'en') {
+        utter.lang = 'en-GB';
+        const enVoice = voices.find(v => /en-GB|en-US|en/i.test(v.lang));
+        if (enVoice) utter.voice = enVoice;
+        utter.rate = Number((0.92 * rateMultiplier).toFixed(2));
+      } else {
+        utter.lang = 'zh-HK';
+        const hkVoice = voices.find(v => /zh-HK|yue/i.test(v.lang)) || voices.find(v => /zh-TW|zh/i.test(v.lang));
+        if (hkVoice) utter.voice = hkVoice;
+        utter.rate = Number((0.95 * rateMultiplier).toFixed(2));
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    // 朗讀功能只讀「題目」
+    function speakOnlyQuestion() {
+      if (!state.wsCurrentQ) return;
+      const isEn = state.questionLang === 'en';
+      const qStr = isEn ? (state.wsCurrentQ.q_en || state.wsCurrentQ.q) : state.wsCurrentQ.q;
+      speakText(qStr, state.questionLang);
+    }
+
+    // 朗讀功能只讀「提示」（同時在畫面展示提示框，絕不讀答案）
+    function speakOnlyHint() {
+      if (!state.wsCurrentQ) return;
+      const isEn = state.questionLang === 'en';
+      const hintStr = isEn ? (state.wsCurrentQ.hint_en || state.wsCurrentQ.hint) : state.wsCurrentQ.hint;
+      const hintBox = document.getElementById('ws-hint-display-box');
+      const hintTextEl = document.getElementById('ws-hint-display-text');
+      if (hintBox && hintTextEl) {
+        hintTextEl.textContent = hintStr;
+        hintBox.classList.remove('hidden');
+      }
+      speakText(hintStr, state.questionLang);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+    }
+
     // ---------------------------------------------------------
     // 2. 六大魔法能量、六大城市 41 個景點與 Emoji 商店資料
     // ---------------------------------------------------------
@@ -1043,7 +1146,7 @@
 
     const CITIES_DATA = [
       {
-        id: 'hk', num: '01', name: '香港站', en: 'HONG KONG', title: '東方之珠與維港奇蹟',
+        id: 'hk', num: '01', name: '香港站', enName: 'Hong Kong', en: 'HONG KONG', title: '東方之珠與維港奇蹟',
         desc: '探索太平山頂、大坑舞火龍與維港兩岸，解鎖 10 張香港經典手繪明信片！',
         landmarks: [
           { page: 1, name: '太平山頂', img: 'images/page_01.jpg', unlockEnergy: 'courage' },
@@ -1059,7 +1162,7 @@
         ]
       },
       {
-        id: 'cd', num: '02', name: '成都站', en: 'CHENGDU', title: '天府之國與古蜀文明',
+        id: 'cd', num: '02', name: '成都站', enName: 'Chengdu', en: 'CHENGDU', title: '天府之國與古蜀文明',
         desc: '走進大熊貓基地、都江堰與三星堆博物館，解鎖 8 張成都手繪明信片！',
         landmarks: [
           { page: 10, name: '成都大熊貓繁育研究基地', img: 'images/page_10.jpg', unlockEnergy: 'courage' },
@@ -1073,7 +1176,7 @@
         ]
       },
       {
-        id: 'cq', num: '03', name: '重慶站', en: 'CHONGQING', title: '魔幻山城與兩江夜色',
+        id: 'cq', num: '03', name: '重慶站', enName: 'Chongqing', en: 'CHONGQING', title: '魔幻山城與兩江夜色',
         desc: '搭乘長江索道、品嚐九宮格老火鍋與夜遊洪崖洞，解鎖 5 張重慶手繪明信片！',
         landmarks: [
           { page: 19, name: '大足石刻', img: 'images/page_19.jpg', unlockEnergy: 'courage' },
@@ -1084,7 +1187,7 @@
         ]
       },
       {
-        id: 'xa', num: '04', name: '西安站', en: "XI'AN", title: '千年古都與絲路起點',
+        id: 'xa', num: '04', name: '西安站', enName: "Xi'an", en: "XI'AN", title: '千年古都與絲路起點',
         desc: '探秘西安華清宮、回民街、秦始皇兵馬俑、西安古城牆、西安鐘樓與大唐芙蓉園，解鎖 6 張西安手繪明信片！',
         landmarks: [
           { page: 24, name: '西安華清宮', img: 'images/page_24.jpg', unlockEnergy: 'courage' },
@@ -1096,7 +1199,7 @@
         ]
       },
       {
-        id: 'dh', num: '05', name: '敦煌站', en: 'DUNHUANG', title: '大漠飛天與月牙奇觀',
+        id: 'dh', num: '05', name: '敦煌站', enName: 'Dunhuang', en: 'DUNHUANG', title: '大漠飛天與月牙奇觀',
         desc: '漫步敦煌莫高窟、鳴沙山月牙泉、敦煌大漢絲路、陽關遺址、沙洲夜市與玉門關，解鎖 6 張敦煌手繪明信片！',
         landmarks: [
           { page: 30, name: '敦煌莫高窟', img: 'images/page_30.jpg', unlockEnergy: 'courage' },
@@ -1108,7 +1211,7 @@
         ]
       },
       {
-        id: 'bj', num: '06', name: '北京站', en: 'BEIJING', title: '皇家殿堂與萬里長城',
+        id: 'bj', num: '06', name: '北京站', enName: 'Beijing', en: 'BEIJING', title: '皇家殿堂與萬里長城',
         desc: '登上萬里長城・八達嶺、北京故宮、天壇、頤和園、北京胡同與國家體育場・鳥巢，解鎖 6 張北京手繪明信片！',
         landmarks: [
           { page: 36, name: '萬里長城・八達嶺', img: 'images/page_36.jpg', unlockEnergy: 'courage' },
@@ -1122,7 +1225,7 @@
     ];
 
     // ---------------------------------------------------------
-    // 3. 香港小學數學課程 (P2 - P5) 課題與動態出題引擎
+    // 3. 香港小學數學課程 (P2 - P5) 課題與雙語動態出題引擎
     // ---------------------------------------------------------
     const GRADE_INFO = {
       'P2': { label: '小二程度', sub: '低兩年級補強' },
@@ -1240,6 +1343,11 @@
 
     const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
+    function getCityEnName(cityZhName) {
+      const found = CITIES_DATA.find(c => c.name === cityZhName);
+      return found ? found.enName : 'Magic City';
+    }
+
     function generateDynamicQuestion(topicId, level, cityName, forceMC = false) {
       let qObj = null;
       let safety = 0;
@@ -1256,6 +1364,7 @@
       if (forceMC && qObj.type === 'number') {
         const correctVal = Number(qObj.answer);
         const unitStr = qObj.unit ? ` ${qObj.unit}` : '';
+        const unitEnStr = qObj.unit_en ? ` ${qObj.unit_en}` : unitStr;
         const distractors = new Set();
         const candidates = [
           correctVal + randInt(1, 5),
@@ -1277,8 +1386,10 @@
         qObj.isAutoConvertedMC = true;
         qObj.options = allChoices.map((val, idx) => ({
           label: `${['🅰️', '🅱️', '🅲'][idx]} ${val}${unitStr}`,
+          label_en: `${['🅰️', '🅱️', '🅲'][idx]} ${val}${unitEnStr}`,
           value: val,
-          sub: '魔法提示選項卡'
+          sub: '魔法提示選項卡',
+          sub_en: 'Magic Hint Option'
         }));
       }
       return qObj;
@@ -1286,79 +1397,223 @@
 
     function buildQuestionByTopic(topicId, level, cityName) {
       const isEasy = (level === 1);
+      const cityEn = getCityEnName(cityName);
+
       switch (topicId) {
         case 'n2_mul': {
           const a = isEasy ? randInt(2, 5) : randInt(6, 10), b = randInt(3, 12);
-          const item = ['紀念徽章', '魔法貼紙', '能量糖果', '明信片'][randInt(0, 3)];
-          return { q: `【${cityName}小商店】每盒${item}有 ${a} 件，買了 ${b} 盒，共有多少件${item}？`, type: 'number', unit: '件', answer: String(a * b), hint: `用乘法計算：${a} × ${b}。`, concept: '基本乘法口訣應用' };
+          const items = [
+            { zh: '紀念徽章', en: 'souvenir badges' },
+            { zh: '魔法貼紙', en: 'magic stickers' },
+            { zh: '能量糖果', en: 'energy candies' },
+            { zh: '明信片', en: 'postcards' }
+          ];
+          const it = items[randInt(0, 3)];
+          return {
+            q: `【${cityName}小商店】每盒${it.zh}有 ${a} 件，買了 ${b} 盒，共有多少件${it.zh}？`,
+            q_en: `[${cityEn} Shop] Each box has ${a} ${it.en}. If you buy ${b} boxes, how many ${it.en} are there in total?`,
+            type: 'number', unit: '件', unit_en: 'pcs', answer: String(a * b),
+            hint: `用乘法計算：${a} × ${b}。`,
+            hint_en: `Use multiplication: ${a} × ${b}.`,
+            concept: '基本乘法口訣應用'
+          };
         }
         case 'n2_addsub': {
           const a = randInt(120, 380), b = randInt(40, 125), c = randInt(25, 90);
-          return { q: `【${cityName}驛站】觀光巴士上原有 ${a} 位乘客，到站後有 ${b} 位上車，又有 ${c} 位下車，現在巴士上有多少位乘客？`, type: 'number', unit: '位', answer: String(a + b - c), hint: `先算 ${a} + ${b}，再減去 ${c}。`, concept: '三位數加減混合計算' };
+          return {
+            q: `【${cityName}驛站】觀光巴士上原有 ${a} 位乘客，到站後有 ${b} 位上車，又有 ${c} 位下車，現在巴士上有多少位乘客？`,
+            q_en: `[${cityEn} Station] A sightseeing bus had ${a} passengers. At the stop, ${b} got on and ${c} got off. How many passengers are on the bus now?`,
+            type: 'number', unit: '位', unit_en: 'passengers', answer: String(a + b - c),
+            hint: `先算 ${a} + ${b}，再減去 ${c}。`,
+            hint_en: `First calculate ${a} + ${b}, then subtract ${c}.`,
+            concept: '三位數加減混合計算'
+          };
         }
         case 'm2_money': {
           const paid = [50, 100][randInt(0, 1)];
           const price = randInt(12, paid - 5);
-          return { q: `【${cityName}茶餐廳】一份特色點心售 ${price} 元，小樂付了一張 ${paid} 元紙幣，應找回多少元？`, type: 'number', unit: '元', answer: String(paid - price), hint: `用 ${paid} 元減去 ${price} 元。`, concept: '香港貨幣找續計算' };
+          return {
+            q: `【${cityName}茶餐廳】一份特色點心售 ${price} 元，小樂付了一張 ${paid} 元紙幣，應找回多少元？`,
+            q_en: `[${cityEn} Cafe] A dim sum set costs $${price}. Leo paid with a $${paid} note. How much change should he get back?`,
+            type: 'number', unit: '元', unit_en: 'dollars', answer: String(paid - price),
+            hint: `用 ${paid} 元減去 ${price} 元。`,
+            hint_en: `Subtract ${price} from ${paid}.`,
+            concept: '香港貨幣找續計算'
+          };
         }
         case 'm2_time': {
           const hr = randInt(1, 5), s = randInt(5, 25), d = randInt(15, 32);
-          return { q: `【${cityName}觀光列車】列車在 ${hr} 時 ${s} 分開出，行駛了 ${d} 分鐘到達終點，到達時是 ${hr} 時多少分？`, type: 'number', unit: '分', answer: String(s + d), hint: `把 ${s} 分鐘加上 ${d} 分鐘！`, concept: '時與分的經過時間計算' };
+          return {
+            q: `【${cityName}觀光列車】列車在 ${hr} 時 ${s} 分開出，行駛了 ${d} 分鐘到達終點，到達時是 ${hr} 時多少分？`,
+            q_en: `[${cityEn} Sightseeing Train] The train departed at ${hr}:${String(s).padStart(2,'0')} and took ${d} minutes to reach the terminal. How many minutes past ${hr} o'clock did it arrive?`,
+            type: 'number', unit: '分', unit_en: 'mins', answer: String(s + d),
+            hint: `把 ${s} 分鐘加上 ${d} 分鐘！`,
+            hint_en: `Add ${d} minutes to ${s} minutes!`,
+            concept: '時與分的經過時間計算'
+          };
         }
         case 's2_dir4': {
           const qs = [
-            { q: `【${cityName}小羅盤】地圖上「上方」是北方，那麼「下方」是什麼方向？`, ans: '南方', opts: ['南方', '東方', '西方'] },
-            { q: `【${cityName}小羅盤】地圖上「右方」是東方，那麼「左方」是什麼方向？`, ans: '西方', opts: ['西方', '南方', '北方'] },
-            { q: `【${cityName}小羅盤】太陽從「東方」升起，傍晚會在哪個方向落下？`, ans: '西方', opts: ['西方', '北方', '南方'] }
+            {
+              q: `【${cityName}小羅盤】地圖上「上方」是北方，那麼「下方」是什麼方向？`,
+              q_en: `[${cityEn} Compass] On a map, "up" is North. What direction is "down"?`,
+              ans: '南方',
+              opts: [
+                { label: '🧭 南方', label_en: '🧭 South', value: '南方', sub: '四個基本方向', sub_en: '4 Main Directions' },
+                { label: '🧭 東方', label_en: '🧭 East', value: '東方', sub: '四個基本方向', sub_en: '4 Main Directions' },
+                { label: '🧭 西方', label_en: '🧭 West', value: '西方', sub: '四個基本方向', sub_en: '4 Main Directions' }
+              ]
+            },
+            {
+              q: `【${cityName}小羅盤】地圖上「右方」是東方，那麼「左方」是什麼方向？`,
+              q_en: `[${cityEn} Compass] On a map, "right" is East. What direction is "left"?`,
+              ans: '西方',
+              opts: [
+                { label: '🧭 西方', label_en: '🧭 West', value: '西方', sub: '四個基本方向', sub_en: '4 Main Directions' },
+                { label: '🧭 南方', label_en: '🧭 South', value: '南方', sub: '四個基本方向', sub_en: '4 Main Directions' },
+                { label: '🧭 北方', label_en: '🧭 North', value: '北方', sub: '四個基本方向', sub_en: '4 Main Directions' }
+              ]
+            }
           ];
           const item = qs[randInt(0, qs.length - 1)];
-          return { q: item.q, type: 'choice', options: item.opts.map(o => ({ label: `🧭 ${o}`, value: o, sub: '四個基本方向' })), answer: item.ans, hint: `口訣：「上北、下南、左西、右東」。`, concept: '四個主要方向辨認' };
+          return {
+            q: item.q, q_en: item.q_en, type: 'choice', options: item.opts, answer: item.ans,
+            hint: `口訣：「上北、下南、左西、右東」。`,
+            hint_en: `Remember: North is up, South is down, West is left, East is right.`,
+            concept: '四個主要方向辨認'
+          };
         }
         case 'd2_pic': {
           const a = randInt(8, 18), b = randInt(3, 7);
-          return { q: `【${cityName}水果攤】象形圖顯示蘋果有 ${a} 個，香橙有 ${b} 個，蘋果比香橙多多少個？`, type: 'number', unit: '個', answer: String(a - b), hint: `用蘋果的 ${a} 個減去香橙的 ${b} 個。`, concept: '象形圖數量比較' };
+          return {
+            q: `【${cityName}水果攤】象形圖顯示蘋果有 ${a} 個，香橙有 ${b} 個，蘋果比香橙多多少個？`,
+            q_en: `[${cityEn} Fruit Stall] A pictogram shows ${a} apples and ${b} oranges. How many more apples are there than oranges?`,
+            type: 'number', unit: '個', unit_en: '', answer: String(a - b),
+            hint: `用蘋果的 ${a} 個減去香橙的 ${b} 個。`,
+            hint_en: `Subtract ${b} oranges from ${a} apples.`,
+            concept: '象形圖數量比較'
+          };
         }
         case 'n3_div': {
           const div = randInt(4, 9), quo = randInt(5, 11), rem = randInt(1, div - 1);
           const total = div * quo + rem;
-          return { q: `【${cityName}禮物包】老師把 ${total} 粒魔法糖平均分給 ${div} 位同學，每位同學最多分得多少粒？（只填商數）`, type: 'number', unit: '粒', answer: String(quo), hint: `想一想 ${div} 乘以幾最接近 ${total} 且不超過 ${total}！`, concept: '有餘數的除法計算' };
+          return {
+            q: `【${cityName}禮物包】老師把 ${total} 粒魔法糖平均分給 ${div} 位同學，每位同學最多分得多少粒？（只填商數）`,
+            q_en: `[${cityEn} Gift Pack] A teacher shares ${total} magic candies equally among ${div} students. What is the maximum number of candies each student gets? (Enter the quotient only)`,
+            type: 'number', unit: '粒', unit_en: 'candies', answer: String(quo),
+            hint: `想一想 ${div} 乘以幾最接近 ${total} 且不超過 ${total}！`,
+            hint_en: `Think: ${div} times what number is closest to ${total} without going over?`,
+            concept: '有餘數的除法計算'
+          };
         }
         case 'n3_mixed': {
           const a = randInt(6, 15), b = randInt(3, 8), c = randInt(10, 35);
-          return { q: `【${cityName}手信街】每盒蛋卷售 ${a} 元，買了 ${b} 盒後再買一罐 ${c} 元的茶葉，共需付多少元？`, type: 'number', unit: '元', answer: String(a * b + c), hint: `先算 ${a} × ${b}，再加上 ${c} 元！`, concept: '先乘後加兩步應用題' };
+          return {
+            q: `【${cityName}手信街】每盒蛋卷售 ${a} 元，買了 ${b} 盒後再買一罐 ${c} 元的茶葉，共需付多少元？`,
+            q_en: `[${cityEn} Souvenir Street] Each box of egg rolls costs $${a}. If you buy ${b} boxes and a tin of tea for $${c}, how much do you pay in total?`,
+            type: 'number', unit: '元', unit_en: 'dollars', answer: String(a * b + c),
+            hint: `先算 ${a} × ${b}，再加上 ${c} 元！`,
+            hint_en: `Multiply ${a} × ${b} first, then add ${c}!`,
+            concept: '先乘後加兩步應用題'
+          };
         }
         case 'm3_len': {
           const m = randInt(2, 9), cm = randInt(12, 95);
-          return { q: `【${cityName}建築測量】一條絲帶長 ${m} 米 ${cm} 厘米，即是等於多少厘米？`, type: 'number', unit: '厘米', answer: String(m * 100 + cm), hint: `1 米 = 100 厘米，先算 ${m} × 100 + ${cm}。`, concept: '米與厘米的單位換算' };
+          return {
+            q: `【${cityName}建築測量】一條絲帶長 ${m} 米 ${cm} 厘米，即是等於多少厘米？`,
+            q_en: `[${cityEn} Measurement] A ribbon is ${m} m ${cm} cm long. How many centimetres is this in total?`,
+            type: 'number', unit: '厘米', unit_en: 'cm', answer: String(m * 100 + cm),
+            hint: `1 米 = 100 厘米，先算 ${m} × 100 + ${cm}。`,
+            hint_en: `1 m = 100 cm. Calculate ${m} × 100 + ${cm}.`,
+            concept: '米與厘米的單位換算'
+          };
         }
         case 'm3_weight': {
           const kg = randInt(2, 8), g = randInt(120, 890);
-          return { q: `【${cityName}郵政局】一個包裹重 ${kg} 公斤 ${g} 克，合共是多少克？`, type: 'number', unit: '克', answer: String(kg * 1000 + g), hint: `1 公斤 = 1000 克！`, concept: '公斤與克的單位換算' };
+          return {
+            q: `【${cityName}郵政局】一個包裹重 ${kg} 公斤 ${g} 克，合共是多少克？`,
+            q_en: `[${cityEn} Post Office] A parcel weighs ${kg} kg ${g} g. What is its total weight in grams?`,
+            type: 'number', unit: '克', unit_en: 'g', answer: String(kg * 1000 + g),
+            hint: `1 公斤 = 1000 克！`,
+            hint_en: `1 kg = 1000 g! Multiply ${kg} by 1000 and add ${g}.`,
+            concept: '公斤與克的單位換算'
+          };
         }
         case 's3_tri': {
           const qs = [
-            { q: `【${cityName}幾何屋】三條邊長度都相等的三角形，叫做什麼三角形？`, ans: '等邊三角形', opts: ['等邊三角形', '等腰三角形', '直角三角形'] },
-            { q: `【${cityName}幾何屋】只有兩條邊長度相等的三角形，叫做什麼三角形？`, ans: '等腰三角形', opts: ['等腰三角形', '等邊三角形', '不等邊三角形'] }
+            {
+              q: `【${cityName}幾何屋】三條邊長度都相等的三角形，叫做什麼三角形？`,
+              q_en: `[${cityEn} Geometry House] What do we call a triangle with all three sides equal in length?`,
+              ans: '等邊三角形',
+              opts: [
+                { label: '🔺 等邊三角形', label_en: '🔺 Equilateral triangle', value: '等邊三角形', sub: '三角形分類', sub_en: 'Triangle Types' },
+                { label: '🔺 等腰三角形', label_en: '🔺 Isosceles triangle', value: '等腰三角形', sub: '三角形分類', sub_en: 'Triangle Types' },
+                { label: '🔺 直角三角形', label_en: '🔺 Right-angled triangle', value: '直角三角形', sub: '三角形分類', sub_en: 'Triangle Types' }
+              ]
+            },
+            {
+              q: `【${cityName}幾何屋】只有兩條邊長度相等的三角形，叫做什麼三角形？`,
+              q_en: `[${cityEn} Geometry House] What do we call a triangle with only two sides equal in length?`,
+              ans: '等腰三角形',
+              opts: [
+                { label: '🔺 等腰三角形', label_en: '🔺 Isosceles triangle', value: '等腰三角形', sub: '三角形分類', sub_en: 'Triangle Types' },
+                { label: '🔺 等邊三角形', label_en: '🔺 Equilateral triangle', value: '等邊三角形', sub: '三角形分類', sub_en: 'Triangle Types' },
+                { label: '🔺 不等邊三角形', label_en: '🔺 Scalene triangle', value: '不等邊三角形', sub: '三角形分類', sub_en: 'Triangle Types' }
+              ]
+            }
           ];
           const item = qs[randInt(0, qs.length - 1)];
-          return { q: item.q, type: 'choice', options: item.opts.map(o => ({ label: `🔺 ${o}`, value: o, sub: '三角形分類' })), answer: item.ans, hint: `留意三條邊還是兩條邊相等。`, concept: '三角形邊長特性分類' };
+          return {
+            q: item.q, q_en: item.q_en, type: 'choice', options: item.opts, answer: item.ans,
+            hint: `留意三條邊還是兩條邊相等。`,
+            hint_en: `Check whether three sides or two sides are equal.`,
+            concept: '三角形邊長特性分類'
+          };
         }
         case 'd3_bar1': {
           const g = randInt(4, 14);
-          return { q: `【${cityName}校車統計】棒形圖中每一格代表 2 位同學，乘搭校車的有 ${g} 格，共有多少位同學？`, type: 'number', unit: '位', answer: String(g * 2), hint: `用格數 ${g} × 2！`, concept: '一格代表 2 個單位的棒形圖' };
+          return {
+            q: `【${cityName}校車統計】棒形圖中每一格代表 2 位同學，乘搭校車的有 ${g} 格，共有多少位同學？`,
+            q_en: `[${cityEn} School Bus] In a bar chart, each grid unit represents 2 students. If the school bus bar has ${g} units, how many students take the school bus?`,
+            type: 'number', unit: '位', unit_en: 'students', answer: String(g * 2),
+            hint: `用格數 ${g} × 2！`,
+            hint_en: `Multiply ${g} grid units by 2!`,
+            concept: '一格代表 2 個單位的棒形圖'
+          };
         }
         case 'n4_mixed': {
           if (isEasy) {
             const a = randInt(12, 35), b = randInt(2, 7), c = randInt(10, 45);
-            return { q: `【${cityName}補給站・基礎】計算：${a} × ${b} + ${c} = ?`, type: 'number', unit: '', answer: String(a * b + c), hint: `先算乘法 ${a} × ${b}，再加上 ${c}。`, concept: '先乘除後加減基礎運算' };
+            return {
+              q: `【${cityName}補給站・基礎】計算：${a} × ${b} + ${c} = ?`,
+              q_en: `[${cityEn} Supply Station] Calculate: ${a} × ${b} + ${c} = ?`,
+              type: 'number', unit: '', unit_en: '', answer: String(a * b + c),
+              hint: `先算乘法 ${a} × ${b}，再加上 ${c}。`,
+              hint_en: `Do multiplication ${a} × ${b} first, then add ${c}.`,
+              concept: '先乘除後加減基礎運算'
+            };
           }
           const p1 = randInt(14, 34), p2 = randInt(8, 22), qty = randInt(3, 8);
-          return { q: `【${cityName}紀念品店】一張明信片售 ${p1} 元，一個書籤售 ${p2} 元。小樂各買了 ${qty} 件，共需付多少元？`, type: 'number', unit: '元', answer: String((p1 + p2) * qty), hint: `先算 (${p1} + ${p2})，再乘以 ${qty}！`, concept: '帶括號的四則混合應用題' };
+          return {
+            q: `【${cityName}紀念品店】一張明信片售 ${p1} 元，一個書籤售 ${p2} 元。小樂各買了 ${qty} 件，共需付多少元？`,
+            q_en: `[${cityEn} Souvenir Shop] A postcard costs $${p1} and a bookmark costs $${p2}. Leo buys ${qty} of each. How much does he pay in total?`,
+            type: 'number', unit: '元', unit_en: 'dollars', answer: String((p1 + p2) * qty),
+            hint: `先算 (${p1} + ${p2})，再乘以 ${qty}！`,
+            hint_en: `First add (${p1} + ${p2}), then multiply by ${qty}!`,
+            concept: '帶括號的四則混合應用題'
+          };
         }
         case 'n4_factor_mul': {
           if (isEasy) {
             const base = randInt(6, 15), kth = randInt(4, 9);
-            return { q: `【${cityName}密碼石碑・基礎】${base} 的第 ${kth} 個倍數是多少？`, type: 'number', unit: '', answer: String(base * kth), hint: `計算 ${base} × ${kth}。`, concept: '求某數的第 k 個倍數' };
+            return {
+              q: `【${cityName}密碼石碑・基礎】${base} 的第 ${kth} 個倍數是多少？`,
+              q_en: `[${cityEn} Cipher Stone] What is the ${kth}th multiple of ${base}?`,
+              type: 'number', unit: '', unit_en: '', answer: String(base * kth),
+              hint: `計算 ${base} × ${kth}。`,
+              hint_en: `Multiply ${base} × ${kth}.`,
+              concept: '求某數的第 k 個倍數'
+            };
           }
           const targets = [
             { num: 12, count: 6 }, { num: 15, count: 4 }, { num: 16, count: 5 },
@@ -1366,64 +1621,183 @@
             { num: 28, count: 6 }, { num: 30, count: 8 }, { num: 36, count: 9 }
           ];
           const t = targets[randInt(0, targets.length - 1)];
-          return { q: `【${cityName}古代機關】數字「${t.num}」一共有多少個因數？（提示：包括 1 和 ${t.num} 本身）`, type: 'number', unit: '個', answer: String(t.count), hint: `一對一對找乘法算式（1×${t.num}、2×...）再數總數！`, concept: '找出一數的所有因數個數' };
+          return {
+            q: `【${cityName}古代機關】數字「${t.num}」一共有多少個因數？（提示：包括 1 和 ${t.num} 本身）`,
+            q_en: `[${cityEn} Ancient Mechanism] How many factors does the number ${t.num} have in total? (Include 1 and ${t.num})`,
+            type: 'number', unit: '個', unit_en: 'factors', answer: String(t.count),
+            hint: `一對一對找乘法算式（1×${t.num}、2×...）再數總數！`,
+            hint_en: `Find factor pairs (1 × ${t.num}, 2 × ...) and count all of them!`,
+            concept: '找出一數的所有因數個數'
+          };
         }
         case 'n4_frac': {
           const den = [7, 8, 9, 10, 11, 12][randInt(0, 5)];
           if (isEasy) {
             const a = randInt(2, 5), b = randInt(1, den - a - 1);
-            return { q: `【${cityName}能量藥水・基礎】計算同分母分數：${a}/${den} + ${b}/${den} = ( ? )/${den}，請問分子「?」是多少？`, type: 'number', unit: '', answer: String(a + b), hint: `把兩個分子（${a} + ${b}）相加！`, concept: '同分母分數加法' };
+            return {
+              q: `【${cityName}能量藥水・基礎】計算同分母分數：${a}/${den} + ${b}/${den} = ( ? )/${den}，請問分子「?」是多少？`,
+              q_en: `[${cityEn} Magic Potion] Add the fractions: ${a}/${den} + ${b}/${den} = (?)/${den}. What is the numerator "?"?`,
+              type: 'number', unit: '', unit_en: '', answer: String(a + b),
+              hint: `把兩個分子（${a} + ${b}）相加！`,
+              hint_en: `Add the two numerators (${a} + ${b})!`,
+              concept: '同分母分數加法'
+            };
           }
           const whole = randInt(2, 7), rem = randInt(1, den - 1);
-          return { q: `【${cityName}魔法天平】把帶分數「${whole} 又 ${rem}/${den}」化為假分數後，分子是多少？`, type: 'number', unit: '', answer: String(whole * den + rem), hint: `計算 ${whole} × ${den} + ${rem}。`, concept: '帶分數化為假分數' };
+          return {
+            q: `【${cityName}魔法天平】把帶分數「${whole} 又 ${rem}/${den}」化為假分數後，分子是多少？`,
+            q_en: `[${cityEn} Magic Scale] Convert the mixed number ${whole} ${rem}/${den} into an improper fraction. What is its numerator?`,
+            type: 'number', unit: '', unit_en: '', answer: String(whole * den + rem),
+            hint: `計算 ${whole} × ${den} + ${rem}。`,
+            hint_en: `Calculate ${whole} × ${den} + ${rem}.`,
+            concept: '帶分數化為假分數'
+          };
         }
         case 'm4_perim': {
           if (isEasy) {
             const side = randInt(7, 29);
-            return { q: `【${cityName}廣場・基礎】一個正方形魔法陣邊長 ${side} 厘米，周界是多少厘米？`, type: 'number', unit: '厘米', answer: String(side * 4), hint: `正方形周界 = 邊長 × 4。`, concept: '正方形周界計算' };
+            return {
+              q: `【${cityName}廣場・基礎】一個正方形魔法陣邊長 ${side} 厘米，周界是多少厘米？`,
+              q_en: `[${cityEn} Plaza] A square magic circle has a side length of ${side} cm. What is its perimeter in cm?`,
+              type: 'number', unit: '厘米', unit_en: 'cm', answer: String(side * 4),
+              hint: `正方形周界 = 邊長 × 4。`,
+              hint_en: `Perimeter of a square = side × 4.`,
+              concept: '正方形周界計算'
+            };
           }
           const l = randInt(14, 36), w = randInt(6, 15);
-          return { q: `【${cityName}城牆巡邏】一幅長方形地圖長 ${l} 厘米，闊 ${w} 厘米，它的周界是多少厘米？`, type: 'number', unit: '厘米', answer: String((l + w) * 2), hint: `長方形周界 = (${l} + ${w}) × 2！`, concept: '長方形周界公式 (長+闊)×2' };
+          return {
+            q: `【${cityName}城牆巡邏】一幅長方形地圖長 ${l} 厘米，闊 ${w} 厘米，它的周界是多少厘米？`,
+            q_en: `[${cityEn} City Wall] A rectangular map is ${l} cm long and ${w} cm wide. What is its perimeter in cm?`,
+            type: 'number', unit: '厘米', unit_en: 'cm', answer: String((l + w) * 2),
+            hint: `長方形周界 = (${l} + ${w}) × 2！`,
+            hint_en: `Perimeter of a rectangle = (${l} + ${w}) × 2!`,
+            concept: '長方形周界公式 (長+闊)×2'
+          };
         }
         case 'm4_area': {
           if (isEasy) {
             const side = randInt(5, 15);
-            return { q: `【${cityName}地磚鋪設・基礎】一塊正方形地磚邊長 ${side} 厘米，面積是多少平方厘米？`, type: 'number', unit: '平方厘米', answer: String(side * side), hint: `正方形面積 = ${side} × ${side}。`, concept: '正方形面積計算' };
+            return {
+              q: `【${cityName}地磚鋪設・基礎】一塊正方形地磚邊長 ${side} 厘米，面積是多少平方厘米？`,
+              q_en: `[${cityEn} Tile] A square floor tile has a side length of ${side} cm. What is its area in cm²?`,
+              type: 'number', unit: '平方厘米', unit_en: 'cm²', answer: String(side * side),
+              hint: `正方形面積 = ${side} × ${side}。`,
+              hint_en: `Area of a square = ${side} × ${side}.`,
+              concept: '正方形面積計算'
+            };
           }
           const l = randInt(11, 25), w = randInt(6, 14);
-          return { q: `【${cityName}展廳設計】一張長方形海報長 ${l} 厘米，闊 ${w} 厘米，它的面積是多少平方厘米？`, type: 'number', unit: '平方厘米', answer: String(l * w), hint: `長方形面積 = ${l} × ${w}！`, concept: '長方形面積計算' };
+          return {
+            q: `【${cityName}展廳設計】一張長方形海報長 ${l} 厘米，闊 ${w} 厘米，它的面積是多少平方厘米？`,
+            q_en: `[${cityEn} Gallery] A rectangular poster is ${l} cm long and ${w} cm wide. What is its area in cm²?`,
+            type: 'number', unit: '平方厘米', unit_en: 'cm²', answer: String(l * w),
+            hint: `長方形面積 = ${l} × ${w}！`,
+            hint_en: `Area of a rectangle = ${l} × ${w}!`,
+            concept: '長方形面積計算'
+          };
         }
         case 's4_dir': {
           const pairs = [
-            { face: '東方', turn: '向右轉（順時針轉 90°）', ans: '南方', opts: ['南方', '北方', '西方'] },
-            { face: '北方', turn: '向後轉（轉 180°）', ans: '南方', opts: ['南方', '東方', '西方'] },
-            { face: '西方', turn: '向右轉（順時針轉 90°）', ans: '北方', opts: ['北方', '南方', '東方'] },
-            { face: '東北方', turn: '向後轉（轉 180°）', ans: '西南方', opts: ['西南方', '西北方', '東南方'] },
-            { face: '東南方', turn: '向後轉（轉 180°）', ans: '西北方', opts: ['西北方', '西南方', '東北方'] }
+            {
+              face: '東方', face_en: 'East', turn: '向右轉（順時針轉 90°）', turn_en: 'turns right (90° clockwise)', ans: '南方',
+              opts: [
+                { label: '🧭 南方', label_en: '🧭 South', value: '南方', sub: '方向羅盤', sub_en: 'Compass' },
+                { label: '🧭 北方', label_en: '🧭 North', value: '北方', sub: '方向羅盤', sub_en: 'Compass' },
+                { label: '🧭 西方', label_en: '🧭 West', value: '西方', sub: '方向羅盤', sub_en: 'Compass' }
+              ]
+            },
+            {
+              face: '北方', face_en: 'North', turn: '向後轉（轉 180°）', turn_en: 'turns around (180°)', ans: '南方',
+              opts: [
+                { label: '🧭 南方', label_en: '🧭 South', value: '南方', sub: '方向羅盤', sub_en: 'Compass' },
+                { label: '🧭 東方', label_en: '🧭 East', value: '東方', sub: '方向羅盤', sub_en: 'Compass' },
+                { label: '🧭 西方', label_en: '🧭 West', value: '西方', sub: '方向羅盤', sub_en: 'Compass' }
+              ]
+            },
+            {
+              face: '東北方', face_en: 'North-East', turn: '向後轉（轉 180°）', turn_en: 'turns around (180°)', ans: '西南方',
+              opts: [
+                { label: '🧭 西南方', label_en: '🧭 South-West', value: '西南方', sub: '方向羅盤', sub_en: 'Compass' },
+                { label: '🧭 西北方', label_en: '🧭 North-West', value: '西北方', sub: '方向羅盤', sub_en: 'Compass' },
+                { label: '🧭 東南方', label_en: '🧭 South-East', value: '東南方', sub: '方向羅盤', sub_en: 'Compass' }
+              ]
+            }
           ];
           const p = pairs[randInt(0, pairs.length - 1)];
-          return { q: `【${cityName}羅盤指引】魔法師原本面向「${p.face}」，現在他「${p.turn}」，請問他現在面向哪個方向？`, type: 'choice', options: p.opts.map(o => ({ label: `🧭 ${o}`, value: o, sub: '方向羅盤' })), answer: p.ans, hint: `畫十字「上北下南，左西右東」轉一轉！`, concept: '八個方向與轉向' };
+          return {
+            q: `【${cityName}羅盤指引】魔法師原本面向「${p.face}」，現在他「${p.turn}」，請問他現在面向哪個方向？`,
+            q_en: `[${cityEn} Compass] A wizard is facing ${p.face_en}. Now he ${p.turn_en}. Which direction is he facing now?`,
+            type: 'choice', options: p.opts, answer: p.ans,
+            hint: `畫十字「上北下南，左西右東」轉一轉！`,
+            hint_en: `Draw a compass cross (North, East, South, West) and rotate!`,
+            concept: '八個方向與轉向'
+          };
         }
         case 's4_quad': {
           const qs = [
-            { q: `【${cityName}幾何殿堂】哪一種四邊形「只有一組對邊平行」？`, ans: '梯形', opts: ['梯形', '平行四邊形', '菱形'] },
-            { q: `【${cityName}幾何殿堂】哪一種四邊形「四條邊長度相等，而且四個角都是直角」？`, ans: '正方形', opts: ['正方形', '菱形', '長方形'] }
+            {
+              q: `【${cityName}幾何殿堂】哪一種四邊形「只有一組對邊平行」？`,
+              q_en: `[${cityEn} Geometry Hall] Which quadrilateral has only ONE pair of parallel opposite sides?`,
+              ans: '梯形',
+              opts: [
+                { label: '🔷 梯形', label_en: '🔷 Trapezium', value: '梯形', sub: '四邊形特性', sub_en: 'Quadrilaterals' },
+                { label: '🔷 平行四邊形', label_en: '🔷 Parallelogram', value: '平行四邊形', sub: '四邊形特性', sub_en: 'Quadrilaterals' },
+                { label: '🔷 菱形', label_en: '🔷 Rhombus', value: '菱形', sub: '四邊形特性', sub_en: 'Quadrilaterals' }
+              ]
+            },
+            {
+              q: `【${cityName}幾何殿堂】哪一種四邊形「四條邊長度相等，而且四個角都是直角」？`,
+              q_en: `[${cityEn} Geometry Hall] Which quadrilateral has 4 equal sides AND 4 right angles?`,
+              ans: '正方形',
+              opts: [
+                { label: '🔷 正方形', label_en: '🔷 Square', value: '正方形', sub: '四邊形特性', sub_en: 'Quadrilaterals' },
+                { label: '🔷 菱形', label_en: '🔷 Rhombus', value: '菱形', sub: '四邊形特性', sub_en: 'Quadrilaterals' },
+                { label: '🔷 長方形', label_en: '🔷 Rectangle', value: '長方形', sub: '四邊形特性', sub_en: 'Quadrilaterals' }
+              ]
+            }
           ];
           const item = qs[randInt(0, qs.length - 1)];
-          return { q: item.q, type: 'choice', options: item.opts.map(o => ({ label: `🔷 ${o}`, value: o, sub: '四邊形特性' })), answer: item.ans, hint: `回想對邊平行與四邊相等的定義。`, concept: '四邊形邊與角的特性辨析' };
+          return {
+            q: item.q, q_en: item.q_en, type: 'choice', options: item.opts, answer: item.ans,
+            hint: `回想對邊平行與四邊相等的定義。`,
+            hint_en: `Think about parallel sides and equal angles.`,
+            concept: '四邊形邊與角的特性辨析'
+          };
         }
         case 'd4_bar': {
           const unit = isEasy ? 5 : 10;
           const b1 = randInt(2, 6), b2 = randInt(7, 14);
-          return { q: `【${cityName}遊客統計圖】棒形圖中每一大格代表 ${unit} 位遊客。上午有 ${b1} 格，下午有 ${b2} 格，下午比上午多多少位遊客？`, type: 'number', unit: '位', answer: String((b2 - b1) * unit), hint: `計算 (${b2} - ${b1}) × ${unit}！`, concept: '棒形圖一格代表多個單位的比較' };
+          return {
+            q: `【${cityName}遊客統計圖】棒形圖中每一大格代表 ${unit} 位遊客。上午有 ${b1} 格，下午有 ${b2} 格，下午比上午多多少位遊客？`,
+            q_en: `[${cityEn} Visitors Chart] Each grid unit on a bar chart represents ${unit} visitors. Morning has ${b1} units and afternoon has ${b2} units. How many more visitors came in the afternoon?`,
+            type: 'number', unit: '位', unit_en: 'visitors', answer: String((b2 - b1) * unit),
+            hint: `計算 (${b2} - ${b1}) × ${unit}！`,
+            hint_en: `Calculate (${b2} - ${b1}) × ${unit}!`,
+            concept: '棒形圖一格代表多個單位的比較'
+          };
         }
         case 'n5_dec': {
           if (isEasy) {
             const w = (randInt(11, 35) / 10).toFixed(1), n = randInt(3, 9);
-            return { q: `【${cityName}能量秤・基礎】一顆水晶重 ${w} 公斤，${n} 顆同樣的水晶共重多少公斤？`, type: 'number', unit: '公斤', answer: String(Number((parseFloat(w) * n).toFixed(1))), hint: `先當作整數相乘，再點回 1 位小數點。`, concept: '小數乘整數與小數點對位' };
+            return {
+              q: `【${cityName}能量秤・基礎】一顆水晶重 ${w} 公斤，${n} 顆同樣的水晶共重多少公斤？`,
+              q_en: `[${cityEn} Energy Scale] One crystal weighs ${w} kg. What is the total weight of ${n} identical crystals in kg?`,
+              type: 'number', unit: '公斤', unit_en: 'kg', answer: String(Number((parseFloat(w) * n).toFixed(1))),
+              hint: `先當作整數相乘，再點回 1 位小數點。`,
+              hint_en: `Multiply as whole numbers first, then place 1 decimal place back.`,
+              concept: '小數乘整數與小數點對位'
+            };
           }
           const a = (randInt(12, 45) / 10).toFixed(1), b = (randInt(2, 9) / 10).toFixed(1);
-          return { q: `【${cityName}魔法配方】計算小數乘法：${a} × ${b} = ?`, type: 'number', unit: '', answer: String(Number((parseFloat(a) * parseFloat(b)).toFixed(2))), hint: `合共有 2 位小數，從右邊向左點回 2 位小數點。`, concept: '小數乘小數的小數點移位' };
+          return {
+            q: `【${cityName}魔法配方】計算小數乘法：${a} × ${b} = ?`,
+            q_en: `[${cityEn} Magic Formula] Calculate the decimal multiplication: ${a} × ${b} = ?`,
+            type: 'number', unit: '', unit_en: '', answer: String(Number((parseFloat(a) * parseFloat(b)).toFixed(2))),
+            hint: `合共有 2 位小數，從右邊向左點回 2 位小數點。`,
+            hint_en: `There are 2 decimal places in total. Move the decimal point 2 places to the left.`,
+            concept: '小數乘小數的小數點移位'
+          };
         }
         case 'n5_frac_diff': {
           const pairs = [
@@ -1432,55 +1806,147 @@
             { d1: 4, d2: 5, lcd: 20, ans: 9 }, { d1: 2, d2: 7, lcd: 14, ans: 9 }
           ];
           const p = pairs[randInt(0, pairs.length - 1)];
-          return { q: `【${cityName}符文合成】計算：1/${p.d1} + 1/${p.d2} = ( ? )/${p.lcd}，請問通分相加後的分子「?」是多少？`, type: 'number', unit: '', answer: String(p.ans), hint: `通分為 ${p.d2}/${p.lcd} + ${p.d1}/${p.lcd}！`, concept: '異分母分數通分相加' };
+          return {
+            q: `【${cityName}符文合成】計算：1/${p.d1} + 1/${p.d2} = ( ? )/${p.lcd}，請問通分相加後的分子「?」是多少？`,
+            q_en: `[${cityEn} Rune Synthesis] Calculate: 1/${p.d1} + 1/${p.d2} = (?)/${p.lcd}. What is the numerator "?" after finding a common denominator?`,
+            type: 'number', unit: '', unit_en: '', answer: String(p.ans),
+            hint: `通分為 ${p.d2}/${p.lcd} + ${p.d1}/${p.lcd}！`,
+            hint_en: `Convert to ${p.d2}/${p.lcd} + ${p.d1}/${p.lcd} and add the numerators!`,
+            concept: '異分母分數通分相加'
+          };
         }
         case 'n5_alg': {
           if (isEasy) {
             const x = randInt(5, 25), b = randInt(7, 32);
-            return { q: `【${cityName}密碼鎖・基礎】解方程：x + ${b} = ${x + b}，未知數 x 是多少？`, type: 'number', unit: '', answer: String(x), hint: `計算 ${x + b} - ${b}。`, concept: '一步加法方程求解' };
+            return {
+              q: `【${cityName}密碼鎖・基礎】解方程：x + ${b} = ${x + b}，未知數 x 是多少？`,
+              q_en: `[${cityEn} Cipher Lock] Solve the equation: x + ${b} = ${x + b}. What is the value of x?`,
+              type: 'number', unit: '', unit_en: '', answer: String(x),
+              hint: `計算 ${x + b} - ${b}。`,
+              hint_en: `Subtract ${b} from ${x + b}.`,
+              concept: '一步加法方程求解'
+            };
           }
           const a = randInt(3, 8), x = randInt(4, 16), b = randInt(5, 25);
-          return { q: `【${cityName}古代機關】解兩步方程：${a}x + ${b} = ${a * x + b}，那麼未知數 x 是多少？`, type: 'number', unit: '', answer: String(x), hint: `先減去 ${b}，再除以 ${a}。`, concept: '兩步簡易方程求解' };
+          return {
+            q: `【${cityName}古代機關】解兩步方程：${a}x + ${b} = ${a * x + b}，那麼未知數 x 是多少？`,
+            q_en: `[${cityEn} Ancient Mechanism] Solve the two-step equation: ${a}x + ${b} = ${a * x + b}. What is x?`,
+            type: 'number', unit: '', unit_en: '', answer: String(x),
+            hint: `先減去 ${b}，再除以 ${a}。`,
+            hint_en: `First subtract ${b}, then divide by ${a}.`,
+            concept: '兩步簡易方程求解'
+          };
         }
         case 'm5_area': {
           if (isEasy) {
             const b = randInt(8, 22), h = randInt(5, 15);
-            return { q: `【${cityName}花圃・基礎】一個平行四邊形花圃底邊長 ${b} 米，高 ${h} 米，面積是多少平方米？`, type: 'number', unit: '平方米', answer: String(b * h), hint: `平行四邊形面積 = ${b} × ${h}。`, concept: '平行四邊形面積公式' };
+            return {
+              q: `【${cityName}花圃・基礎】一個平行四邊形花圃底邊長 ${b} 米，高 ${h} 米，面積是多少平方米？`,
+              q_en: `[${cityEn} Flowerbed] A parallelogram flowerbed has a base of ${b} m and a height of ${h} m. What is its area in m²?`,
+              type: 'number', unit: '平方米', unit_en: 'm²', answer: String(b * h),
+              hint: `平行四邊形面積 = ${b} × ${h}。`,
+              hint_en: `Area of a parallelogram = ${b} × ${h}.`,
+              concept: '平行四邊形面積公式'
+            };
           }
           const b = randInt(6, 18) * 2, h = randInt(5, 18);
-          return { q: `【${cityName}魔法旗幟】一面三角形隊旗底邊長 ${b} 厘米，高 ${h} 厘米，面積是多少平方厘米？`, type: 'number', unit: '平方厘米', answer: String((b * h) / 2), hint: `三角形面積 = ${b} × ${h} ÷ 2！`, concept: '三角形面積公式 (底×高÷2)' };
+          return {
+            q: `【${cityName}魔法旗幟】一面三角形隊旗底邊長 ${b} 厘米，高 ${h} 厘米，面積是多少平方厘米？`,
+            q_en: `[${cityEn} Magic Flag] A triangular flag has a base of ${b} cm and a height of ${h} cm. What is its area in cm²?`,
+            type: 'number', unit: '平方厘米', unit_en: 'cm²', answer: String((b * h) / 2),
+            hint: `三角形面積 = ${b} × ${h} ÷ 2！`,
+            hint_en: `Area of a triangle = ${b} × ${h} ÷ 2!`,
+            concept: '三角形面積公式 (底×高÷2)'
+          };
         }
         case 'm5_vol': {
           if (isEasy) {
             const s = randInt(3, 9);
-            return { q: `【${cityName}魔方・基礎】一個正方體魔法盒邊長 ${s} 厘米，體積是多少立方厘米？`, type: 'number', unit: '立方厘米', answer: String(s * s * s), hint: `計算 ${s} × ${s} × ${s}。`, concept: '正方體體積公式' };
+            return {
+              q: `【${cityName}魔方・基礎】一個正方體魔法盒邊長 ${s} 厘米，體積是多少立方厘米？`,
+              q_en: `[${cityEn} Magic Cube] A cubic magic box has a side length of ${s} cm. What is its volume in cm³?`,
+              type: 'number', unit: '立方厘米', unit_en: 'cm³', answer: String(s * s * s),
+              hint: `計算 ${s} × ${s} × ${s}。`,
+              hint_en: `Calculate ${s} × ${s} × ${s}.`,
+              concept: '正方體體積公式'
+            };
           }
           const l = randInt(8, 18), w = randInt(4, 10), h = randInt(3, 8);
-          return { q: `【${cityName}寶藏箱】一個長方體寶箱長 ${l} 厘米、闊 ${w} 厘米、高 ${h} 厘米，體積是多少立方厘米？`, type: 'number', unit: '立方厘米', answer: String(l * w * h), hint: `計算 ${l} × ${w} × ${h}。`, concept: '長方體體積公式' };
+          return {
+            q: `【${cityName}寶藏箱】一個長方體寶箱長 ${l} 厘米、闊 ${w} 厘米、高 ${h} 厘米，體積是多少立方厘米？`,
+            q_en: `[${cityEn} Treasure Chest] A cuboid treasure chest is ${l} cm long, ${w} cm wide, and ${h} cm high. What is its volume in cm³?`,
+            type: 'number', unit: '立方厘米', unit_en: 'cm³', answer: String(l * w * h),
+            hint: `計算 ${l} × ${w} × ${h}。`,
+            hint_en: `Calculate ${l} × ${w} × ${h}.`,
+            concept: '長方體體積公式'
+          };
         }
         case 's5_3d': {
           const n = randInt(4, 8), names = { 4: '四', 5: '五', 6: '六', 7: '七', 8: '八' };
-          if (isEasy) return { q: `【${cityName}立體建築・基礎】一個「${names[n]}角柱體」共有多少個面？`, type: 'number', unit: '個', answer: String(n + 2), hint: `面數 = ${n} + 2。`, concept: '角柱體的面數規律 (n+2)' };
-          return { q: `【${cityName}立體建築】一個「${names[n]}角柱體」共有多少條稜（邊）？`, type: 'number', unit: '條', answer: String(n * 3), hint: `總稜數 = ${n} × 3。`, concept: '角柱體的稜數規律 (3n)' };
+          const enNames = { 4: 'quadrilateral', 5: 'pentagonal', 6: 'hexagonal', 7: 'heptagonal', 8: 'octagonal' };
+          if (isEasy) {
+            return {
+              q: `【${cityName}立體建築・基礎】一個「${names[n]}角柱體」共有多少個面？`,
+              q_en: `[${cityEn} 3D Architecture] How many faces does a ${enNames[n]} prism have?`,
+              type: 'number', unit: '個', unit_en: 'faces', answer: String(n + 2),
+              hint: `面數 = ${n} + 2。`,
+              hint_en: `Number of faces = ${n} + 2.`,
+              concept: '角柱體的面數規律 (n+2)'
+            };
+          }
+          return {
+            q: `【${cityName}立體建築】一個「${names[n]}角柱體」共有多少條稜（邊）？`,
+            q_en: `[${cityEn} 3D Architecture] How many edges does a ${enNames[n]} prism have?`,
+            type: 'number', unit: '條', unit_en: 'edges', answer: String(n * 3),
+            hint: `總稜數 = ${n} × 3。`,
+            hint_en: `Number of edges = ${n} × 3.`,
+            concept: '角柱體的稜數規律 (3n)'
+          };
         }
         case 's5_dir': {
           const pairs = [
-            { from: '東北方', ans: '西南方', opts: ['西南方', '西北方', '東南方'] },
-            { from: '東南方', ans: '西北方', opts: ['西北方', '西南方', '東北方'] },
-            { from: '西南方', ans: '東北方', opts: ['東北方', '東南方', '西北方'] }
+            {
+              from: '東北方', from_en: 'North-East', ans: '西南方',
+              opts: [
+                { label: '🧭 西南方', label_en: '🧭 South-West', value: '西南方', sub: '相反方向推理', sub_en: 'Opposite Direction' },
+                { label: '🧭 西北方', label_en: '🧭 North-West', value: '西北方', sub: '相反方向推理', sub_en: 'Opposite Direction' },
+                { label: '🧭 東南方', label_en: '🧭 South-East', value: '東南方', sub: '相反方向推理', sub_en: 'Opposite Direction' }
+              ]
+            },
+            {
+              from: '東南方', from_en: 'South-East', ans: '西北方',
+              opts: [
+                { label: '🧭 西北方', label_en: '🧭 North-West', value: '西北方', sub: '相反方向推理', sub_en: 'Opposite Direction' },
+                { label: '🧭 西南方', label_en: '🧭 South-West', value: '西南方', sub: '相反方向推理', sub_en: 'Opposite Direction' },
+                { label: '🧭 東北方', label_en: '🧭 North-East', value: '東北方', sub: '相反方向推理', sub_en: 'Opposite Direction' }
+              ]
+            }
           ];
           const p = pairs[randInt(0, pairs.length - 1)];
-          return { q: `【${cityName}往返路線】小樂由營地向「${p.from}」走到景點，回程返回營地時應該向哪個方向走？`, type: 'choice', options: p.opts.map(o => ({ label: `🧭 ${o}`, value: o, sub: '相反方向推理' })), answer: p.ans, hint: `東北↔西南、東南↔西北！`, concept: '八個方向的相反方向關係' };
+          return {
+            q: `【${cityName}往返路線】小樂由營地向「${p.from}」走到景點，回程返回營地時應該向哪個方向走？`,
+            q_en: `[${cityEn} Return Route] Leo walks ${p.from_en} from the camp to a landmark. Which direction should he walk to return to the camp?`,
+            type: 'choice', options: p.opts, answer: p.ans,
+            hint: `東北↔西南、東南↔西北！`,
+            hint_en: `North-East is opposite to South-West; South-East is opposite to North-West!`,
+            concept: '八個方向的相反方向關係'
+          };
         }
         case 'd5_bar_adv':
         default: {
           const unit = isEasy ? 100 : 1000, b2 = randInt(7, 16);
-          return { q: `【${cityName}景區客流統計】大數量棒形圖中每一格代表 ${unit} 人。假日有 ${b2} 格，假日共有多少位遊客？`, type: 'number', unit: '位', answer: String(b2 * unit), hint: `計算 ${b2} × ${unit}！`, concept: '大數量棒形圖閱讀' };
+          return {
+            q: `【${cityName}景區客流統計】大數量棒形圖中每一格代表 ${unit} 人。假日有 ${b2} 格，假日共有多少位遊客？`,
+            q_en: `[${cityEn} Visitor Flow] In a bar chart, each grid unit represents ${unit} people. On holidays, the bar reaches ${b2} units. How many visitors are there on holidays?`,
+            type: 'number', unit: '位', unit_en: 'visitors', answer: String(b2 * unit),
+            hint: `計算 ${b2} × ${unit}！`,
+            hint_en: `Multiply ${b2} × ${unit}!`,
+            concept: '大數量棒形圖閱讀'
+          };
         }
       }
     }
 
-    // 超級工作紙（奧數與邏輯推理題庫：每次出題皆生成不同數字 + 逐步引導解題階梯）
     function generateSuperChallenge(cls, cityId) {
       let qObj = null;
       let safety = 0;
@@ -1508,21 +1974,28 @@
             const isOn = rem <= onSec;
             return {
               q: `【香港維港燈光秀】維多利亞港海旁燈泡按規律「亮 ${onSec} 秒、之後熄滅 ${offSec} 秒、再亮 ${onSec} 秒……」循環閃動。請問第 ${targetSec} 秒時，燈泡是「亮著」還是「熄滅」？`,
+              q_en: `[Hong Kong Harbour Lights] Lights along Victoria Harbour flash in a repeating cycle: ON for ${onSec} seconds, then OFF for ${offSec} seconds. At the ${targetSec}th second, is the light ON or OFF?`,
               type: 'choice',
-              options: [{ label: '💡 亮著', value: '亮著', sub: '光芒閃耀中' }, { label: '🌑 熄滅', value: '熄滅', sub: '暫時休息中' }],
+              options: [
+                { label: '💡 亮著', label_en: '💡 ON', value: '亮著', sub: '光芒閃耀中', sub_en: 'Shining brightly' },
+                { label: '🌑 熄滅', label_en: '🌑 OFF', value: '熄滅', sub: '暫時休息中', sub_en: 'Resting' }
+              ],
               answer: isOn ? '亮著' : '熄滅',
               hint: `每 ${period} 秒為一組循環，用 ${targetSec} ÷ ${period} 看看餘數！`,
+              hint_en: `Every ${period} seconds forms one cycle. Divide ${targetSec} by ${period} and check the remainder!`,
               concept: '週期規律與餘數推理',
               steps: [
                 {
                   prompt: `第一步：燈泡「亮 ${onSec} 秒、熄滅 ${offSec} 秒」不斷重複，請問每多少秒為一個完整重複週期？`,
-                  type: 'number', unit: '秒', answer: String(period),
+                  prompt_en: `Step 1: The light stays ON for ${onSec}s and OFF for ${offSec}s. How many seconds make one complete cycle?`,
+                  type: 'number', unit: '秒', unit_en: 's', answer: String(period),
                   explanation: `正確！${onSec} + ${offSec} = ${period} 秒為一個完整循環週期。`
                 },
                 {
                   prompt: `第二步：用第 ${targetSec} 秒除以週期 ${period} 秒（${targetSec} ÷ ${period}），完整的組數共有多少組？`,
-                  type: 'number', unit: '組', answer: String(k),
-                  explanation: `太棒了！共有 ${k} 個完整週期（佔 ${k * period} 秒），剩下 ${rem === period ? period : rem} 秒進入新一組，前 ${onSec} 秒都是亮著、後 ${offSec} 秒熄滅，現在可以判斷最終答案了！`
+                  prompt_en: `Step 2: Divide ${targetSec} seconds by the cycle length ${period}s (${targetSec} ÷ ${period}). How many full cycles are there?`,
+                  type: 'number', unit: '組', unit_en: 'cycles', answer: String(k),
+                  explanation: `太棒了！共有 ${k} 個完整週期（佔 ${k * period} 秒），剩下 ${rem} 秒進入新一組，前 ${onSec} 秒都是亮著、後 ${offSec} 秒熄滅，現在可以判斷最終答案了！`
                 }
               ]
             };
@@ -1534,24 +2007,28 @@
             const ansItem = items[rem - 1];
             return {
               q: `【成都天府綠道】打卡點按照「銀杏、熊貓、竹林、川劇面譜」這 4 個圖案為一組循環排列，第 ${n} 個打卡點是什麼圖案？`,
+              q_en: `[Chengdu Greenway] Checkpoints repeat in a pattern of 4 icons: "Ginkgo, Panda, Bamboo, Opera Mask". What is the ${n}th checkpoint icon?`,
               type: 'choice',
               options: [
-                { label: '🍂 銀杏', value: '銀杏', sub: '每組第 1 個' },
-                { label: '🐼 熊貓', value: '熊貓', sub: '每組第 2 個' },
-                { label: '🎋 竹林', value: '竹林', sub: '每組第 3 個' }
+                { label: '🍂 銀杏', label_en: '🍂 Ginkgo', value: '銀杏', sub: '每組第 1 個', sub_en: '1st in cycle' },
+                { label: '🐼 熊貓', label_en: '🐼 Panda', value: '熊貓', sub: '每組第 2 個', sub_en: '2nd in cycle' },
+                { label: '🎋 竹林', label_en: '🎋 Bamboo', value: '竹林', sub: '每組第 3 個', sub_en: '3rd in cycle' }
               ],
               answer: ansItem,
               hint: `每 4 個一組，用 ${n} ÷ 4 求出餘數！`,
+              hint_en: `There are 4 icons per group. Divide ${n} by 4 to find the remainder!`,
               concept: '圖形週期排列推理',
               steps: [
                 {
                   prompt: `第一步：用 ${n} ÷ 4，完整的 4 個一組共有多少組？`,
-                  type: 'number', unit: '組', answer: String(k),
+                  prompt_en: `Step 1: Divide ${n} by 4. How many full groups of 4 are there?`,
+                  type: 'number', unit: '組', unit_en: 'groups', answer: String(k),
                   explanation: `正確！${k} × 4 = ${k * 4} 個打卡點。`
                 },
                 {
                   prompt: `第二步：${n} 減去 ${k * 4}，餘數是多少？（餘數 1 是銀杏、2 是熊貓、3 是竹林）`,
-                  type: 'number', unit: '', answer: String(rem),
+                  prompt_en: `Step 2: Subtract ${k * 4} from ${n}. What is the remainder? (1 = Ginkgo, 2 = Panda, 3 = Bamboo)`,
+                  type: 'number', unit: '', unit_en: '', answer: String(rem),
                   explanation: `完全正確！餘數是 ${rem}，對應每組的第 ${rem} 個圖案，快選出答案吧！`
                 }
               ]
@@ -1562,18 +2039,22 @@
             const totalLen = cars * len - (cars - 1) * overlap;
             return {
               q: `【重慶單軌列車】單軌列車有 ${cars} 節車廂，每節長 ${len} 米。每 2 節車廂重疊連結處長 ${overlap} 米。這列列車總長度是多少米？`,
-              type: 'number', unit: '米', answer: String(totalLen),
+              q_en: `[Chongqing Monorail] A monorail has ${cars} carriages, each ${len} m long. Each connection between 2 carriages overlaps by ${overlap} m. What is the total length of the train in metres?`,
+              type: 'number', unit: '米', unit_en: 'm', answer: String(totalLen),
               hint: `${cars} 節車廂中間共有 ${cars - 1} 個重疊連結處，記得減去重疊長度！`,
+              hint_en: `There are ${cars - 1} overlaps among ${cars} carriages. Subtract the overlapped length!`,
               concept: '重疊問題',
               steps: [
                 {
                   prompt: `第一步：如果沒有重疊，${cars} 節車廂（每節 ${len} 米）合共長多少米？`,
-                  type: 'number', unit: '米', answer: String(cars * len),
+                  prompt_en: `Step 1: Without any overlap, what is the total length of ${cars} carriages (${len} m each)?`,
+                  type: 'number', unit: '米', unit_en: 'm', answer: String(cars * len),
                   explanation: `對了！${cars} × ${len} = ${cars * len} 米。`
                 },
                 {
                   prompt: `第二步：${cars} 節車廂連接在一起，中間一共有多少個「重疊連結處」？`,
-                  type: 'number', unit: '個', answer: String(cars - 1),
+                  prompt_en: `Step 2: How many overlapping connections are there between ${cars} carriages?`,
+                  type: 'number', unit: '個', unit_en: 'overlaps', answer: String(cars - 1),
                   explanation: `聰明！共有 ${cars - 1} 個重疊處，共重疊了 ${(cars - 1) * overlap} 米，從 ${cars * len} 米減去它就是總長度！`
                 }
               ]
@@ -1584,18 +2065,22 @@
             const roadLen = gap * intervals;
             return {
               q: `【西安古城牆護衛】城牆一段直路長 ${roadLen} 米，每隔 ${gap} 米站立一位唐朝武士守衛（頭尾兩端都要站），一共站了多少位武士？`,
-              type: 'number', unit: '位', answer: String(intervals + 1),
+              q_en: `[Xi'an City Wall] Along a ${roadLen} m straight wall, a guard stands every ${gap} m, including at both ends. How many guards are there in total?`,
+              type: 'number', unit: '位', unit_en: 'guards', answer: String(intervals + 1),
               hint: `先算 ${roadLen} ÷ ${gap} 共有多少個間隔，兩端都站時，人數 = 間隔數 + 1！`,
+              hint_en: `First find the number of gaps (${roadLen} ÷ ${gap}). Since both ends have a guard, add 1!`,
               concept: '兩端都植的植樹問題',
               steps: [
                 {
                   prompt: `第一步：全長 ${roadLen} 米，每隔 ${gap} 米一段，這段路共被分成了多少個間隔？（${roadLen} ÷ ${gap}）`,
-                  type: 'number', unit: '個', answer: String(intervals),
+                  prompt_en: `Step 1: Divide ${roadLen} m by ${gap} m. How many intervals are there?`,
+                  type: 'number', unit: '個', unit_en: 'intervals', answer: String(intervals),
                   explanation: `正確！共有 ${intervals} 個間隔。`
                 },
                 {
                   prompt: `第二步：因為起點和終點兩端都要站守衛，武士總人數比間隔數多幾人？`,
-                  type: 'number', unit: '人', answer: '1',
+                  prompt_en: `Step 2: Since guards stand at both ends, how many more guards are there than intervals?`,
+                  type: 'number', unit: '人', unit_en: '', answer: '1',
                   explanation: `完全正確！兩端都植樹時「人數 = 間隔數 + 1」，把 ${intervals} + 1 填入主答案框吧！`
                 }
               ]
@@ -1611,18 +2096,22 @@
             const adjT2 = divisors.length > 0 ? t2 : 2;
             return {
               q: `【敦煌沙漠駱駝隊】商隊去程騎駱駝每小時行 ${v1} 公里，用了 ${adjT1} 小時到達；回程趕路只用了 ${adjT2} 小時回到起點，回程每小時行多少公里？`,
-              type: 'number', unit: '公里', answer: String(adjDist / adjT2),
+              q_en: `[Dunhuang Camel Caravan] A caravan travels at ${v1} km/h for ${adjT1} hours to reach an oasis. On the return trip along the same route, it takes only ${adjT2} hours. What is its return speed in km/h?`,
+              type: 'number', unit: '公里', unit_en: 'km/h', answer: String(adjDist / adjT2),
               hint: `先算出總路程（${v1} × ${adjT1} 公里），再除以回程時間 ${adjT2} 小時！`,
+              hint_en: `First find the total distance (${v1} × ${adjT1} km), then divide by the return time (${adjT2} hours)!`,
               concept: '歸總與路程速度時間關係',
               steps: [
                 {
                   prompt: `第一步：去程每小時行 ${v1} 公里，行了 ${adjT1} 小時，去程總路程是多少公里？`,
-                  type: 'number', unit: '公里', answer: String(adjDist),
+                  prompt_en: `Step 1: Traveling at ${v1} km/h for ${adjT1} hours, what is the total distance in km?`,
+                  type: 'number', unit: '公里', unit_en: 'km', answer: String(adjDist),
                   explanation: `對了！總路程是 ${v1} × ${adjT1} = ${adjDist} 公里。`
                 },
                 {
                   prompt: `第二步：回程路程同樣是 ${adjDist} 公里，用了 ${adjT2} 小時走完，用 ${adjDist} ÷ ${adjT2} 即可求得回程速度（輸入 ${adjT2} 確認）：`,
-                  type: 'number', unit: '小時', answer: String(adjT2),
+                  prompt_en: `Step 2: The return trip is also ${adjDist} km and takes ${adjT2} hours. Enter ${adjT2} to confirm the divisor:`,
+                  type: 'number', unit: '小時', unit_en: 'hrs', answer: String(adjT2),
                   explanation: `太好了！計算 ${adjDist} ÷ ${adjT2} 填入主作答區即可！`
                 }
               ]
@@ -1637,18 +2126,22 @@
             const timeTop = (topFloor - 1) * secPerFloor;
             return {
               q: `【北京天壇台階】小明從第 1 層走到第 ${midFloor} 層用了 ${timeMid} 秒。照這樣的速度，他從第 1 層走到第 ${topFloor} 層需要多少秒？`,
-              type: 'number', unit: '秒', answer: String(timeTop),
+              q_en: `[Beijing Temple Steps] Ming takes ${timeMid} seconds to walk from the 1st floor to the ${midFloor}th floor. At the same speed, how many seconds does it take to walk from the 1st floor to the ${topFloor}th floor?`,
+              type: 'number', unit: '秒', unit_en: 's', answer: String(timeTop),
               hint: `從第 1 層走到第 ${midFloor} 層只爬了 ${midFloor - 1} 段樓梯間隔！`,
+              hint_en: `Walking from the 1st to the ${midFloor}th floor means climbing ${midFloor - 1} flights of stairs!`,
               concept: '爬樓梯間隔推理問題',
               steps: [
                 {
                   prompt: `第一步：從第 1 層走到第 ${midFloor} 層，實際上爬了多少段樓梯間隔？（${midFloor} - 1）`,
-                  type: 'number', unit: '段', answer: String(midFloor - 1),
+                  prompt_en: `Step 1: From the 1st floor to the ${midFloor}th floor, how many flights of stairs did Ming climb? (${midFloor} - 1)`,
+                  type: 'number', unit: '段', unit_en: 'flights', answer: String(midFloor - 1),
                   explanation: `聰明！爬 ${midFloor - 1} 段用了 ${timeMid} 秒，所以每爬 1 段需要 ${secPerFloor} 秒！`
                 },
                 {
                   prompt: `第二步：從第 1 層走到第 ${topFloor} 層，一共要爬多少段樓梯間隔？（${topFloor} - 1）`,
-                  type: 'number', unit: '段', answer: String(topFloor - 1),
+                  prompt_en: `Step 2: From the 1st floor to the ${topFloor}th floor, how many flights of stairs are there? (${topFloor} - 1)`,
+                  type: 'number', unit: '段', unit_en: 'flights', answer: String(topFloor - 1),
                   explanation: `完全正確！${topFloor - 1} 段 × 每段 ${secPerFloor} 秒，就是總秒數了！`
                 }
               ]
@@ -1664,18 +2157,22 @@
             const delay = randInt(2, 4);
             return {
               q: `【香港渡輪相遇】維港兩岸相距 ${dist} 公里，兩艘渡輪分別以每小時 ${v1} 公里和 ${v2} 公里同時對開，中途兩船同時停船禮讓耽誤了 ${delay} 分鐘，兩船開出後多少分鐘相遇？`,
-              type: 'number', unit: '分鐘', answer: String(travelMin + delay),
+              q_en: `[Hong Kong Ferry Meet] Two piers are ${dist} km apart. Two ferries sail towards each other at ${v1} km/h and ${v2} km/h at the same time. Both pause for ${delay} minutes on the way. After how many minutes do they meet?`,
+              type: 'number', unit: '分鐘', unit_en: 'mins', answer: String(travelMin + delay),
               hint: `兩船速度和是 ${v1 + v2} 公里/小時，先算行駛 ${dist} 公里所需的分鐘數，再加上停船耽誤的 ${delay} 分鐘！`,
+              hint_en: `Their combined speed is ${v1 + v2} km/h. Find the sailing time for ${dist} km in minutes, then add the ${delay}-minute pause!`,
               concept: '行程問題中的相遇時間',
               steps: [
                 {
                   prompt: `第一步：兩艘渡輪對開，每小時合共拉近多少公里？（${v1} + ${v2}）`,
-                  type: 'number', unit: '公里', answer: String(v1 + v2),
+                  prompt_en: `Step 1: What is the combined speed of the two ferries in km/h? (${v1} + ${v2})`,
+                  type: 'number', unit: '公里', unit_en: 'km/h', answer: String(v1 + v2),
                   explanation: `對了！速度和為 ${v1 + v2} 公里/小時（即每分鐘行 0.5 公里）。`
                 },
                 {
                   prompt: `第二步：行駛 ${dist} 公里需要 ${travelMin} 分鐘，再加上中途同時停船耽誤的 ${delay} 分鐘，請問耽誤了幾分鐘？`,
-                  type: 'number', unit: '分鐘', answer: String(delay),
+                  prompt_en: `Step 2: Sailing ${dist} km takes ${travelMin} minutes. How many minutes did both ferries pause?`,
+                  type: 'number', unit: '分鐘', unit_en: 'mins', answer: String(delay),
                   explanation: `太棒了！把行駛時間 ${travelMin} 分鐘 + 耽誤時間 ${delay} 分鐘填入主答案框吧！`
                 }
               ]
@@ -1685,18 +2182,22 @@
             const n1 = randInt(3, 6), n2 = randInt(7, 12);
             return {
               q: `【成都熊貓基地】若 ${n1} 隻大熊貓 ${n1} 天吃 ${n1} 個竹筍，照這樣的速度計算，${n2} 隻大熊貓吃 ${n2} 個竹筍需要多少天？`,
-              type: 'number', unit: '天', answer: String(n1),
+              q_en: `[Chengdu Panda Base] If ${n1} giant pandas eat ${n1} bamboo shoots in ${n1} days, at the same rate, how many days do ${n2} giant pandas need to eat ${n2} bamboo shoots?`,
+              type: 'number', unit: '天', unit_en: 'days', answer: String(n1),
               hint: `先想一想：1 隻大熊貓吃 1 個竹筍需要多少天？`,
+              hint_en: `Think first: how many days does 1 panda need to eat 1 bamboo shoot?`,
               concept: '歸一問題與邏輯陷阱',
               steps: [
                 {
                   prompt: `第一步：${n1} 隻大熊貓在 ${n1} 天裡各自吃了 1 個竹筍，請問「1 隻大熊貓吃 1 個竹筍」需要多少天？`,
-                  type: 'number', unit: '天', answer: String(n1),
+                  prompt_en: `Step 1: Each of the ${n1} pandas ate 1 bamboo shoot in ${n1} days. How many days does 1 panda take to eat 1 shoot?`,
+                  type: 'number', unit: '天', unit_en: 'days', answer: String(n1),
                   explanation: `完全正確！每隻熊貓獨立進食，1 隻熊貓吃 1 個竹筍就是需要 ${n1} 天。`
                 },
                 {
                   prompt: `第二步：現在有 ${n2} 隻大熊貓同時一起吃 ${n2} 個竹筍（每人分到 1 個），需要多少天？`,
-                  type: 'number', unit: '天', answer: String(n1),
+                  prompt_en: `Step 2: Now ${n2} pandas eat ${n2} bamboo shoots together (1 each). How many days does it take?`,
+                  type: 'number', unit: '天', unit_en: 'days', answer: String(n1),
                   explanation: `太聰明了！答案就是 ${n1} 天，快填進主作答區吧！`
                 }
               ]
@@ -1705,25 +2206,28 @@
           case 'cq': {
             const scenarios = [
               { d: 12, vUp: 4, vDown: 6, avg: 4.8, tUp: 3, tDown: 2 },
-              { d: 24, vUp: 6, vDown: 8, avg: 6.86, tUp: 4, tDown: 3, exact: false },
-              { d: 30, vUp: 6, vDown: 10, avg: 7.5, tUp: 5, tDown: 3, exact: true },
-              { d: 15, vUp: 3, vDown: 5, avg: 3.75, tUp: 5, tDown: 3, exact: true }
-            ].filter(s => s.exact !== false);
+              { d: 30, vUp: 6, vDown: 10, avg: 7.5, tUp: 5, tDown: 3 },
+              { d: 15, vUp: 3, vDown: 5, avg: 3.75, tUp: 5, tDown: 3 }
+            ];
             const sc = scenarios[randInt(0, scenarios.length - 1)];
             return {
               q: `【重慶山城步道】上山每小時行 ${sc.vUp} 公里，沿原路下山每小時行 ${sc.vDown} 公里。假設單程山路長 ${sc.d} 公里，全程往返的平均時速是多少公里？`,
-              type: 'number', unit: '公里/小時', answer: String(sc.avg),
+              q_en: `[Chongqing Mountain Trail] A hiker walks uphill at ${sc.vUp} km/h and downhill along the same ${sc.d} km path at ${sc.vDown} km/h. What is the average speed for the whole round trip in km/h?`,
+              type: 'number', unit: '公里/小時', unit_en: 'km/h', answer: String(sc.avg),
               hint: `平均時速 = 往返總路程（${sc.d * 2} 公里）÷ 總時間（${sc.tUp} + ${sc.tDown} 小時）！`,
+              hint_en: `Average speed = Total round-trip distance (${sc.d * 2} km) ÷ Total time (${sc.tUp} + ${sc.tDown} hours)!`,
               concept: '往復行程的平均速率',
               steps: [
                 {
                   prompt: `第一步：單程 ${sc.d} 公里，上山與下山「往返總路程」是多少公里？`,
-                  type: 'number', unit: '公里', answer: String(sc.d * 2),
+                  prompt_en: `Step 1: A one-way trip is ${sc.d} km. What is the total round-trip distance in km?`,
+                  type: 'number', unit: '公里', unit_en: 'km', answer: String(sc.d * 2),
                   explanation: `對了！總路程是 ${sc.d} × 2 = ${sc.d * 2} 公里。`
                 },
                 {
                   prompt: `第二步：上山用 ${sc.tUp} 小時，下山用 ${sc.tDown} 小時，往返「總時間」是多少小時？`,
-                  type: 'number', unit: '小時', answer: String(sc.tUp + sc.tDown),
+                  prompt_en: `Step 2: Uphill takes ${sc.tUp} hours and downhill takes ${sc.tDown} hours. What is the total time in hours?`,
+                  type: 'number', unit: '小時', unit_en: 'hrs', answer: String(sc.tUp + sc.tDown),
                   explanation: `太棒了！用總路程 ${sc.d * 2} ÷ 總時間 ${sc.tUp + sc.tDown}，就是平均時速！`
                 }
               ]
@@ -1733,18 +2237,22 @@
             const side = randInt(8, 16);
             return {
               q: `【西安兵馬俑方陣】將軍把陶俑排成一個實心正方形方陣，最外層每邊有 ${side} 個陶俑，最外層一圈共有多少個陶俑？`,
-              type: 'number', unit: '個', answer: String((side - 1) * 4),
+              q_en: `[Xi'an Terracotta Array] Terracotta warriors form a solid square array with ${side} warriors on each outer side. How many warriors are on the outermost perimeter?`,
+              type: 'number', unit: '個', unit_en: 'warriors', answer: String((side - 1) * 4),
               hint: `四個角落的陶俑被重複數了，計算 (${side} - 1) × 4！`,
+              hint_en: `The 4 corner warriors are counted twice. Calculate (${side} - 1) × 4!`,
               concept: '方陣最外層點數計算',
               steps: [
                 {
                   prompt: `第一步：如果直接把 4 條邊相加（${side} × 4），會算出多少個？`,
-                  type: 'number', unit: '個', answer: String(side * 4),
+                  prompt_en: `Step 1: If you multiply ${side} × 4 directly, what number do you get?`,
+                  type: 'number', unit: '個', unit_en: '', answer: String(side * 4),
                   explanation: `正確！但正方形有 4 個頂角被重複計算了兩次。`
                 },
                 {
                   prompt: `第二步：減去被重複數的 4 個角落陶俑，需要從 ${side * 4} 減去多少？`,
-                  type: 'number', unit: '個', answer: '4',
+                  prompt_en: `Step 2: How many corner warriors were counted twice and need to be subtracted from ${side * 4}?`,
+                  type: 'number', unit: '個', unit_en: '', answer: '4',
                   explanation: `完全正確！${side * 4} - 4 = ${(side - 1) * 4} 個，快填入主答案框吧！`
                 }
               ]
@@ -1761,18 +2269,22 @@
             const rateA = p.total / p.a, rateB = p.total / p.b;
             return {
               q: `【敦煌莫高窟修復】甲隊單獨修復一幅壁畫要 ${p.a} 天，乙隊單獨修復要 ${p.b} 天。兩隊合作一起修復，需要多少天完成？`,
-              type: 'number', unit: '天', answer: String(p.ans),
+              q_en: `[Dunhuang Mural Restoration] Team A alone takes ${p.a} days to restore a mural, while Team B alone takes ${p.b} days. How many days will it take if both teams work together?`,
+              type: 'number', unit: '天', unit_en: 'days', answer: String(p.ans),
               hint: `設壁畫總工作量為 ${p.total} 份，先算甲、乙每天各自完成幾份！`,
+              hint_en: `Let the total work be ${p.total} units. Find how many units Team A and Team B finish per day!`,
               concept: '合作工程問題（設數法）',
               steps: [
                 {
                   prompt: `第一步：假設壁畫總工作量為 ${p.total} 份，甲隊 ${p.a} 天完成，甲隊每天完成多少份？（${p.total} ÷ ${p.a}）`,
-                  type: 'number', unit: '份', answer: String(rateA),
+                  prompt_en: `Step 1: Let total work be ${p.total} units. Team A finishes in ${p.a} days. How many units does Team A complete per day? (${p.total} ÷ ${p.a})`,
+                  type: 'number', unit: '份', unit_en: 'units', answer: String(rateA),
                   explanation: `對了！甲每天完成 ${rateA} 份，乙每天完成 ${p.total} ÷ ${p.b} = ${rateB} 份。`
                 },
                 {
                   prompt: `第二步：兩隊合作，每天合共可以完成多少份？（${rateA} + ${rateB}）`,
-                  type: 'number', unit: '份', answer: String(rateA + rateB),
+                  prompt_en: `Step 2: Working together, how many units do both teams complete per day? (${rateA} + ${rateB})`,
+                  type: 'number', unit: '份', unit_en: 'units', answer: String(rateA + rateB),
                   explanation: `太棒了！用總工作量 ${p.total} ÷ 每天合作份數 ${rateA + rateB}，就是合作完成的天數！`
                 }
               ]
@@ -1789,18 +2301,22 @@
             const p = pairs[randInt(0, pairs.length - 1)];
             return {
               q: `【北京故宮文物】一批古籍每 ${p.d1} 本一數餘 ${p.rem} 本，每 ${p.d2} 本一數也餘 ${p.rem} 本。已知這批古籍超過 10 本，它最少有多少本？`,
-              type: 'number', unit: '本', answer: String(p.lcm + p.rem),
+              q_en: `[Beijing Palace Relics] A batch of ancient books leaves a remainder of ${p.rem} when counted in groups of ${p.d1}, and also leaves a remainder of ${p.rem} when counted in groups of ${p.d2}. Given there are more than 10 books, what is the minimum number of books?`,
+              type: 'number', unit: '本', unit_en: 'books', answer: String(p.lcm + p.rem),
               hint: `先找 ${p.d1} 和 ${p.d2} 的最小公倍數，再加上餘數 ${p.rem}！`,
+              hint_en: `Find the LCM of ${p.d1} and ${p.d2}, then add the remainder ${p.rem}!`,
               concept: '公倍數與同餘問題',
               steps: [
                 {
                   prompt: `第一步：如果不算多出來的 ${p.rem} 本，古籍數量必須同時是 ${p.d1} 和 ${p.d2} 的倍數。請問 ${p.d1} 和 ${p.d2} 的最小公倍數是多少？`,
-                  type: 'number', unit: '', answer: String(p.lcm),
+                  prompt_en: `Step 1: Find the Least Common Multiple (LCM) of ${p.d1} and ${p.d2}:`,
+                  type: 'number', unit: '', unit_en: '', answer: String(p.lcm),
                   explanation: `完全正確！${p.d1} 和 ${p.d2} 的最小公倍數是 ${p.lcm}。`
                 },
                 {
                   prompt: `第二步：把最小公倍數 ${p.lcm} 加上每次多出來的餘數 ${p.rem} 本，餘數是多少本？`,
-                  type: 'number', unit: '本', answer: String(p.rem),
+                  prompt_en: `Step 2: Add the remainder ${p.rem} to the LCM ${p.lcm}. What is the remainder?`,
+                  type: 'number', unit: '本', unit_en: 'books', answer: String(p.rem),
                   explanation: `太棒了！${p.lcm} + ${p.rem} = ${p.lcm + p.rem} 本，快填入主答案框吧！`
                 }
               ]
@@ -1811,7 +2327,7 @@
     }
 
     // ---------------------------------------------------------
-    // 4. 狀態管理與 Google Sheets 雙向同步（支援跨裝置存檔還原）
+    // 4. 狀態管理與 Google Sheets 雙向同步
     // ---------------------------------------------------------
     const GOOGLE_SHEETS_WEBHOOK_URL = "";
 
@@ -1827,6 +2343,8 @@
       selectedStrandId: 'number',
       selectedTopicId: 'n4_mixed',
       wsMode: 'star',
+      questionLang: 'zh', // 'zh' 或 'en'
+      speechRate: 1.0,    // 語速倍率：0.7 (慢), 1.0 (正常), 1.25 (快)
       wsAdaptiveLevel: 2,
       wsWrongCount: 0,
       wsCorrectCount: 0,
@@ -2004,41 +2522,8 @@
       document.getElementById('intro-view').classList.remove('hidden');
     }
 
-    function switchLoginCover(type) {
+    function openRulesModal() {
       playSFX('click');
-      const img = document.getElementById('login-cover-img');
-      const btnMission = document.getElementById('btn-preview-mission');
-      const btnPassport = document.getElementById('btn-preview-passport');
-      if (!img) return;
-      delete img.dataset.fbStep;
-      delete img.dataset.triedPng;
-
-      if (type === 'mission') {
-        img.src = 'image_000.jpeg';
-        img.alt = 'Professor π 的任務令';
-        img.onerror = function() { handleMissionImgError(this); };
-        btnMission.className = 'flex-1 text-[11px] font-black py-1 px-2 rounded-lg bg-amber-400 text-slate-950 transition';
-        btnPassport.className = 'flex-1 text-[11px] font-bold py-1 px-2 rounded-lg text-amber-200 hover:bg-white/10 transition';
-      } else {
-        img.src = 'images/image_00.jpg';
-        img.alt = '數學魔法護照封面';
-        img.onerror = function() {
-          if (!this.dataset.triedPng) { this.dataset.triedPng = '1'; this.src = 'images/image_00.png'; }
-          else { this.onerror = null; this.src = 'images/page_20.jpg'; }
-        };
-        btnPassport.className = 'flex-1 text-[11px] font-black py-1 px-2 rounded-lg bg-amber-400 text-slate-950 transition';
-        btnMission.className = 'flex-1 text-[11px] font-bold py-1 px-2 rounded-lg text-amber-200 hover:bg-white/10 transition';
-      }
-    }
-
-    function openRulesModal(isPreGameBriefing = false) {
-      if (!isPreGameBriefing) playSFX('click');
-      const btn = document.getElementById('rules-modal-confirm-btn');
-      if (btn) {
-        btn.textContent = isPreGameBriefing
-          ? '⚔️ 接受 Professor π 的任務令，正式進入魔法城市！ ✨'
-          : '⚔️ 我已閱讀任務令與通關守則，返回冒險！ ✨';
-      }
       document.getElementById('rules-modal').classList.remove('hidden');
     }
 
@@ -2136,13 +2621,11 @@
       });
       state.activeCityId = latestUnlockedId;
       renderGameWorld();
-
-      // 玩之前自動先彈出「Professor π 的任務令 + 通關守則」給學生看
-      openRulesModal(true);
     }
 
     function logout() {
       playSFX('click');
+      stopSpeech();
       state.userKey = null;
       state.inputNum = '';
       document.getElementById('disp-num').textContent = '__';
@@ -2154,7 +2637,6 @@
       playSFX('wrong');
       const statusEl = document.getElementById('stage-city-status');
       if (!statusEl) return;
-      const oldText = statusEl.textContent;
       statusEl.textContent = `🔒 需先覺醒「${prevCityName}」才能解鎖！`;
       statusEl.className = 'text-xs font-black px-3 py-0.5 rounded-full bg-rose-500 text-white';
       setTimeout(() => renderGameWorld(), 1800);
@@ -2483,10 +2965,74 @@
     }
 
     // ---------------------------------------------------------
-    // 6B. 工作紙作答、逐步引導提示、自動轉選擇題與 1.5s 防亂答
+    // 6B. 工作紙作答、雙語切換、朗讀、逐步引導提示與防亂答
     // ---------------------------------------------------------
+    function setQuestionLang(lang) {
+      playSFX('click');
+      stopSpeech();
+      state.questionLang = lang;
+      const btnZh = document.getElementById('btn-lang-zh');
+      const btnEn = document.getElementById('btn-lang-en');
+      if (btnZh && btnEn) {
+        if (lang === 'zh') {
+          btnZh.className = 'px-2.5 py-1 rounded-lg text-xs font-black bg-amber-400 text-slate-950 transition';
+          btnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+        } else {
+          btnEn.className = 'px-2.5 py-1 rounded-lg text-xs font-black bg-amber-400 text-slate-950 transition';
+          btnZh.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition';
+        }
+      }
+      renderCurrentQuestionDisplay();
+    }
+
+    function renderCurrentQuestionDisplay() {
+      const q = state.wsCurrentQ;
+      if (!q) return;
+      const isEn = state.questionLang === 'en';
+
+      const langBadge = document.getElementById('ws-lang-indicator');
+      if (langBadge) {
+        langBadge.textContent = isEn ? '🇬🇧 English Question Mode' : '🇭🇰 中文題目模式';
+      }
+
+      document.getElementById('ws-question-text').textContent = isEn ? (q.q_en || q.q) : q.q;
+
+      const hintBox = document.getElementById('ws-hint-display-box');
+      const hintTextEl = document.getElementById('ws-hint-display-text');
+      if (hintBox && !hintBox.classList.contains('hidden') && hintTextEl) {
+        hintTextEl.textContent = isEn ? (q.hint_en || q.hint) : q.hint;
+      }
+
+      const numBox = document.getElementById('ws-number-box');
+      const choiceBox = document.getElementById('ws-choice-box');
+
+      if (q.type === 'choice') {
+        numBox.classList.add('hidden');
+        choiceBox.classList.remove('hidden');
+        choiceBox.innerHTML = q.options.map(opt => {
+          const dispLabel = isEn ? (opt.label_en || opt.label) : opt.label;
+          const dispSub = isEn ? (opt.sub_en || opt.sub || '') : (opt.sub || '');
+          return `
+            <button type="button" onclick="submitChoiceAnswer('${opt.value}')" class="game-btn w-full bg-white hover:bg-amber-50 border-2 border-slate-300 hover:border-amber-500 rounded-2xl p-3.5 text-left flex items-center justify-between">
+              <span class="font-black text-base sm:text-lg text-slate-900">${dispLabel}</span>
+              <span class="text-xs font-bold text-slate-500">${dispSub}</span>
+            </button>
+          `;
+        }).join('');
+      } else {
+        choiceBox.classList.add('hidden');
+        numBox.classList.remove('hidden');
+        document.getElementById('ws-unit-display').textContent = isEn ? (q.unit_en || q.unit || '') : (q.unit || '');
+      }
+
+      if (!document.getElementById('ws-step-hint-panel').classList.contains('hidden')) {
+        renderStepHintUI();
+      }
+    }
+
     function launchWorksheet(mode) {
       playSFX('click');
+      stopSpeech();
       state.wsMode = mode;
       state.wsAdaptiveLevel = 2;
       state.wsWrongCount = 0;
@@ -2521,14 +3067,17 @@
 
     function closeWorksheetModal() {
       playSFX('click');
+      stopSpeech();
       document.getElementById('worksheet-modal').classList.add('hidden');
     }
 
     function loadNextWorksheetQuestion() {
+      stopSpeech();
       state.wsAnswer = '';
       state.wsStepIdx = 0;
       document.getElementById('ws-answer-display').textContent = '?';
       document.getElementById('ws-feedback-box').classList.add('hidden');
+      document.getElementById('ws-hint-display-box').classList.add('hidden');
       document.getElementById('ws-step-hint-panel').classList.add('hidden');
 
       const player = getPlayer(state.userKey);
@@ -2565,26 +3114,7 @@
         stepBtn.classList.remove('hidden');
       }
 
-      document.getElementById('ws-question-text').textContent = state.wsCurrentQ.q;
-
-      const numBox = document.getElementById('ws-number-box');
-      const choiceBox = document.getElementById('ws-choice-box');
-
-      if (state.wsCurrentQ.type === 'choice') {
-        numBox.classList.add('hidden');
-        choiceBox.classList.remove('hidden');
-        choiceBox.innerHTML = state.wsCurrentQ.options.map(opt => `
-          <button type="button" onclick="submitChoiceAnswer('${opt.value}')" class="game-btn w-full bg-white hover:bg-amber-50 border-2 border-slate-300 hover:border-amber-500 rounded-2xl p-3.5 text-left flex items-center justify-between">
-            <span class="font-black text-base sm:text-lg text-slate-900">${opt.label}</span>
-            <span class="text-xs font-bold text-slate-500">${opt.sub || ''}</span>
-          </button>
-        `).join('');
-      } else {
-        choiceBox.classList.add('hidden');
-        numBox.classList.remove('hidden');
-        document.getElementById('ws-unit-display').textContent = state.wsCurrentQ.unit || '';
-      }
-
+      renderCurrentQuestionDisplay();
       state.questionShownAt = Date.now();
     }
 
@@ -2598,6 +3128,7 @@
     function renderStepHintUI() {
       const q = state.wsCurrentQ;
       if (!q || !Array.isArray(q.steps)) return;
+      const isEn = state.questionLang === 'en';
 
       const totalSteps = q.steps.length;
       const historyList = document.getElementById('ws-step-history-list');
@@ -2628,13 +3159,14 @@
 
       const curStep = q.steps[state.wsStepIdx];
       progressTag.textContent = `第 ${state.wsStepIdx + 1} 步 / 共 ${totalSteps} 步`;
-      document.getElementById('ws-step-prompt').textContent = curStep.prompt;
+      document.getElementById('ws-step-prompt').textContent = isEn ? (curStep.prompt_en || curStep.prompt) : curStep.prompt;
       document.getElementById('ws-step-feedback').classList.add('hidden');
 
+      const stepUnit = isEn ? (curStep.unit_en || curStep.unit || '') : (curStep.unit || '');
       const inputWrap = document.getElementById('ws-step-input-wrap');
       inputWrap.innerHTML = `
         <input type="text" inputmode="decimal" id="ws-step-input" placeholder="輸入此步答案" class="w-32 px-3 py-1.5 rounded-xl border-2 border-indigo-400 font-mono font-black text-base text-slate-900 focus:outline-none">
-        <span class="text-xs font-black text-slate-700">${curStep.unit || ''}</span>
+        <span class="text-xs font-black text-slate-700">${stepUnit}</span>
         <button type="button" onclick="verifyStepAnswer()" class="game-btn bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black px-3.5 py-2 rounded-xl">
           驗證此步 ✔
         </button>
@@ -2732,6 +3264,7 @@
     }
 
     function evaluateWorksheetAnswer() {
+      stopSpeech();
       const userAns = String(state.wsAnswer).trim();
       const correctAns = String(state.wsCurrentQ.answer).trim();
       const isCorrect = (userAns === correctAns) || (!isNaN(userAns) && !isNaN(correctAns) && Math.abs(parseFloat(userAns) - parseFloat(correctAns)) < 0.001);
@@ -2769,6 +3302,10 @@
           state.wsSessionWeaknesses.push(state.wsCurrentQ.concept);
         }
 
+        const activeHint = state.questionLang === 'en'
+          ? (state.wsCurrentQ.hint_en || state.wsCurrentQ.hint)
+          : state.wsCurrentQ.hint;
+
         if (state.wsMode === 'super') {
           openStepHintPanel();
           fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-rose-100 border-rose-400 text-rose-950';
@@ -2780,7 +3317,7 @@
         }
 
         fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-rose-100 border-rose-400 text-rose-950';
-        fbBox.innerHTML = `❌ 這題還差一點點喔！（不直接公佈答案，先記住提示：<strong>${state.wsCurrentQ.hint}</strong>）<br>🌱 系統已為你調整為基礎適異題，繼續加油！`;
+        fbBox.innerHTML = `❌ 這題還差一點點喔！（不直接公佈答案，先記住提示：<strong>${activeHint}</strong>）<br>🌱 系統已為你調整為基礎適異題，繼續加油！`;
         setTimeout(() => loadNextWorksheetQuestion(), 2200);
       }
     }
@@ -2883,94 +3420,72 @@
       const weakListEl = document.getElementById('rep-weakness-list');
       let weaknessSummaryText = '表現優秀，無明顯失分難點';
       if (state.wsSessionWeaknesses.length === 0) {
-        weakListEl.innerHTML = `<div class="text-emerald-800 font-bold">🌟 太棒了！你在本次練習中一次過掌握所有核心概念，沒有出現失誤難點！</div>`;
+        weakListEl.innerHTML = `<div class="text-emerald-800 font-bold">🌟 太棒了！你在本次工作紙一次答對所有題目，完全掌握了「${state.wsMode === 'star' ? topicObj.name : state.wsCurrentQ.concept}」的核心概念！</div>`;
       } else {
-        weaknessSummaryText = state.wsSessionWeaknesses.join('、');
+        weaknessSummaryText = state.wsSessionWeaknesses.join('；');
         weakListEl.innerHTML = state.wsSessionWeaknesses.map(w => `
-          <div class="bg-white/80 p-2.5 rounded-xl border border-rose-200">
-            <div class="font-black text-rose-800">⚠️ 需加強知識點：${w}</div>
-            <div class="text-xs text-slate-700 mt-0.5">💡 溫習建議：${topicObj ? topicObj.weaknessNote : '作答前多利用草稿紙寫出計算步驟並驗算。'}</div>
+          <div class="bg-white p-2.5 rounded-xl border border-rose-200">
+            <div class="font-bold text-rose-800">• 易錯概念：${w}</div>
+            <div class="text-slate-600 mt-0.5">💡 建議複習：${state.wsMode === 'star' ? topicObj.weaknessNote : state.wsCurrentQ.hint}</div>
           </div>
         `).join('');
       }
 
       syncToGoogleSheets({
-        timestamp: new Date().toLocaleString('zh-HK', { hour12: false }),
+        timestamp: new Date().toLocaleString('zh-HK'),
         class: player.class,
         number: player.number,
         city: city.name,
         energy: energy.name,
-        challengeGrade: state.wsMode === 'star' ? GRADE_INFO[state.selectedGrade].label : '奧數拔尖',
-        strand: state.wsMode === 'star' ? strandObj.strandName : '高階思維',
+        mode: state.wsMode === 'star' ? `星級工作紙(${state.selectedGrade})` : '超級工作紙(奧數)',
+        strand: state.wsMode === 'star' ? strandObj.strandName : '奧數推理',
         topic: state.wsMode === 'star' ? topicObj.name : state.wsCurrentQ.concept,
-        mode: state.wsMode === 'star' ? '星級工作紙' : '超級工作紙',
-        totalAttempts: state.wsTotalAttempts,
-        correctCount: state.wsCorrectCount,
-        weaknesses: weaknessSummaryText,
-        crystalsEarned: actualCrystals
+        crystalsEarned: actualCrystals,
+        dollarsEarned: earnedDollars,
+        accuracy: `${acc}%`,
+        weaknesses: weaknessSummaryText
       });
 
       document.getElementById('report-modal').classList.remove('hidden');
     }
 
     function closeReportAndCollect() {
-      playSFX('correct');
+      playSFX('click');
       document.getElementById('report-modal').classList.add('hidden');
-      grantCrystals(pendingCrystalsReward);
+      awardCrystals(pendingCrystalsReward);
       pendingCrystalsReward = 0;
     }
 
-    // ---------------------------------------------------------
-    // 6C. 水晶頒發與城市覺醒判定
-    // ---------------------------------------------------------
-    function grantCrystals(amount) {
+    function awardCrystals(amount) {
       const player = getPlayer(state.userKey);
-      if (amount <= 0) {
-        renderGameWorld();
-        return;
+      const cityProg = player.cities[state.activeCityId];
+
+      if (amount > 0) {
+        const cur = cityProg.crystals[state.activeEnergyId] || 0;
+        cityProg.crystals[state.activeEnergyId] = Math.min(3, cur + amount);
       }
-      const cityId = state.activeCityId;
-      const energyId = state.activeEnergyId;
-      const cProg = player.cities[cityId];
 
-      cProg.crystals[energyId] = Math.min(3, (cProg.crystals[energyId] || 0) + amount);
+      let lit = 0;
+      ENERGIES.forEach(e => { if ((cityProg.crystals[e.id] || 0) >= 3) lit++; });
 
-      const allSixDone = ENERGIES.every(e => (cProg.crystals[e.id] || 0) >= 3);
-      let newlyAwakened = false;
-
-      if (allSixDone && !cProg.awakened) {
-        cProg.awakened = true;
-        player.dollars += 500;
-        newlyAwakened = true;
+      const justAwakened = (lit === 6 && !cityProg.awakened);
+      if (justAwakened) {
+        cityProg.awakened = true;
+        player.dollars = (player.dollars || 0) + 500;
       }
 
       saveLocalDB();
       renderGameWorld();
 
-      if (newlyAwakened) {
+      if (justAwakened) {
         playSFX('victory');
-        const city = CITIES_DATA.find(c => c.id === cityId);
-        const cityIdx = CITIES_DATA.findIndex(c => c.id === cityId);
-        const nextCity = CITIES_DATA[cityIdx + 1];
+        const city = CITIES_DATA.find(c => c.id === state.activeCityId);
+        const curIdx = CITIES_DATA.findIndex(c => c.id === state.activeCityId);
+        const nextCity = CITIES_DATA[curIdx + 1];
         document.getElementById('awaken-title').textContent = nextCity
-          ? `${city.name} • 城市覺醒！（已解鎖 ${nextCity.name}）`
-          : `${city.name} • 全國六大城市終極覺醒！`;
+          ? `${city.name} • 城市覺醒！（下一站「${nextCity.name}」已解鎖！）`
+          : `${city.name} • 城市覺醒！（全部六大城市圓滿通關！）`;
         document.getElementById('awaken-modal').classList.remove('hidden');
-        syncToGoogleSheets({
-          timestamp: new Date().toLocaleString('zh-HK', { hour12: false }),
-          class: player.class,
-          number: player.number,
-          city: city.name,
-          energy: '全城覺醒',
-          challengeGrade: '城市通關',
-          strand: '城市覺醒獎勵',
-          topic: `${city.name} 6能量圓滿`,
-          mode: '城市覺醒',
-          totalAttempts: 0,
-          correctCount: 0,
-          weaknesses: '無',
-          crystalsEarned: 0
-        });
       }
     }
 
@@ -2980,12 +3495,12 @@
     }
 
     // ---------------------------------------------------------
-    // 7. Maths Dollars 魔法兌換舖邏輯
+    // 6C. Maths Dollars 魔法兌換舖
     // ---------------------------------------------------------
     function openShopModal() {
       playSFX('click');
       document.getElementById('shop-feedback-banner').classList.add('hidden');
-      renderShopUI();
+      renderShopModal();
       document.getElementById('shop-modal').classList.remove('hidden');
     }
 
@@ -2994,98 +3509,175 @@
       document.getElementById('shop-modal').classList.add('hidden');
     }
 
-    function renderShopUI() {
+    function renderShopModal() {
       const player = getPlayer(state.userKey);
       if (!player) return;
+      if (!Array.isArray(player.ownedEmojis)) player.ownedEmojis = [];
+      if (typeof player.equippedEmoji !== 'string') player.equippedEmoji = '';
+
       document.getElementById('shop-balance-disp').textContent = `$${player.dollars || 0}`;
       document.getElementById('shop-equipped-disp').textContent = player.equippedEmoji || '無';
 
       const grid = document.getElementById('shop-items-grid');
       grid.innerHTML = EMOJI_SHOP_ITEMS.map(item => {
-        const owned = (player.ownedEmojis || []).includes(item.emoji);
+        const owned = player.ownedEmojis.includes(item.emoji);
         const equipped = player.equippedEmoji === item.emoji;
         const canAfford = (player.dollars || 0) >= item.price;
 
-        let btnHtml = '';
+        let actionBtnHtml = '';
         if (equipped) {
-          btnHtml = `<button type="button" onclick="toggleEquipEmoji('${item.emoji}')" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-black text-xs">✅ 佩戴中（點擊卸下）</button>`;
+          actionBtnHtml = `<button type="button" onclick="unequipEmoji()" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-black text-xs shadow">✅ 佩戴中（點擊卸下）</button>`;
         } else if (owned) {
-          btnHtml = `<button type="button" onclick="toggleEquipEmoji('${item.emoji}')" class="game-btn w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs">✨ 換上佩戴</button>`;
+          actionBtnHtml = `<button type="button" onclick="equipEmoji('${item.emoji}')" class="game-btn w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs">✨ 點擊裝備佩戴</button>`;
         } else if (canAfford) {
-          btnHtml = `<button type="button" onclick="buyShopEmoji('${item.id}')" class="game-btn game-btn-gold w-full py-2 rounded-xl font-black text-xs">💰 $${item.price} 兌換</button>`;
+          actionBtnHtml = `<button type="button" onclick="buyEmojiItem('${item.id}')" class="game-btn game-btn-gold w-full py-2 rounded-xl font-black text-xs">💰 兌換 ($${item.price})</button>`;
         } else {
-          btnHtml = `<button type="button" disabled class="w-full py-2 rounded-xl bg-slate-200 text-slate-400 font-black text-xs cursor-not-allowed">🔒 需 $${item.price}</button>`;
+          actionBtnHtml = `<button type="button" disabled class="w-full py-2 rounded-xl bg-slate-200 text-slate-400 font-bold text-xs cursor-not-allowed">💰 尚欠 $${item.price - (player.dollars || 0)}</button>`;
         }
 
         return `
-          <div class="rounded-2xl p-3 border-2 ${equipped ? 'border-emerald-500 bg-emerald-50/60' : owned ? 'border-indigo-300 bg-white' : 'border-amber-200 bg-white'} flex flex-col items-center text-center justify-between shadow-sm">
-            <span class="text-[10px] font-black px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 mb-1">${item.rarity}</span>
-            <div class="text-4xl sm:text-5xl my-1.5">${item.emoji}</div>
+          <div class="rounded-2xl border-2 p-3 flex flex-col items-center text-center justify-between transition ${
+            equipped ? 'bg-amber-50 border-amber-500 shadow-md' : owned ? 'bg-indigo-50/50 border-indigo-300' : 'bg-white border-slate-200'
+          }">
+            <div class="w-full flex justify-between items-center text-[10px] font-black">
+              <span class="bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full">${item.rarity}</span>
+              <span class="text-amber-700">$${item.price}</span>
+            </div>
+            <div class="text-4xl my-2.5 drop-shadow">${item.emoji}</div>
             <div class="font-serif-tc font-black text-xs sm:text-sm text-slate-900 mb-2">${item.name}</div>
-            ${btnHtml}
+            ${actionBtnHtml}
           </div>
         `;
       }).join('');
     }
 
-    function buyShopEmoji(itemId) {
+    function buyEmojiItem(itemId) {
       const player = getPlayer(state.userKey);
       const item = EMOJI_SHOP_ITEMS.find(i => i.id === itemId);
-      const banner = document.getElementById('shop-feedback-banner');
       if (!player || !item) return;
 
-      if ((player.ownedEmojis || []).includes(item.emoji)) return;
+      const banner = document.getElementById('shop-feedback-banner');
+      banner.classList.remove('hidden');
+
       if ((player.dollars || 0) < item.price) {
         playSFX('wrong');
-        banner.classList.remove('hidden');
         banner.className = 'rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2 bg-rose-100 border-rose-400 text-rose-900';
-        banner.textContent = `❌ Maths Dollars 不足！兌換「${item.name}」需要 $${item.price}。`;
+        banner.textContent = `❌ Maths Dollars 不足，無法兌換「${item.emoji} ${item.name}」！`;
         return;
       }
 
-      playSFX('victory');
-      player.dollars -= item.price;
-      if (!player.ownedEmojis) player.ownedEmojis = [];
-      player.ownedEmojis.push(item.emoji);
-      player.equippedEmoji = item.emoji;
-      saveLocalDB();
+      if (!Array.isArray(player.ownedEmojis)) player.ownedEmojis = [];
+      if (!player.ownedEmojis.includes(item.emoji)) {
+        player.dollars -= item.price;
+        player.ownedEmojis.push(item.emoji);
+        player.equippedEmoji = item.emoji;
+        saveLocalDB();
+        playSFX('victory');
 
-      banner.classList.remove('hidden');
-      banner.className = 'rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-      banner.textContent = `🎉 兌換成功！已扣除 $${item.price}，並為你自動佩戴「${item.emoji} ${item.name}」！`;
+        banner.className = 'rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
+        banner.textContent = `🎉 兌換成功！已扣除 $${item.price} Maths Dollars，並自動為你佩戴「${item.emoji} ${item.name}」！`;
 
-      renderShopUI();
-      renderGameWorld();
+        renderShopModal();
+        renderGameWorld();
 
-      syncToGoogleSheets({
-        timestamp: new Date().toLocaleString('zh-HK', { hour12: false }),
-        class: player.class,
-        number: player.number,
-        city: '魔法兌換舖',
-        energy: '徽章兌換',
-        challengeGrade: '-',
-        strand: '商店消費',
-        topic: `兌換 ${item.emoji} ${item.name} (-$${item.price})`,
-        mode: '商店兌換',
-        totalAttempts: 0,
-        correctCount: 0,
-        weaknesses: '無',
-        crystalsEarned: 0
-      });
+        syncToGoogleSheets({
+          timestamp: new Date().toLocaleString('zh-HK'),
+          class: player.class,
+          number: player.number,
+          city: '魔法兌換舖',
+          energy: '商店兌換',
+          mode: `兌換徽章(${item.emoji}${item.name})`,
+          strand: '商店系統',
+          topic: `花費 $${item.price}`,
+          crystalsEarned: 0,
+          dollarsEarned: -item.price,
+          accuracy: '100%',
+          weaknesses: '無'
+        });
+      }
     }
 
-    function toggleEquipEmoji(emoji) {
+    function equipEmoji(emojiChar) {
+      playSFX('correct');
+      const player = getPlayer(state.userKey);
+      if (!player) return;
+      player.equippedEmoji = emojiChar;
+      saveLocalDB();
+      renderShopModal();
+      renderGameWorld();
+    }
+
+    function unequipEmoji() {
       playSFX('click');
       const player = getPlayer(state.userKey);
       if (!player) return;
-      player.equippedEmoji = (player.equippedEmoji === emoji) ? '' : emoji;
+      player.equippedEmoji = '';
       saveLocalDB();
-      renderShopUI();
+      renderShopModal();
       renderGameWorld();
     }
 
     // ---------------------------------------------------------
-    // 8. 41大景點明信片珍藏相簿
+    // 7. 魔法草稿計算畫板
+    // ---------------------------------------------------------
+    let scratchOpen = false, isDrawing = false, ctx = null;
+
+    function toggleScratchpad() {
+      playSFX('click');
+      scratchOpen = !scratchOpen;
+      const mainCol = document.getElementById('ws-main-col');
+      const scratchCol = document.getElementById('ws-scratch-col');
+      if (scratchOpen) {
+        mainCol.className = 'col-span-12 lg:col-span-7 flex flex-col justify-between space-y-4';
+        scratchCol.classList.remove('hidden');
+        setTimeout(initCanvasSize, 50);
+      } else {
+        mainCol.className = 'col-span-12 lg:col-span-12 flex flex-col justify-between space-y-4';
+        scratchCol.classList.add('hidden');
+      }
+    }
+
+    function initCanvasSize() {
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      ctx = canvas.getContext('2d');
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#1E293B';
+    }
+
+    function clearScratchpad() {
+      playSFX('click');
+      const canvas = document.getElementById('scratch-canvas');
+      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function setupScratchpadEvents() {
+      const canvas = document.getElementById('scratch-canvas');
+      if (!canvas) return;
+      const getPos = (e) => {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      };
+      const start = (e) => { isDrawing = true; const p = getPos(e); if (ctx) { ctx.beginPath(); ctx.moveTo(p.x, p.y); } };
+      const move = (e) => { if (!isDrawing || !ctx) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { isDrawing = false; };
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      window.addEventListener('mouseup', end);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      window.addEventListener('touchend', end);
+    }
+
+    // ---------------------------------------------------------
+    // 8. 41大景點明信片相簿
     // ---------------------------------------------------------
     function openAlbumModal() {
       playSFX('click');
@@ -3094,24 +3686,24 @@
       let html = '';
 
       CITIES_DATA.forEach(city => {
-        const cProg = player.cities[city.id];
         city.landmarks.forEach(lm => {
-          const unlocked = (cProg.crystals[lm.unlockEnergy] || 0) >= 3;
-          const eName = ENERGIES.find(e => e.id === lm.unlockEnergy).name;
+          const unlocked = (player.cities[city.id].crystals[lm.unlockEnergy] || 0) >= 3;
+          const energyName = ENERGIES.find(e => e.id === lm.unlockEnergy).name;
           html += `
-            <div class="rounded-2xl overflow-hidden border-2 ${unlocked ? 'border-amber-500 shadow-lg bg-white' : 'border-slate-300 bg-slate-100'} flex flex-col">
-              <div class="aspect-[4/3] bg-slate-900 relative overflow-hidden">
+            <div class="rounded-2xl overflow-hidden border-2 ${unlocked ? 'border-amber-500 bg-amber-50' : 'border-slate-300 bg-slate-100'} shadow">
+              <div class="aspect-[4/3] bg-slate-900 relative">
                 <img src="${lm.img}" alt="${lm.name}" 
                      onerror="this.onerror=null; this.src='https://placehold.co/400x300/1E293B/FBBF24?text=${encodeURIComponent(lm.name)}';"
-                     class="w-full h-full object-cover ${unlocked ? '' : 'grayscale opacity-50'}">
-                <span class="absolute top-2 left-2 bg-slate-900/80 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded">${city.name}</span>
-                ${unlocked 
-                  ? '<span class="absolute bottom-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded shadow">✨ 已珍藏</span>'
-                  : `<span class="absolute bottom-2 right-2 bg-slate-800/90 text-slate-300 text-[10px] font-bold px-2 py-0.5 rounded">🔒 需${eName}</span>`
-                }
+                     class="w-full h-full object-cover ${unlocked ? '' : 'grayscale opacity-65'}">
+                <span class="absolute top-2 left-2 bg-slate-950/80 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full">
+                  ${city.name} • P.${String(lm.page).padStart(2, '0')}
+                </span>
               </div>
-              <div class="p-2.5 text-center">
+              <div class="p-2.5">
                 <div class="font-serif-tc font-black text-xs sm:text-sm text-slate-900 truncate">${lm.name}</div>
+                <div class="text-[11px] font-bold mt-0.5 ${unlocked ? 'text-emerald-700' : 'text-slate-500'}">
+                  ${unlocked ? '✨ 彩色手繪版已解鎖' : `🔒 點亮「${energyName}能量」解鎖`}
+                </div>
               </div>
             </div>
           `;
@@ -3128,14 +3720,14 @@
     }
 
     // ---------------------------------------------------------
-    // 8B. 同班龍虎榜與個人進步軌跡控制邏輯
+    // 8B. 同班龍虎榜與個人進步軌跡
     // ---------------------------------------------------------
-    async function openLeaderboardModal() {
+    function openLeaderboardModal() {
       playSFX('click');
+      renderLeaderboardContent();
       document.getElementById('leaderboard-modal').classList.remove('hidden');
-      renderLeaderboardAndGrowth();
       if (GOOGLE_SHEETS_WEBHOOK_URL) {
-        await refreshCloudLeaderboard();
+        refreshCloudLeaderboard();
       }
     }
 
@@ -3145,173 +3737,160 @@
     }
 
     async function refreshCloudLeaderboard() {
-      playSFX('click');
       const btn = document.getElementById('lb-sync-btn');
-      btn.textContent = '⏳ 同步中...';
-      btn.disabled = true;
+      if (btn) btn.textContent = '⏳ 同步中...';
       await fetchCloudLeaderboardFromSheets();
-      btn.textContent = '🔄 同步雲端排名';
-      btn.disabled = false;
-      renderLeaderboardAndGrowth();
+      if (btn) btn.textContent = '🔄 同步雲端排名';
+      renderLeaderboardContent();
     }
 
-    function renderLeaderboardAndGrowth() {
-      const me = getPlayer(state.userKey);
-      const myClass = me.class;
+    function renderLeaderboardContent() {
+      const player = getPlayer(state.userKey);
+      if (!player) return;
 
-      document.getElementById('lb-modal-title').textContent = `🏆 ${myClass} 班數學魔法龍虎榜與個人進步`;
-      document.getElementById('lb-class-list-title').textContent = `🏅 ${myClass} 班同班同學積分榜（依累積水晶排序）`;
+      const cls = player.class;
+      document.getElementById('lb-modal-title').textContent = `🏆 ${cls} 班數學魔法龍虎榜與個人進步`;
+      document.getElementById('lb-my-header').textContent = `${cls} 班 ${player.number} 號 • 個人進步軌跡`;
 
       let myCrystals = 0, myAwakened = 0;
       CITIES_DATA.forEach(c => {
-        Object.values(me.cities[c.id].crystals).forEach(v => myCrystals += v);
-        if (me.cities[c.id].awakened) myAwakened++;
+        Object.values(player.cities[c.id].crystals).forEach(v => myCrystals += v);
+        if (player.cities[c.id].awakened) myAwakened++;
       });
 
-      const logs = me.logs || [];
-      let totalAtt = 0, totalCorr = 0;
-      logs.forEach(l => {
-        totalAtt += Number(l.totalAttempts || 0);
-        totalCorr += Number(l.correctCount || 0);
-      });
-      const avgAcc = totalAtt > 0 ? Math.round((totalCorr / totalAtt) * 100) : null;
+      const logs = player.logs || [];
+      const accValues = logs.map(l => parseInt(String(l.accuracy || '0').replace('%', ''), 10)).filter(n => !isNaN(n));
+      const avgAcc = accValues.length > 0 ? Math.round(accValues.reduce((a, b) => a + b, 0) / accValues.length) : null;
 
-      document.getElementById('lb-my-header').textContent = `${me.class} 班 ${me.number} 號${me.equippedEmoji ? ' ' + me.equippedEmoji : ''} • 個人成長檔案`;
       document.getElementById('lb-my-crystals').textContent = `${myCrystals} 顆`;
       document.getElementById('lb-my-sessions').textContent = `${logs.length} 次`;
       document.getElementById('lb-my-acc').textContent = avgAcc !== null ? `${avgAcc}%` : '--%';
 
       const trendEl = document.getElementById('lb-my-trend');
-      if (logs.length >= 2) {
-        const lastLog = logs[logs.length - 1];
-        const prevLog = logs[logs.length - 2];
-        const lastAcc = Math.round((lastLog.correctCount / Math.max(1, lastLog.totalAttempts)) * 100);
-        const prevAcc = Math.round((prevLog.correctCount / Math.max(1, prevLog.totalAttempts)) * 100);
-        if (lastAcc > prevAcc) trendEl.textContent = `進步 +${lastAcc - prevAcc}% 🚀`;
-        else if (lastAcc === prevAcc) trendEl.textContent = '表現穩定 ⭐';
-        else trendEl.textContent = '繼續努力 💪';
-      } else if (logs.length === 1) {
-        trendEl.textContent = '完成首次挑戰 🎉';
+      if (accValues.length >= 2) {
+        const diff = accValues[accValues.length - 1] - accValues[0];
+        if (diff > 0) {
+          trendEl.textContent = `進步 +${diff}% 🚀`;
+          trendEl.className = 'text-sm sm:text-base font-black text-emerald-300 mt-1';
+        } else if (diff === 0) {
+          trendEl.textContent = '保持高水準 ⭐';
+          trendEl.className = 'text-sm sm:text-base font-black text-amber-300 mt-1';
+        } else {
+          trendEl.textContent = '持續挑戰中 💪';
+          trendEl.className = 'text-sm sm:text-base font-black text-sky-300 mt-1';
+        }
       } else {
-        trendEl.textContent = '等待首次挑戰 🧭';
+        trendEl.textContent = '穩步啟航 ✨';
+        trendEl.className = 'text-sm sm:text-base font-black text-pink-300 mt-1';
       }
 
-      const recentBars = document.getElementById('lb-recent-bars');
-      if (logs.length === 0) {
-        recentBars.innerHTML = `<div class="text-slate-400 py-1">尚未有完成紀錄，快去點選城市能量徽章開始第一次修煉吧！</div>`;
+      const recentLogs = logs.slice(-5);
+      const barsEl = document.getElementById('lb-recent-bars');
+      if (recentLogs.length === 0) {
+        barsEl.innerHTML = `<div class="text-slate-400 italic">尚未有完成工作紙紀錄，快去點亮第一顆水晶吧！</div>`;
       } else {
-        const recent5 = logs.slice(-5);
-        recentBars.innerHTML = recent5.map((item, idx) => {
-          const acc = Math.round((item.correctCount / Math.max(1, item.totalAttempts)) * 100);
+        barsEl.innerHTML = recentLogs.map((item, idx) => {
+          const pct = Math.min(100, Math.max(10, parseInt(String(item.accuracy || '100').replace('%', ''), 10) || 100));
           return `
             <div class="flex items-center gap-2">
-              <span class="w-28 sm:w-36 truncate text-indigo-100 font-bold">#${logs.length - recent5.length + idx + 1} ${item.topic || item.strand}</span>
+              <span class="w-16 text-slate-300 shrink-0">第 ${logs.length - recentLogs.length + idx + 1} 次</span>
+              <span class="w-28 truncate text-amber-200 shrink-0">${item.topic || item.mode}</span>
               <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full" style="width: ${acc}%"></div>
+                <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full" style="width: ${pct}%"></div>
               </div>
-              <span class="w-10 text-right font-mono font-black text-amber-300">${acc}%</span>
+              <span class="w-10 text-right font-black text-emerald-300">${pct}%</span>
             </div>
           `;
         }).join('');
       }
 
-      const rosterMap = new Map();
-      Object.values(state.db).forEach(p => {
-        if (p.class !== myClass) return;
-        let cSum = 0, aSum = 0;
-        CITIES_DATA.forEach(c => {
-          Object.values(p.cities[c.id].crystals).forEach(v => cSum += v);
-          if (p.cities[c.id].awakened) aSum++;
-        });
-        rosterMap.set(String(p.number).padStart(2, '0'), {
-          class: p.class,
-          number: String(p.number).padStart(2, '0'),
-          emoji: p.equippedEmoji || '',
-          crystals: cSum,
-          awakened: aSum,
-          dollars: p.dollars || 0
-        });
-      });
+      const classRosterMap = new Map();
 
       if (Array.isArray(state.cloudLeaderboard)) {
-        document.getElementById('lb-source-tag').textContent = '資料來源：☁️ Google Sheets 即時全班雲端排名';
-        state.cloudLeaderboard.forEach(row => {
-          if (String(row.class) !== myClass) return;
-          const numPad = String(row.number).padStart(2, '0');
-          const existing = rosterMap.get(numPad);
-          const cloudCrystals = Number(row.totalCrystals || 0);
-          const cloudAwakened = Number(row.awakenedCities || 0);
-          const cloudDollars = Number(row.dollars || 0);
-          let cloudEmoji = '';
-          try {
-            if (row.saveData) {
-              const parsed = typeof row.saveData === 'string' ? JSON.parse(row.saveData) : row.saveData;
-              cloudEmoji = parsed.equippedEmoji || '';
-            }
-          } catch (e) {}
+        state.cloudLeaderboard
+          .filter(row => String(row.class) === cls)
+          .forEach(row => {
+            const numStr = String(row.number).padStart(2, '0');
+            let rowEmoji = '';
+            try {
+              if (row.saveData) {
+                const parsed = typeof row.saveData === 'string' ? JSON.parse(row.saveData) : row.saveData;
+                rowEmoji = parsed.equippedEmoji || '';
+              }
+            } catch (e) {}
+            classRosterMap.set(numStr, {
+              number: numStr,
+              crystals: Number(row.totalCrystals || 0),
+              awakened: Number(row.awakenedCities || 0),
+              dollars: Number(row.dollars || 0),
+              equippedEmoji: rowEmoji
+            });
+          });
+        document.getElementById('lb-source-tag').textContent = '資料來源：Google Sheets 全班即時雲端總表 ☁️';
+      } else {
+        document.getElementById('lb-source-tag').textContent = '資料來源：本機裝置紀錄';
+      }
 
-          if (!existing || cloudCrystals >= existing.crystals) {
-            rosterMap.set(numPad, {
-              class: myClass,
-              number: numPad,
-              emoji: cloudEmoji || existing?.emoji || '',
-              crystals: Math.max(cloudCrystals, existing?.crystals || 0),
-              awakened: Math.max(cloudAwakened, existing?.awakened || 0),
-              dollars: Math.max(cloudDollars, existing?.dollars || 0)
+      Object.values(state.db)
+        .filter(p => p.class === cls)
+        .forEach(p => {
+          let cSum = 0, aSum = 0;
+          CITIES_DATA.forEach(c => {
+            Object.values(p.cities[c.id].crystals).forEach(v => cSum += v);
+            if (p.cities[c.id].awakened) aSum++;
+          });
+          const existing = classRosterMap.get(p.number);
+          if (!existing || cSum >= existing.crystals) {
+            classRosterMap.set(p.number, {
+              number: p.number,
+              crystals: cSum,
+              awakened: aSum,
+              dollars: p.dollars || 0,
+              equippedEmoji: p.equippedEmoji || ''
             });
           }
         });
-      }
 
-      const sortedList = Array.from(rosterMap.values()).sort((a, b) => {
+      const sortedList = Array.from(classRosterMap.values()).sort((a, b) => {
         if (b.crystals !== a.crystals) return b.crystals - a.crystals;
         if (b.awakened !== a.awakened) return b.awakened - a.awakened;
         return b.dollars - a.dollars;
       });
 
-      const myRankIdx = sortedList.findIndex(r => r.number === me.number);
-      document.getElementById('lb-my-rank-badge').textContent = `班內排名：第 ${myRankIdx >= 0 ? myRankIdx + 1 : 1} 名 / 共 ${sortedList.length} 人`;
+      const myRankIdx = sortedList.findIndex(r => r.number === player.number);
+      const myRankNum = myRankIdx >= 0 ? myRankIdx + 1 : 1;
+      document.getElementById('lb-my-rank-badge').textContent = `班內排名：第 ${myRankNum} 名 / 共 ${sortedList.length} 人`;
 
       const tbody = document.getElementById('lb-tbody');
       tbody.innerHTML = sortedList.map((row, idx) => {
-        const isMe = row.number === me.number;
+        const isMe = row.number === player.number;
         const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        const badgeStr = row.equippedEmoji ? ` ${row.equippedEmoji}` : '';
         return `
-          <tr class="${isMe ? 'bg-amber-100/90 font-black' : 'hover:bg-amber-50/50'}">
-            <td class="py-2.5 px-3 text-base font-black">${medal}</td>
-            <td class="py-2.5 px-3 font-bold text-slate-900">
-              ${row.class} 班 ${row.number} 號 ${row.emoji ? `<span class="text-base ml-0.5">${row.emoji}</span>` : ''}
-              ${isMe ? '<span class="ml-1 text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded">我</span>' : ''}
-            </td>
-            <td class="py-2.5 px-3 text-xs font-bold text-indigo-800">${getRankBadgeTitle(row.crystals, row.awakened, idx)}</td>
+          <tr class="${isMe ? 'bg-amber-100/90 font-black text-slate-950' : 'hover:bg-amber-50/40 text-slate-800'}">
+            <td class="py-2.5 px-3 font-black">${medal}</td>
+            <td class="py-2.5 px-3">${cls} 班 ${row.number} 號${badgeStr} ${isMe ? '<span class="ml-1 text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded">我</span>' : ''}</td>
+            <td class="py-2.5 px-3 text-xs font-bold text-indigo-900">${getRankBadgeTitle(row.crystals, row.awakened, idx)}</td>
             <td class="py-2.5 px-3 font-black text-sky-700">💎 ${row.crystals} 顆</td>
-            <td class="py-2.5 px-3 font-bold text-emerald-700">${row.awakened} / 6 城</td>
-            <td class="py-2.5 px-3 font-black text-amber-700">$${row.dollars}</td>
+            <td class="py-2.5 px-3 font-bold text-emerald-700">👑 ${row.awakened} / 6</td>
+            <td class="py-2.5 px-3 font-bold text-amber-700">$${row.dollars}</td>
           </tr>
         `;
       }).join('');
     }
 
     // ---------------------------------------------------------
-    // 9. 玩家資料持久化、魔法草稿畫板與教師控制台函式
+    // 9. 資料持久化與教師後台 (密碼: 257626)
     // ---------------------------------------------------------
-    function saveLocalDB() {
-      try {
-        localStorage.setItem('magic_china_rpg_v3', JSON.stringify(state.db));
-      } catch (e) {}
-    }
-
-    function getPlayer(userKey) {
-      if (!userKey) return null;
-      const [cls, num] = userKey.split('-');
-      if (!state.db[userKey]) {
+    function getPlayer(key) {
+      if (!key) return null;
+      if (!state.db[key]) {
+        const [cls, num] = key.split('-');
         const cities = {};
         CITIES_DATA.forEach(c => {
-          const crystals = {};
-          ENERGIES.forEach(e => { crystals[e.id] = 0; });
-          cities[c.id] = { crystals, awakened: false };
+          cities[c.id] = { crystals: { courage: 0, growth: 0, wisdom: 0, breakthrough: 0, persist: 0, shine: 0 }, awakened: false };
         });
-        state.db[userKey] = {
+        state.db[key] = {
           class: cls,
           number: num,
           dollars: 0,
@@ -3326,111 +3905,39 @@
         };
         saveLocalDB();
       }
-      CITIES_DATA.forEach(c => {
-        if (!state.db[userKey].cities[c.id]) {
-          const crystals = {};
-          ENERGIES.forEach(e => { crystals[e.id] = 0; });
-          state.db[userKey].cities[c.id] = { crystals, awakened: false };
-        }
-      });
-      if (!state.db[userKey].strandCounts) state.db[userKey].strandCounts = { number: 0, measure: 0, shape: 0, data: 0 };
-      if (!state.db[userKey].logs) state.db[userKey].logs = [];
-      if (!state.db[userKey].streak) state.db[userKey].streak = { count: 0, lastCrystalDate: '' };
-      if (!Array.isArray(state.db[userKey].ownedEmojis)) state.db[userKey].ownedEmojis = [];
-      if (typeof state.db[userKey].equippedEmoji !== 'string') state.db[userKey].equippedEmoji = '';
-      if (typeof state.db[userKey].lastSuperCrystalDate !== 'string') state.db[userKey].lastSuperCrystalDate = '';
-      ensureDailyStats(state.db[userKey]);
-      return state.db[userKey];
-    }
-
-    let scratchInitialized = false;
-    let isDrawing = false;
-
-    function toggleScratchpad() {
-      playSFX('click');
-      const mainCol = document.getElementById('ws-main-col');
-      const scratchCol = document.getElementById('ws-scratch-col');
-      const isHidden = scratchCol.classList.contains('hidden');
-
-      if (isHidden) {
-        scratchCol.classList.remove('hidden');
-        mainCol.classList.remove('lg:col-span-12');
-        mainCol.classList.add('lg:col-span-7');
-        initScratchCanvas();
-      } else {
-        scratchCol.classList.add('hidden');
-        mainCol.classList.remove('lg:col-span-7');
-        mainCol.classList.add('lg:col-span-12');
+      if (!state.db[key].strandCounts) {
+        state.db[key].strandCounts = { number: 0, measure: 0, shape: 0, data: 0 };
       }
+      if (typeof state.db[key].lastSuperCrystalDate !== 'string') {
+        state.db[key].lastSuperCrystalDate = '';
+      }
+      if (!Array.isArray(state.db[key].ownedEmojis)) {
+        state.db[key].ownedEmojis = [];
+      }
+      if (typeof state.db[key].equippedEmoji !== 'string') {
+        state.db[key].equippedEmoji = '';
+      }
+      ensureDailyStats(state.db[key]);
+      return state.db[key];
     }
 
-    function initScratchCanvas() {
-      const canvas = document.getElementById('scratch-canvas');
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width || 320;
-      canvas.height = rect.height || 240;
-
-      if (scratchInitialized) return;
-      scratchInitialized = true;
-
-      const ctx = canvas.getContext('2d');
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#1E293B';
-
-      const getPos = (e) => {
-        const r = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - r.left, y: clientY - r.top };
-      };
-
-      const startDraw = (e) => {
-        isDrawing = true;
-        const pos = getPos(e);
-        ctx.beginPath();
-        ctx.moveTo(pos.x, pos.y);
-      };
-
-      const moveDraw = (e) => {
-        if (!isDrawing) return;
-        e.preventDefault();
-        const pos = getPos(e);
-        ctx.lineTo(pos.x, pos.y);
-        ctx.stroke();
-      };
-
-      const endDraw = () => { isDrawing = false; };
-
-      canvas.addEventListener('mousedown', startDraw);
-      canvas.addEventListener('mousemove', moveDraw);
-      window.addEventListener('mouseup', endDraw);
-      canvas.addEventListener('touchstart', startDraw, { passive: false });
-      canvas.addEventListener('touchmove', moveDraw, { passive: false });
-      canvas.addEventListener('touchend', endDraw);
+    function saveLocalDB() {
+      localStorage.setItem('magic_china_rpg_v3', JSON.stringify(state.db));
     }
 
-    function clearScratchpad() {
-      playSFX('click');
-      const canvas = document.getElementById('scratch-canvas');
-      if (!canvas) return;
-      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-    }
-
-    const TEACHER_PASSCODE = "257626";
-    let teacherPwInput = "";
+    let teacherPwInput = '';
 
     function openTeacherModal() {
       playSFX('click');
-      teacherPwInput = "";
-      document.getElementById('teacher-pw-disp').textContent = '______';
+      teacherPwInput = '';
+      updateTeacherPwDisplay();
       document.getElementById('teacher-pw-err').textContent = '';
       document.getElementById('teacher-auth-modal').classList.remove('hidden');
     }
 
     function closeTeacherAuthModal() {
       playSFX('click');
+      teacherPwInput = '';
       document.getElementById('teacher-auth-modal').classList.add('hidden');
     }
 
@@ -3438,32 +3945,42 @@
       playSFX('click');
       if (teacherPwInput.length >= 6) return;
       teacherPwInput += digit;
-      document.getElementById('teacher-pw-disp').textContent = '●'.repeat(teacherPwInput.length).padEnd(6, '_');
+      updateTeacherPwDisplay();
       document.getElementById('teacher-pw-err').textContent = '';
+      if (teacherPwInput.length === 6) {
+        submitTeacherPw();
+      }
     }
 
     function clearTeacherPw() {
       playSFX('click');
-      teacherPwInput = "";
-      document.getElementById('teacher-pw-disp').textContent = '______';
+      teacherPwInput = '';
+      updateTeacherPwDisplay();
       document.getElementById('teacher-pw-err').textContent = '';
     }
 
-    async function submitTeacherPw() {
-      if (teacherPwInput !== TEACHER_PASSCODE) {
+    function updateTeacherPwDisplay() {
+      const disp = document.getElementById('teacher-pw-disp');
+      if (!disp) return;
+      const masked = '●'.repeat(teacherPwInput.length).padEnd(6, '_');
+      disp.textContent = masked;
+    }
+
+    function submitTeacherPw() {
+      if (teacherPwInput === '257626') {
+        playSFX('correct');
+        document.getElementById('teacher-auth-modal').classList.add('hidden');
+        teacherPwInput = '';
+        renderTeacherTable();
+        document.getElementById('teacher-modal').classList.remove('hidden');
+        if (GOOGLE_SHEETS_WEBHOOK_URL) {
+          syncTeacherCloudRoster();
+        }
+      } else {
         playSFX('wrong');
-        document.getElementById('teacher-pw-err').textContent = '❌ 密碼錯誤！僅限教師進入。';
-        teacherPwInput = "";
-        document.getElementById('teacher-pw-disp').textContent = '______';
-        return;
-      }
-      playSFX('correct');
-      document.getElementById('teacher-auth-modal').classList.add('hidden');
-      renderTeacherTable();
-      renderTeacherHotspots();
-      document.getElementById('teacher-modal').classList.remove('hidden');
-      if (GOOGLE_SHEETS_WEBHOOK_URL) {
-        await syncTeacherCloudRoster();
+        document.getElementById('teacher-pw-err').textContent = '❌ 密碼錯誤！請重新輸入 6 位教師密碼。';
+        teacherPwInput = '';
+        updateTeacherPwDisplay();
       }
     }
 
@@ -3472,15 +3989,34 @@
       document.getElementById('teacher-modal').classList.add('hidden');
     }
 
-    function setTeacherHotspotFilter(cls) {
+    async function syncTeacherCloudRoster() {
+      const btn = document.getElementById('teacher-sync-btn');
+      const statusEl = document.getElementById('teacher-sync-status');
+      if (btn) btn.textContent = '⏳ 正在從 Google Sheets 讀取...';
+      if (statusEl) statusEl.textContent = '正在連線至 Google Sheets 同步全班最新進度...';
+
+      const board = await fetchCloudLeaderboardFromSheets();
+      if (btn) btn.textContent = '🔄 同步全班 Google Sheets 總表';
+
+      if (Array.isArray(board)) {
+        if (statusEl) statusEl.textContent = `✅ 已成功同步 Google Sheets 總表（共 ${board.length} 位學生紀錄，更新時間：${new Date().toLocaleTimeString('zh-HK')}）`;
+      } else {
+        if (statusEl) statusEl.textContent = '⚠️ 未設定雲端網址或暫時離線，目前顯示本機裝置學生紀錄';
+      }
+      renderTeacherTable();
+    }
+
+    function setTeacherHotspotFilter(clsFilter) {
       playSFX('click');
-      state.teacherHotspotClass = cls;
-      ['ALL', '4A', '5A'].forEach(c => {
-        const btn = document.getElementById(`hs-filter-${c}`);
+      state.teacherHotspotClass = clsFilter;
+      ['ALL', '4A', '5A'].forEach(f => {
+        const btn = document.getElementById(`hs-filter-${f}`);
         if (!btn) return;
-        btn.className = c === cls
-          ? 'px-2.5 py-1 rounded-lg text-xs font-black bg-rose-600 text-white'
-          : 'px-2.5 py-1 rounded-lg text-xs font-black bg-white text-rose-900 border border-rose-300';
+        if (f === clsFilter) {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-black bg-rose-600 text-white';
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-black bg-white text-rose-900 border border-rose-300';
+        }
       });
       renderTeacherHotspots();
     }
@@ -3489,175 +4025,137 @@
       const container = document.getElementById('teacher-hotspot-list');
       if (!container) return;
 
-      const freqMap = new Map();
-      const collectFromLogs = (logsArr, defaultClass = '') => {
-        if (!Array.isArray(logsArr)) return;
-        logsArr.forEach(item => {
-          const itemCls = String(item.class || defaultClass);
-          if (state.teacherHotspotClass !== 'ALL' && itemCls !== state.teacherHotspotClass) return;
-          const wStr = String(item.weaknesses || '');
-          if (!wStr || wStr === '無' || wStr.includes('表現優秀')) return;
-          wStr.split('、').forEach(concept => {
-            const clean = concept.trim();
-            if (!clean) return;
-            const entry = freqMap.get(clean) || { count: 0, classes: new Set() };
-            entry.count += 1;
-            if (itemCls) entry.classes.add(itemCls);
-            freqMap.set(clean, entry);
-          });
+      const filterCls = state.teacherHotspotClass;
+      const allLogs = [];
+
+      Object.values(state.db).forEach(p => {
+        if (filterCls === 'ALL' || p.class === filterCls) {
+          (p.logs || []).forEach(l => allLogs.push({ ...l, class: p.class }));
+        }
+      });
+
+      if (Array.isArray(state.cloudLogs)) {
+        state.cloudLogs.forEach(l => {
+          if (filterCls === 'ALL' || String(l.class) === filterCls) {
+            allLogs.push(l);
+          }
         });
-      };
+      }
 
-      Object.values(state.db).forEach(p => collectFromLogs(p.logs, p.class));
-      if (Array.isArray(state.cloudLogs)) collectFromLogs(state.cloudLogs);
+      const counts = {};
+      allLogs.forEach(log => {
+        const wStr = String(log.weaknesses || '').trim();
+        if (!wStr || wStr === '無' || wStr.includes('表現優秀')) return;
+        wStr.split(/[；;、]/).forEach(part => {
+          const clean = part.trim();
+          if (clean) counts[clean] = (counts[clean] || 0) + 1;
+        });
+      });
 
-      const top3 = Array.from(freqMap.entries())
-        .sort((a, b) => b[1].count - a[1].count)
-        .slice(0, 3);
-
-      if (top3.length === 0) {
-        container.innerHTML = `<div class="col-span-3 bg-white/80 rounded-xl p-3 text-slate-600 font-bold border border-rose-200">目前尚無足夠失分難點紀錄（學生練習後會自動統計最常見的 Top 3 錯題概念）。</div>`;
+      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-white/80 rounded-xl p-3 text-slate-600 font-bold text-center border border-rose-200">目前暫無累積錯題失分紀錄（學生答題表現非常穩健！✨）</div>`;
         return;
       }
 
-      container.innerHTML = top3.map(([concept, info], idx) => `
-        <div class="bg-white rounded-xl p-3 border-2 border-rose-300 shadow-sm flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-black text-rose-700">🔥 第 ${idx + 1} 大難點</span>
-            <span class="bg-rose-100 text-rose-800 font-black px-2 py-0.5 rounded-full text-[11px]">失分 ${info.count} 人次</span>
+      container.innerHTML = sorted.map(([concept, cnt], idx) => `
+        <div class="bg-white rounded-xl p-3 border border-rose-300 shadow-xs flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full mb-1">TOP ${idx + 1} 高頻錯題</span>
+            <div class="font-black text-slate-900 leading-snug">${concept}</div>
           </div>
-          <div class="font-black text-slate-900 text-xs sm:text-sm">${concept}</div>
-          <div class="text-[11px] text-slate-500 mt-1">涉及班別：${Array.from(info.classes).join('、') || '4A / 5A'}</div>
+          <div class="text-right shrink-0">
+            <div class="text-lg font-black text-rose-700">${cnt} 次</div>
+            <div class="text-[10px] text-slate-500 font-bold">失分紀錄</div>
+          </div>
         </div>
       `).join('');
     }
 
-    async function syncTeacherCloudRoster() {
-      playSFX('click');
-      const btn = document.getElementById('teacher-sync-btn');
-      const statusEl = document.getElementById('teacher-sync-status');
-      btn.disabled = true;
-      btn.textContent = '⏳ 正在同步雲端總表...';
-      const cloudData = await fetchCloudLeaderboardFromSheets();
-      btn.disabled = false;
-      btn.textContent = '🔄 同步全班 Google Sheets 總表';
-
-      if (Array.isArray(cloudData)) {
-        const nowStr = new Date().toLocaleTimeString('zh-HK', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        statusEl.textContent = `✅ 已同步雲端最新數據（共 ${cloudData.length} 位學生紀錄，更新時間：${nowStr}）`;
-        renderTeacherTable();
-        renderTeacherHotspots();
-      } else {
-        statusEl.textContent = '⚠️ 雲端暫無資料或連線逾時，目前顯示本機紀錄。';
-      }
-    }
-
     function renderTeacherTable() {
+      renderTeacherHotspots();
       const tbody = document.getElementById('teacher-tbody');
-      const rosterMap = new Map();
-
-      Object.values(state.db).forEach(p => {
-        let totalC = 0, awakenedC = 0;
-        CITIES_DATA.forEach(c => {
-          Object.values(p.cities[c.id].crystals).forEach(v => totalC += v);
-          if (p.cities[c.id].awakened) awakenedC++;
-        });
-        const key = `${p.class}-${String(p.number).padStart(2, '0')}`;
-        rosterMap.set(key, {
-          class: p.class,
-          number: String(p.number).padStart(2, '0'),
-          emoji: p.equippedEmoji || '',
-          crystals: totalC,
-          awakened: awakenedC,
-          dollars: p.dollars || 0,
-          sessions: `${(p.logs || []).length} 次 (本機)`
-        });
-      });
+      const mergedMap = new Map();
 
       if (Array.isArray(state.cloudLeaderboard)) {
         state.cloudLeaderboard.forEach(row => {
-          const cls = String(row.class);
-          const numPad = String(row.number).padStart(2, '0');
-          const key = `${cls}-${numPad}`;
-          const existing = rosterMap.get(key);
-          const cloudC = Number(row.totalCrystals || 0);
-          const cloudA = Number(row.awakenedCities || 0);
-          const cloudD = Number(row.dollars || 0);
-          let cloudEmoji = '';
-          try {
-            if (row.saveData) {
-              const parsed = typeof row.saveData === 'string' ? JSON.parse(row.saveData) : row.saveData;
-              cloudEmoji = parsed.equippedEmoji || '';
-            }
-          } catch (e) {}
-
-          rosterMap.set(key, {
+          const cls = String(row.class || '');
+          const num = String(row.number || '').padStart(2, '0');
+          if (!cls || !num) return;
+          mergedMap.set(`${cls}-${num}`, {
             class: cls,
-            number: numPad,
-            emoji: cloudEmoji || existing?.emoji || '',
-            crystals: Math.max(cloudC, existing?.crystals || 0),
-            awakened: Math.max(cloudA, existing?.awakened || 0),
-            dollars: Math.max(cloudD, existing?.dollars || 0),
-            sessions: existing ? existing.sessions : '☁️ 雲端同步'
+            number: num,
+            crystals: Number(row.totalCrystals || 0),
+            awakened: Number(row.awakenedCities || 0),
+            dollars: Number(row.dollars || 0),
+            sessions: '雲端同步'
           });
         });
       }
 
-      const players = Array.from(rosterMap.values()).sort((a, b) => {
-        if (a.class !== b.class) return a.class.localeCompare(b.class);
-        return Number(a.number) - Number(b.number);
+      Object.values(state.db).forEach(p => {
+        let crystals = 0, awakened = 0;
+        CITIES_DATA.forEach(c => {
+          Object.values(p.cities[c.id].crystals).forEach(v => crystals += v);
+          if (p.cities[c.id].awakened) awakened++;
+        });
+        const key = `${p.class}-${p.number}`;
+        const existing = mergedMap.get(key);
+        if (!existing || crystals >= existing.crystals) {
+          mergedMap.set(key, {
+            class: p.class,
+            number: p.number,
+            crystals,
+            awakened,
+            dollars: p.dollars || 0,
+            sessions: `${(p.logs || []).length} 次`
+          });
+        }
       });
 
+      const players = Array.from(mergedMap.values()).sort((a, b) => `${a.class}-${a.number}`.localeCompare(`${b.class}-${b.number}`));
+
       if (players.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500 font-bold">目前尚無學生登入與作答紀錄</td></tr>`;
+        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400 font-bold">尚無學生登入紀錄</td></tr>';
         return;
       }
+
       tbody.innerHTML = players.map(p => `
-        <tr class="hover:bg-slate-50">
-          <td class="py-3 px-4 font-black text-slate-900">${p.class} 班 ${p.number} 號 ${p.emoji}</td>
-          <td class="py-3 px-4 text-xs font-bold text-indigo-700">${p.class === '4A' ? '小四學段' : '小五學段'}</td>
+        <tr class="hover:bg-amber-50/50">
+          <td class="py-3 px-4 font-black text-slate-900">${p.class} 班 ${p.number} 號</td>
+          <td class="py-3 px-4 font-bold text-indigo-700">${p.class === '4A' ? '小四' : '小五'}</td>
           <td class="py-3 px-4 font-black text-sky-700">💎 ${p.crystals} 顆</td>
-          <td class="py-3 px-4 font-bold text-emerald-700">${p.awakened} / 6 城</td>
-          <td class="py-3 px-4 font-black text-amber-700">$${p.dollars}</td>
-          <td class="py-3 px-4 text-slate-600 text-xs font-bold">${p.sessions}</td>
+          <td class="py-3 px-4 font-bold text-emerald-700">👑 ${p.awakened} / 6</td>
+          <td class="py-3 px-4 font-bold text-amber-700">$${p.dollars}</td>
+          <td class="py-3 px-4 font-bold text-slate-600">${p.sessions}</td>
         </tr>
       `).join('');
     }
 
     function demoAlmostAwaken() {
-      playSFX('correct');
-      if (!state.userKey) {
-        state.selectedClass = '4A';
-        state.inputNum = '01';
-        state.userKey = '4A-01';
-      }
-      const p = getPlayer(state.userKey);
-      ['courage', 'growth', 'wisdom', 'breakthrough', 'persist'].forEach(eId => {
-        p.cities.hk.crystals[eId] = 3;
-      });
-      p.cities.hk.crystals.shine = 2;
-      p.cities.hk.awakened = false;
+      const targetKey = state.userKey || '4A-01';
+      const p = getPlayer(targetKey);
+      p.cities.hk.crystals = { courage: 3, growth: 3, wisdom: 3, breakthrough: 3, persist: 3, shine: 2 };
       saveLocalDB();
-      closeTeacherModal();
-      document.getElementById('login-view').classList.add('hidden');
-      document.getElementById('game-view').classList.remove('hidden');
-      state.activeCityId = 'hk';
-      renderGameWorld();
+      renderTeacherTable();
+      if (state.userKey) {
+        state.activeCityId = 'hk';
+        renderGameWorld();
+      }
+      alert(`已為 ${targetKey} 設定香港站 5 個滿水晶印章 + 星耀 2 顆水晶，再完成 1 次香港站挑戰即可觸發「城市覺醒」與解鎖成都站！`);
     }
 
     function resetGameStorage() {
-      playSFX('wrong');
-      localStorage.removeItem('magic_china_rpg_v3');
-      localStorage.removeItem(HISTORY_STORAGE_KEY);
-      generatedHistory = new Set();
-      state.db = {};
-      renderTeacherTable();
-      renderTeacherHotspots();
-      if (state.userKey) {
-        getPlayer(state.userKey);
-        renderGameWorld();
+      if (confirm('確定要清除所有學生本地紀錄嗎？')) {
+        localStorage.removeItem('magic_china_rpg_v3');
+        state.db = {};
+        renderTeacherTable();
       }
     }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupScratchpadEvents();
+    });
   </script>
 </body>
 </html>
