@@ -149,7 +149,7 @@
 <body class="min-h-screen flex flex-col overflow-x-hidden">
 
   <!-- ========================================================= -->
-  <!-- 0. 開場全螢幕「Professor π 的任務令」(images/image_000.jpeg) -->
+  <!-- 0. 開場全螢幕「Professor π 的任務令」                     -->
   <!-- ========================================================= -->
   <div id="intro-view" class="flex-1 flex items-center justify-center p-3 sm:p-6">
     <div class="game-panel rounded-3xl max-w-5xl w-full p-4 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center relative overflow-hidden">
@@ -177,13 +177,13 @@
 
           <div class="space-y-2 text-xs sm:text-sm">
             <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200 font-bold text-amber-950">
-              🗺️ <strong>六大城市巡遊</strong>：集滿 <span class="text-sky-700">3 粒水晶</span> 點亮能量印章，集齊 6 枚喚醒整座城市並獎 <span class="text-amber-700">+$500</span>！
+              🗺️ <strong>六大城市巡遊（18日修煉制）</strong>：集滿 <span class="text-sky-700">3 粒水晶</span> 點亮能量印章，集齊 6 枚喚醒整座城市並獎 <span class="text-amber-700">+$500</span>！
             </div>
             <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200 font-bold text-sky-950">
               ⭐ <strong>星級工作紙</strong>：每日完成首張獲 <span class="text-sky-700">+1 粒水晶</span>；同日再做不加水晶，改獎 <span class="text-amber-700">+$10 Maths Dollars</span>。
             </div>
             <div class="bg-emerald-50 p-2.5 rounded-xl border border-emerald-200 font-bold text-emerald-950">
-              🔥 <strong>超級工作紙</strong>：可<strong>無限次不停挑戰</strong>，每做完一張即獎 <span class="text-amber-700">+$20</span>，且<strong>每 3 日新增 +3 粒水晶</strong>！
+              🔥 <strong>超級工作紙</strong>：可<strong>無限次不停挑戰</strong>，每做完一張即獎 <span class="text-amber-700">+$20</span>，且<strong>每 3 日可領 +3 粒水晶</strong>（與星級水晶不疊加，需 18 日覺醒一城）！
             </div>
             <div class="bg-pink-50 p-2.5 rounded-xl border border-pink-200 font-bold text-pink-950">
               🏪 <strong>魔法兌換舖</strong>：使用 Maths Dollars 兌換專屬 Emoji 徽章，購買時即時扣減相應金額。
@@ -200,7 +200,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 1. 登入畫面 (LOGIN VIEW - 只顯示 Passport Cover image_00)   -->
+  <!-- 1. 登入畫面 (LOGIN VIEW)                                  -->
   <!-- ========================================================= -->
   <div id="login-view" class="hidden flex-1 flex items-center justify-center p-3 sm:p-6">
     <div class="game-panel rounded-3xl max-w-4xl w-full p-4 sm:p-7 grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-7 items-center relative overflow-hidden">
@@ -300,7 +300,7 @@
             <span>🖼️ 景點: <strong id="hud-landmarks" class="text-emerald-300">0 / 41</strong></span>
             <span>💰 <strong id="hud-dollars" class="text-amber-300">$0</strong></span>
             <span id="hud-streak-badge" class="bg-orange-950/90 text-orange-300 px-2 py-0.5 rounded-md border border-orange-500/40 text-[11px]">🔥 連勝：0 天</span>
-            <span id="hud-daily-status" class="bg-slate-800 text-amber-200 px-2 py-0.5 rounded-md border border-amber-500/30 text-[11px]">⭐ 今日星級：0/1 | 🔥 超級：可領3水晶</span>
+            <span id="hud-daily-status" class="bg-slate-800 text-amber-200 px-2 py-0.5 rounded-md border border-amber-500/30 text-[11px]">⭐ 今日水晶配額：可領取</span>
           </div>
         </div>
       </div>
@@ -328,14 +328,14 @@
 
     <div onclick="openRulesModal()" class="cursor-pointer bg-gradient-to-r from-amber-950 via-slate-900 to-amber-950 hover:from-amber-900 hover:to-amber-900 text-amber-100 rounded-2xl px-3.5 sm:px-5 py-2.5 border-2 border-amber-500/80 shadow-lg flex flex-wrap items-center justify-between gap-2 transition">
       <div class="flex items-center gap-2 flex-wrap text-xs sm:text-sm">
-        <span class="bg-amber-400 text-slate-950 font-black px-2.5 py-0.5 rounded-full text-[11px] shrink-0">📜 通關守則</span>
-        <span class="font-bold">① 集滿 <strong class="text-sky-300">3💎</strong> 點亮印章，集齊 6 印章喚醒城市</span>
+        <span class="bg-amber-400 text-slate-950 font-black px-2.5 py-0.5 rounded-full text-[11px] shrink-0">📜 18日通關守則</span>
+        <span class="font-bold">① 集滿 <strong class="text-sky-300">3💎</strong> 點亮印章，集齊 6 印章（18💎）喚醒城市</span>
         <span class="hidden md:inline text-amber-500">|</span>
         <span class="font-bold">② ⭐星級每日首張 <strong class="text-sky-300">+1💎</strong>（再做 <strong class="text-amber-300">+$10</strong>）</span>
         <span class="hidden md:inline text-amber-500">|</span>
-        <span class="font-bold">③ 🔥超級無限做每張 <strong class="text-amber-300">+$20</strong>（每3日 <strong class="text-sky-300">+3💎</strong>）</span>
+        <span class="font-bold">③ 🔥超級無限做每張 <strong class="text-amber-300">+$20</strong>（每3日 <strong class="text-sky-300">+3💎</strong>，不可與星級水晶同日疊加）</span>
       </div>
-      <span class="text-[11px] font-black text-amber-300 underline shrink-0">查看任務令與完整守則 ▶</span>
+      <span class="text-[11px] font-black text-amber-300 underline shrink-0">查看完整守則 ▶</span>
     </div>
 
     <main class="game-panel rounded-3xl p-3.5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 flex-1">
@@ -454,7 +454,6 @@
   <!-- ========================================================= -->
   <div id="worksheet-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-2 sm:p-4">
     <div class="game-panel rounded-3xl max-w-5xl w-full max-h-[94dvh] flex flex-col overflow-hidden">
-      <!-- 頂部狀態列 -->
       <div class="bg-slate-900 text-white px-4 sm:px-6 py-3 flex items-center justify-between gap-2 border-b-2 border-amber-500 flex-wrap">
         <div>
           <div class="flex items-center gap-2 flex-wrap">
@@ -467,7 +466,6 @@
         </div>
 
         <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-          <!-- 題目語言切換器（中文 / English） -->
           <div class="flex items-center bg-slate-800 p-0.5 rounded-xl border border-slate-600">
             <button type="button" id="btn-lang-zh" onclick="setQuestionLang('zh')" class="px-2.5 py-1 rounded-lg text-xs font-black bg-amber-400 text-slate-950 transition">中文</button>
             <button type="button" id="btn-lang-en" onclick="setQuestionLang('en')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition">English</button>
@@ -483,16 +481,13 @@
         </div>
       </div>
 
-      <!-- 星級工作紙進度條 -->
       <div id="ws-star-progress-wrap" class="bg-slate-800 px-5 py-2 flex items-center justify-between border-b border-slate-700">
         <span id="ws-star-progress-label" class="text-xs font-bold text-sky-300">水晶充能進度：已答對 0 / 5 題</span>
         <div id="ws-star-dots" class="flex items-center gap-1.5"></div>
       </div>
 
-      <!-- 主作答區 + 側邊魔法草稿畫板 -->
       <div class="p-4 sm:p-6 overflow-y-auto grid grid-cols-12 gap-4 flex-1">
         <div id="ws-main-col" class="col-span-12 lg:col-span-12 flex flex-col justify-between space-y-4">
-          <!-- 逐步引導提示階梯面板（超級工作紙專屬） -->
           <div id="ws-step-hint-panel" class="hidden bg-indigo-50 border-2 border-indigo-400 rounded-2xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between">
               <span class="font-serif-tc font-black text-sm text-indigo-950">🧭 奧數逐步引導解題階梯</span>
@@ -506,14 +501,12 @@
             </div>
           </div>
 
-          <!-- 題目顯示區（含語速調節、只讀題目與提示的朗讀按鈕） -->
           <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-amber-300 shadow-inner space-y-3">
             <div class="flex items-center justify-between flex-wrap gap-2 border-b border-amber-100 pb-2">
               <span id="ws-lang-indicator" class="text-[11px] font-black text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
                 🇭🇰 中文題目模式
               </span>
               <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
-                <!-- 語速調節控制 -->
                 <div class="flex items-center bg-slate-100 p-0.5 rounded-xl border border-slate-300" title="調節朗讀語速">
                   <span class="text-[11px] font-black text-slate-600 px-1.5">🐢 語速</span>
                   <button type="button" id="btn-rate-slow" onclick="setSpeechRate(0.7, 'slow')" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white transition">慢</button>
@@ -532,19 +525,14 @@
 
             <p id="ws-question-text" class="text-base sm:text-xl font-black text-slate-900 leading-relaxed"></p>
 
-            <!-- 提示文字顯示框（點擊朗讀提示時同步顯示，只包含提示） -->
             <div id="ws-hint-display-box" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-2.5 text-xs sm:text-sm font-bold text-amber-950">
               💡 <span id="ws-hint-display-text"></span>
             </div>
           </div>
 
-          <!-- 回饋提示區 -->
           <div id="ws-feedback-box" class="hidden"></div>
-
-          <!-- 選擇題作答區 -->
           <div id="ws-choice-box" class="hidden space-y-2.5"></div>
 
-          <!-- 數字小鍵盤作答區 -->
           <div id="ws-number-box" class="space-y-3">
             <div class="bg-slate-900 rounded-2xl px-4 py-3 border-2 border-amber-500 flex items-center justify-between">
               <span class="text-xs font-bold text-amber-300">你的答案：</span>
@@ -576,7 +564,6 @@
           </div>
         </div>
 
-        <!-- 側邊魔法草稿畫板 -->
         <div id="ws-scratch-col" class="hidden col-span-12 lg:col-span-5 flex flex-col bg-amber-50 rounded-2xl p-3 border-2 border-amber-400">
           <div class="flex items-center justify-between mb-2">
             <span class="text-xs font-black text-amber-950">✏️ 魔法草稿計算紙（可直接手寫直式）</span>
@@ -591,7 +578,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 5B. 防亂答 10 秒冷卻護盾彈窗 (SPAM LOCK MODAL)            -->
+  <!-- 5B. 防亂答 10 秒冷卻護盾彈窗                            -->
   <!-- ========================================================= -->
   <div id="spam-lock-modal" class="hidden fixed inset-0 bg-slate-950/95 backdrop-blur-md z-[70] flex items-center justify-center p-4">
     <div class="game-panel rounded-3xl max-w-sm w-full p-6 text-center border-4 border-rose-500">
@@ -607,7 +594,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 5C. 學習診斷成績單與獎勵結算彈窗 (REPORT MODAL)           -->
+  <!-- 5C. 學習診斷成績單與獎勵結算彈窗                          -->
   <!-- ========================================================= -->
   <div id="report-modal" class="hidden fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-5">
     <div class="game-panel rounded-3xl max-w-xl w-full max-h-[92dvh] flex flex-col overflow-hidden">
@@ -686,27 +673,27 @@
           <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-amber-300 shadow-sm">
             <div class="flex items-center gap-2 mb-1.5">
               <span class="text-xl">🗺️</span>
-              <h4 class="font-serif-tc text-base font-black text-amber-950">守則一：六大城市巡遊與「城市覺醒」</h4>
+              <h4 class="font-serif-tc text-base font-black text-amber-950">守則一：六大城市巡遊與「18日覺醒修煉制」</h4>
             </div>
             <ul class="text-xs sm:text-sm space-y-1 text-slate-700 font-medium list-disc pl-5 leading-relaxed">
-              <li>旅程共有 <strong class="text-amber-800">6 大城市</strong>（香港 ➔ 成都 ➔ 重慶 ➔ 西安 ➔ 敦煌 ➔ 北京），必須<strong class="text-indigo-700">按順序喚醒上一個城市</strong>，才能解鎖前往下一站！</li>
-              <li>每座城市有 <strong class="text-amber-800">6 枚能量印章</strong>，每枚集滿 <strong class="text-sky-700">3 顆魔法水晶</strong> 即可點亮；集齊 6 枚即達成<strong class="text-emerald-700">「👑 城市覺醒」</strong>，解鎖全城高清彩圖並獎 <strong class="text-amber-700">💰 +$500</strong>！</li>
+              <li>旅程共有 <strong class="text-amber-800">6 大城市</strong>（香港 ➔ 成都 ➔ 重慶 ➔ 西安 ➔ 敦煌 ➔ 北京），必須按順序喚醒上一座城市才能解鎖下一站。</li>
+              <li>每座城市有 <strong class="text-amber-800">6 枚能量印章</strong>（共需 <strong class="text-sky-700">18 顆魔法水晶</strong>），每天平均最多累積 1 顆水晶，至少需要 <strong class="text-rose-700">18 日持續修煉</strong> 才能達成「👑 城市覺醒」並獲獎 <strong class="text-amber-700">💰 +$500</strong>！</li>
             </ul>
           </div>
 
           <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-sky-300 shadow-sm">
             <div class="flex items-center gap-2 mb-1.5">
               <span class="text-xl">📝</span>
-              <h4 class="font-serif-tc text-base font-black text-sky-950">守則二：雙軌工作紙與水晶發放週期</h4>
+              <h4 class="font-serif-tc text-base font-black text-sky-950">守則二：雙軌工作紙與每日水晶總上限</h4>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
               <div class="bg-sky-50 p-2.5 rounded-xl border border-sky-200">
                 <div class="font-black text-sky-900 mb-0.5">⭐ 星級工作紙（每 1 日 1 💎）</div>
-                <p class="text-slate-700 leading-relaxed">可選本年級或低一至兩年級題目。<strong>每日完成首張獲 +1 粒水晶</strong>；當日再做<strong>不加水晶，改獎 +$10 Maths Dollars</strong>。</p>
+                <p class="text-slate-700 leading-relaxed">每日完成首張獲 <strong>+1 粒水晶</strong>；當日再做<strong>不加水晶，改獎 +$10 Maths Dollars</strong>。</p>
               </div>
               <div class="bg-amber-50 p-2.5 rounded-xl border border-amber-200">
-                <div class="font-black text-amber-900 mb-0.5">🔥 超級工作紙（無限做賺 $20）</div>
-                <p class="text-slate-700 leading-relaxed">動態奧數推理題（附逐步引導提示）。可<strong>無限次不停挑戰</strong>，<strong>每做完一張即獎 +$20</strong>，且<strong>每 3 日額外新增 +3 粒水晶</strong>！</p>
+                <div class="font-black text-amber-900 mb-0.5">🔥 超級工作紙（每 3 日 3 💎）</div>
+                <p class="text-slate-700 leading-relaxed">可無限次挑戰，<strong>每張獎 +$20</strong>；若當日尚未領過水晶且滿 3 日冷卻期，可一次領 <strong>+3 粒水晶</strong>（不與星級水晶同日疊加）。</p>
               </div>
             </div>
           </div>
@@ -717,19 +704,9 @@
               <h4 class="font-serif-tc text-base font-black text-emerald-950">守則三：魔法兌換舖與連勝獎金</h4>
             </div>
             <ul class="text-xs sm:text-sm space-y-1 text-slate-700 font-medium list-disc pl-5 leading-relaxed">
-              <li>累積的 <strong class="text-amber-700">Maths Dollars</strong> 可於「🏪 魔法兌換舖」換領專屬 Emoji 徽章（購買時即時扣除相應金額），佩戴後會顯示在學號旁及班級龍虎榜！</li>
+              <li>累積的 <strong class="text-amber-700">Maths Dollars</strong> 可於「🏪 魔法兌換舖」換領專屬 Emoji 徽章，佩戴後會顯示在學號旁及班級龍虎榜！</li>
               <li>連續多日登入並獲得水晶，更可觸發 <strong class="text-orange-700">🔥 連勝打卡獎金</strong>（連勝 3 天獎 +$30、每滿 5 天獎 +$50）！</li>
             </ul>
-          </div>
-
-          <div class="bg-white rounded-2xl p-3.5 sm:p-4 border-2 border-rose-300 shadow-sm">
-            <div class="flex items-center gap-2 mb-1.5">
-              <span class="text-xl">🛡️</span>
-              <h4 class="font-serif-tc text-base font-black text-rose-950">守則四：細心審題守則與草稿工具</h4>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-700 font-medium leading-relaxed">
-              若在題目出現後 <strong class="text-rose-700">1.5 秒內</strong> 倉促提交答案，系統會啟動魔法護盾並<strong class="text-rose-700">鎖定 10 秒</strong>；作答時請善用右上角「✏️ 魔法草稿紙」列寫算式！
-            </p>
           </div>
         </div>
       </div>
@@ -887,7 +864,6 @@
         </div>
 
         <div id="shop-feedback-banner" class="hidden rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2"></div>
-
         <div id="shop-items-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </div>
     </div>
@@ -928,33 +904,127 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 8. 教師管理與 Google Sheets 總表同步後台                  -->
+  <!-- 教師試玩模式浮動工具列（僅在教師試玩模式顯示）            -->
   <!-- ========================================================= -->
-  <div id="teacher-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border-4 border-amber-500">
-      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between gap-2 flex-wrap">
+  <div id="teacher-playtest-bar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-[65] bg-slate-950/95 text-white px-3.5 py-2 rounded-2xl border-2 border-amber-400 shadow-2xl flex items-center gap-2 flex-wrap justify-center max-w-[95vw]">
+    <span class="text-xs font-black text-amber-300">👩‍🏫 教師試玩中</span>
+    <button type="button" onclick="teacherSandboxAction('addCrystal')" class="bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-black px-2.5 py-1 rounded-lg">+1 當前城市水晶</button>
+    <button type="button" onclick="teacherSandboxAction('resetDaily')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-black px-2.5 py-1 rounded-lg">重置今日上限</button>
+    <button type="button" onclick="teacherSandboxAction('addDollars')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-1 rounded-lg">+$200 測試幣</button>
+    <button type="button" onclick="teacherSandboxAction('unlockAllCities')" class="bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-black px-2.5 py-1 rounded-lg">解鎖全部6城</button>
+    <button type="button" onclick="returnToTeacherConsole()" class="bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-black px-2.5 py-1 rounded-lg">🔙 返回管理總控台</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 8. 教師全覽管理與 Google Sheets 總表同步後台              -->
+  <!-- ========================================================= -->
+  <div id="teacher-modal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl border-4 border-amber-500">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-2 flex-wrap">
         <div>
-          <h3 class="font-serif-tc text-xl font-black text-amber-300">👩‍🏫 教師管理控制台</h3>
-          <p class="text-xs text-slate-400">支援 4A / 5A 進度追蹤與 Google Sheets 雲端總表同步</p>
+          <h3 class="font-serif-tc text-xl font-black text-amber-300">👩‍🏫 教師全覽管理總控台（All-in-One God View）</h3>
+          <p class="text-xs text-slate-400">查看全班進度、所有作答明細、一鍵試玩遊戲與 Google Sheets 雲端同步</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" onclick="enterTeacherPlayMode('4A')" class="game-btn bg-gradient-to-b from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 text-xs font-black px-3.5 py-2 rounded-xl border border-yellow-200 shadow">
+            🎮 教師體驗試玩模式
+          </button>
+          <button type="button" onclick="exportAllRecordsCSV()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black px-3 py-2 rounded-xl shadow">
+            📥 匯出全部紀錄 (CSV)
+          </button>
           <button type="button" onclick="syncTeacherCloudRoster()" id="teacher-sync-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black px-3.5 py-2 rounded-xl border border-emerald-400 shadow">
-            🔄 同步全班 Google Sheets 總表
+            🔄 同步 Google Sheets
           </button>
           <button type="button" onclick="closeTeacherModal()" class="w-9 h-9 rounded-full bg-slate-700 hover:bg-rose-600 text-white font-black flex items-center justify-center">✕</button>
         </div>
       </div>
 
-      <div class="p-5 overflow-y-auto space-y-4">
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 flex-1">
+        <!-- 教師體驗試玩專屬快捷卡片 -->
+        <div class="bg-gradient-to-r from-indigo-950 via-slate-900 to-indigo-950 text-white p-3.5 rounded-2xl border-2 border-amber-400 flex flex-wrap items-center justify-between gap-3 shadow">
+          <div class="space-y-0.5">
+            <div class="text-xs sm:text-sm font-black text-amber-300">🎮 教師專屬試玩沙盒（免輸入班別學號直接暢玩）</div>
+            <div class="text-[11px] text-slate-300">可直接進入遊戲體驗所有城市、工作紙、語音朗讀與商店，並附底部即時測試工具列（不影響學生正式成績）。</div>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="enterTeacherPlayMode('4A')" class="game-btn bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs font-black px-3 py-2 rounded-xl">
+              🚀 試玩 4A 課程
+            </button>
+            <button type="button" onclick="enterTeacherPlayMode('5A')" class="game-btn bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-black px-3 py-2 rounded-xl">
+              🚀 試玩 5A 課程
+            </button>
+          </div>
+        </div>
+
+        <!-- 連線狀態與工具列 -->
         <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 p-3 rounded-2xl border border-slate-200">
-          <span id="teacher-sync-status" class="text-xs font-bold text-slate-700">提示：點擊右上角按鈕可由 Google Sheets 讀取最新全班總表</span>
-          <div class="flex gap-2">
-            <button type="button" onclick="demoAlmostAwaken()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black px-3 py-1.5 rounded-xl">✨ 模擬即將覺醒進度</button>
+          <span id="teacher-sync-status" class="text-xs font-bold text-slate-700">提示：可點擊「同步 Google Sheets」讀取最新雲端紀錄，或直接查看全班明細</span>
+          <div class="flex gap-2 flex-wrap">
+            <button type="button" onclick="testSheetsConnection()" class="bg-sky-600 hover:bg-sky-500 text-white text-xs font-black px-3 py-1.5 rounded-xl">🔌 測試雲端連線</button>
+            <button type="button" onclick="demoAlmostAwaken()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black px-3 py-1.5 rounded-xl">✨ 模擬即將覺醒</button>
             <button type="button" onclick="resetGameStorage()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-black px-3 py-1.5 rounded-xl">🗑️ 清除本機紀錄</button>
           </div>
         </div>
 
-        <div class="bg-rose-50/90 border-2 border-rose-200 rounded-2xl p-4">
+        <!-- 分頁切換列 -->
+        <div class="flex gap-2 border-b border-slate-200 pb-2">
+          <button type="button" onclick="switchTeacherTab('overview')" id="ttab-overview" class="px-3.5 py-2 rounded-xl text-xs font-black bg-slate-900 text-amber-300">👥 全班學生總覽與城市明細</button>
+          <button type="button" onclick="switchTeacherTab('logs')" id="ttab-logs" class="px-3.5 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200">📜 全部作答與獎賞明細日誌</button>
+          <button type="button" onclick="switchTeacherTab('hotspots')" id="ttab-hotspots" class="px-3.5 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200">📊 高頻錯題熱點分析</button>
+        </div>
+
+        <!-- 分頁 1: 全班總覽 -->
+        <div id="tpanel-overview" class="space-y-4">
+          <div class="overflow-x-auto rounded-2xl border border-slate-200">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead class="bg-slate-900 text-amber-300 font-black">
+                <tr>
+                  <th class="py-3 px-3">班別學號</th>
+                  <th class="py-3 px-3">累積水晶</th>
+                  <th class="py-3 px-3">覺醒城市</th>
+                  <th class="py-3 px-3">Maths Dollars</th>
+                  <th class="py-3 px-3">今日已領水晶</th>
+                  <th class="py-3 px-3">練習次數</th>
+                  <th class="py-3 px-3">詳細檢視</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+
+          <div id="teacher-student-inspector" class="hidden bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 id="inspector-title" class="font-serif-tc text-base font-black text-amber-950">學生全覽詳情</h4>
+              <button type="button" onclick="document.getElementById('teacher-student-inspector').classList.add('hidden')" class="text-xs font-black bg-slate-200 px-2.5 py-1 rounded-lg">關閉詳情</button>
+            </div>
+            <div id="inspector-body" class="text-xs space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- 分頁 2: 全部作答明細日誌 -->
+        <div id="tpanel-logs" class="hidden space-y-3">
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 max-h-[420px]">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-900 text-amber-300 font-black sticky top-0">
+                <tr>
+                  <th class="py-2.5 px-3">時間</th>
+                  <th class="py-2.5 px-3">學生</th>
+                  <th class="py-2.5 px-3">城市／能量</th>
+                  <th class="py-2.5 px-3">工作紙模式</th>
+                  <th class="py-2.5 px-3">課題</th>
+                  <th class="py-2.5 px-3">水晶</th>
+                  <th class="py-2.5 px-3">金幣</th>
+                  <th class="py-2.5 px-3">準確率</th>
+                  <th class="py-2.5 px-3">難點診斷</th>
+                </tr>
+              </thead>
+              <tbody id="teacher-all-logs-tbody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 分頁 3: 錯題熱點分析 -->
+        <div id="tpanel-hotspots" class="hidden bg-rose-50/90 border-2 border-rose-200 rounded-2xl p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
             <div>
               <h4 class="font-serif-tc text-base font-black text-rose-950">📊 全班高頻錯題熱點分析（課堂講解參考）</h4>
@@ -968,22 +1038,6 @@
           </div>
           <div id="teacher-hotspot-list" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-xs"></div>
         </div>
-
-        <div class="overflow-x-auto rounded-2xl border border-slate-200">
-          <table class="w-full text-left text-xs sm:text-sm">
-            <thead class="bg-slate-900 text-amber-300 font-black">
-              <tr>
-                <th class="py-3 px-4">班別學號</th>
-                <th class="py-3 px-4">學段</th>
-                <th class="py-3 px-4">累積水晶</th>
-                <th class="py-3 px-4">覺醒城市</th>
-                <th class="py-3 px-4">Maths Dollars</th>
-                <th class="py-3 px-4">練習次數</th>
-              </tr>
-            </thead>
-            <tbody id="teacher-tbody" class="divide-y divide-slate-200"></tbody>
-          </table>
-        </div>
       </div>
     </div>
   </div>
@@ -993,7 +1047,7 @@
   <!-- ========================================================= -->
   <script>
     // ---------------------------------------------------------
-    // 1. Web Audio API 遊戲音效 & Web Speech API 朗讀引擎 (含語速)
+    // 1. Web Audio API 遊戲音效 & Web Speech API 朗讀引擎
     // ---------------------------------------------------------
     let audioCtx = null;
     function playSFX(type) {
@@ -1043,9 +1097,7 @@
 
     function stopSpeech() {
       try {
-        if ('speechSynthesis' in window) {
-          window.speechSynthesis.cancel();
-        }
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       } catch (e) {}
     }
 
@@ -1056,11 +1108,9 @@
       ['slow', 'normal', 'fast'].forEach(k => {
         const btn = document.getElementById(`btn-rate-${k}`);
         if (!btn) return;
-        if (k === modeKey) {
-          btn.className = 'px-2 py-1 rounded-lg text-[11px] font-black bg-amber-400 text-slate-950 shadow-xs transition';
-        } else {
-          btn.className = 'px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white transition';
-        }
+        btn.className = k === modeKey
+          ? 'px-2 py-1 rounded-lg text-[11px] font-black bg-amber-400 text-slate-950 shadow-xs transition'
+          : 'px-2 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:bg-white transition';
       });
     }
 
@@ -1093,7 +1143,6 @@
       window.speechSynthesis.speak(utter);
     }
 
-    // 朗讀功能只讀「題目」
     function speakOnlyQuestion() {
       if (!state.wsCurrentQ) return;
       const isEn = state.questionLang === 'en';
@@ -1101,7 +1150,6 @@
       speakText(qStr, state.questionLang);
     }
 
-    // 朗讀功能只讀「提示」（同時在畫面展示提示框，絕不讀答案）
     function speakOnlyHint() {
       if (!state.wsCurrentQ) return;
       const isEn = state.questionLang === 'en';
@@ -2327,14 +2375,15 @@
     }
 
     // ---------------------------------------------------------
-    // 4. 狀態管理與 Google Sheets 雙向同步
+    // 4. 狀態管理與 Google Sheets 雙向同步（嚴格 18 日上限鎖死）
     // ---------------------------------------------------------
-    const GOOGLE_SHEETS_WEBHOOK_URL = "";
+    const GOOGLE_SHEETS_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzpomhUgxHJ3uhHe2kPkk2fMDjfdFWcChILKe0nlLdiRj7b4Hxt6G2G_JwrJs-cpA5Ncg/exec";
 
     const state = {
       selectedClass: null,
       inputNum: '',
       userKey: null,
+      isTeacherPlaytest: false,
       activeCityId: 'hk',
       previewLandmarkIdx: 0,
       activeEnergyId: null,
@@ -2343,8 +2392,8 @@
       selectedStrandId: 'number',
       selectedTopicId: 'n4_mixed',
       wsMode: 'star',
-      questionLang: 'zh', // 'zh' 或 'en'
-      speechRate: 1.0,    // 語速倍率：0.7 (慢), 1.0 (正常), 1.25 (快)
+      questionLang: 'zh',
+      speechRate: 1.0,
       wsAdaptiveLevel: 2,
       wsWrongCount: 0,
       wsCorrectCount: 0,
@@ -2374,19 +2423,41 @@
     function ensureDailyStats(player) {
       const today = getTodayDateStr();
       if (!player.dailyStats || player.dailyStats.date !== today) {
-        player.dailyStats = { date: today, starCrystalsEarned: 0, extraDollarsEarned: 0 };
+        player.dailyStats = {
+          date: today,
+          starCrystalsEarned: 0,
+          superCrystalsEarned: 0,
+          totalCrystalsToday: 0,
+          extraDollarsEarned: 0
+        };
+      }
+      if (typeof player.dailyStats.totalCrystalsToday !== 'number') {
+        player.dailyStats.totalCrystalsToday = (player.dailyStats.starCrystalsEarned || 0) + (player.dailyStats.superCrystalsEarned || 0);
       }
       return player.dailyStats;
     }
 
+    // 嚴格 18 日通關制：若今日已領取任何水晶（例如星級 1 粒），不可再同日疊加超級 3 粒
     function getSuperWorksheetStatus(player) {
+      const daily = ensureDailyStats(player);
+      if (daily.totalCrystalsToday > 0) {
+        return {
+          canEarnCrystals: false,
+          daysRemaining: 1,
+          reason: '今日已領取過水晶（每日水晶不疊加），明日再領！'
+        };
+      }
       const lastDate = player.lastSuperCrystalDate || '';
-      if (!lastDate) return { canEarnCrystals: true, daysRemaining: 0 };
+      if (!lastDate) return { canEarnCrystals: true, daysRemaining: 0, reason: '' };
       const today = new Date(getTodayDateStr() + 'T00:00:00');
       const last = new Date(lastDate + 'T00:00:00');
       const diffDays = Math.floor((today - last) / 86400000);
-      if (diffDays >= 3) return { canEarnCrystals: true, daysRemaining: 0 };
-      return { canEarnCrystals: false, daysRemaining: Math.max(1, 3 - diffDays) };
+      if (diffDays >= 3) return { canEarnCrystals: true, daysRemaining: 0, reason: '' };
+      return {
+        canEarnCrystals: false,
+        daysRemaining: Math.max(1, 3 - diffDays),
+        reason: `超級水晶冷卻中（每 3 日可領一次）`
+      };
     }
 
     function isCityUnlocked(player, cityIndex) {
@@ -2420,7 +2491,7 @@
         player.logs.push(record);
         saveLocalDB();
       }
-      if (!GOOGLE_SHEETS_WEBHOOK_URL) return;
+      if (state.isTeacherPlaytest || !GOOGLE_SHEETS_WEBHOOK_URL) return;
 
       let totalCrystals = 0, awakenedCities = 0;
       if (player) {
@@ -2434,7 +2505,7 @@
         await fetch(GOOGLE_SHEETS_WEBHOOK_URL, {
           method: 'POST',
           mode: 'no-cors',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             ...record,
             totalCrystals,
@@ -2508,7 +2579,7 @@
     }
 
     // ---------------------------------------------------------
-    // 5. 登入、遊戲規則視窗與主遊戲世界 UI 渲染
+    // 5. 登入、教師試玩模式與主遊戲世界 UI 渲染
     // ---------------------------------------------------------
     function enterLoginFromIntro() {
       playSFX('correct');
@@ -2538,11 +2609,9 @@
       ['4A', '5A'].forEach(c => {
         const btn = document.getElementById(`btn-class-${c}`);
         if (!btn) return;
-        if (c === cls) {
-          btn.className = 'game-btn py-3 rounded-2xl border-2 border-amber-500 bg-amber-300 text-slate-950 font-black text-xl shadow-md';
-        } else {
-          btn.className = 'game-btn py-3 rounded-2xl border-2 border-slate-300 bg-white text-slate-800 font-black text-xl';
-        }
+        btn.className = c === cls
+          ? 'game-btn py-3 rounded-2xl border-2 border-amber-500 bg-amber-300 text-slate-950 font-black text-xl shadow-md'
+          : 'game-btn py-3 rounded-2xl border-2 border-slate-300 bg-white text-slate-800 font-black text-xl';
       });
       document.getElementById('login-err').textContent = '';
     }
@@ -2597,6 +2666,8 @@
       playSFX('correct');
       const pad = String(parseInt(state.inputNum, 10)).padStart(2, '0');
       state.userKey = `${state.selectedClass}-${pad}`;
+      state.isTeacherPlaytest = false;
+
       const btn = document.getElementById('confirm-start-btn');
       if (btn) {
         btn.disabled = true;
@@ -2610,9 +2681,14 @@
         btn.disabled = false;
         btn.textContent = '確認出發 ▶';
       }
+
       document.getElementById('confirm-modal').classList.add('hidden');
       document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('intro-view').classList.add('hidden');
       document.getElementById('game-view').classList.remove('hidden');
+
+      const ptBar = document.getElementById('teacher-playtest-bar');
+      if (ptBar) ptBar.classList.add('hidden');
 
       const player = getPlayer(state.userKey);
       let latestUnlockedId = 'hk';
@@ -2623,11 +2699,87 @@
       renderGameWorld();
     }
 
+    function enterTeacherPlayMode(curriculumClass = '4A') {
+      playSFX('victory');
+      state.isTeacherPlaytest = true;
+      state.selectedClass = curriculumClass;
+      state.userKey = `TEACHER-${curriculumClass}`;
+
+      const p = getPlayer(state.userKey);
+      p.class = curriculumClass;
+      p.number = '教師試玩';
+      if (!p.equippedEmoji) p.equippedEmoji = '🦉';
+      if ((p.dollars || 0) < 300) p.dollars = 300;
+      saveLocalDB();
+
+      document.getElementById('teacher-modal').classList.add('hidden');
+      document.getElementById('intro-view').classList.add('hidden');
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('game-view').classList.remove('hidden');
+
+      const ptBar = document.getElementById('teacher-playtest-bar');
+      if (ptBar) ptBar.classList.remove('hidden');
+
+      state.activeCityId = 'hk';
+      renderGameWorld();
+    }
+
+    function returnToTeacherConsole() {
+      playSFX('click');
+      stopSpeech();
+      const ptBar = document.getElementById('teacher-playtest-bar');
+      if (ptBar) ptBar.classList.add('hidden');
+      document.getElementById('game-view').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
+      switchTeacherTab('overview');
+      renderTeacherTable();
+      renderTeacherAllLogs();
+      renderTeacherHotspots();
+      document.getElementById('teacher-modal').classList.remove('hidden');
+    }
+
+    function teacherSandboxAction(action) {
+      const p = getPlayer(state.userKey);
+      if (!p) return;
+      if (action === 'addCrystal') {
+        playSFX('correct');
+        const cProg = p.cities[state.activeCityId];
+        for (const e of ENERGIES) {
+          if ((cProg.crystals[e.id] || 0) < 3) {
+            cProg.crystals[e.id] = (cProg.crystals[e.id] || 0) + 1;
+            break;
+          }
+        }
+        if (ENERGIES.every(e => (cProg.crystals[e.id] || 0) >= 3) && !cProg.awakened) {
+          cProg.awakened = true;
+          p.dollars += 500;
+        }
+      } else if (action === 'resetDaily') {
+        playSFX('click');
+        p.dailyStats = { date: getTodayDateStr(), starCrystalsEarned: 0, superCrystalsEarned: 0, totalCrystalsToday: 0, extraDollarsEarned: 0 };
+        p.lastSuperCrystalDate = '';
+      } else if (action === 'addDollars') {
+        playSFX('correct');
+        p.dollars = (p.dollars || 0) + 200;
+      } else if (action === 'unlockAllCities') {
+        playSFX('victory');
+        CITIES_DATA.forEach(c => {
+          ENERGIES.forEach(e => { p.cities[c.id].crystals[e.id] = 3; });
+          p.cities[c.id].awakened = true;
+        });
+      }
+      saveLocalDB();
+      renderGameWorld();
+    }
+
     function logout() {
       playSFX('click');
       stopSpeech();
       state.userKey = null;
+      state.isTeacherPlaytest = false;
       state.inputNum = '';
+      const ptBar = document.getElementById('teacher-playtest-bar');
+      if (ptBar) ptBar.classList.add('hidden');
       document.getElementById('disp-num').textContent = '__';
       document.getElementById('game-view').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
@@ -2656,7 +2808,9 @@
       });
 
       const badgeIcon = player.equippedEmoji ? ` ${player.equippedEmoji}` : '';
-      document.getElementById('hud-player-id').textContent = `${player.class} 班 ${player.number} 號${badgeIcon}`;
+      document.getElementById('hud-player-id').textContent = state.isTeacherPlaytest
+        ? `👩‍🏫 教師試玩模式 (${player.class} 課程)${badgeIcon}`
+        : `${player.class} 班 ${player.number} 號${badgeIcon}`;
       document.getElementById('hud-rank-title').innerHTML = getRankBadgeTitle(totalCrystals, awakenedCount);
       document.getElementById('hud-crystals').textContent = totalCrystals;
       document.getElementById('hud-dollars').textContent = `$${player.dollars || 0}`;
@@ -2673,12 +2827,14 @@
       document.getElementById('hud-streak-badge').textContent = `🔥 連勝：${streakCount} 天`;
 
       const dailyHud = document.getElementById('hud-daily-status');
-      const starText = daily.starCrystalsEarned < 1 ? '⭐今日星級：可領1💎' : '⭐今日星級：已領(再做+$10)';
-      const superText = superStatus.canEarnCrystals ? '🔥超級：可領3💎+$20' : `🔥超級：每張+$20 (${superStatus.daysRemaining}日後可領💎)`;
-      dailyHud.textContent = `${starText} | ${superText}`;
-      dailyHud.className = (daily.starCrystalsEarned < 1 || superStatus.canEarnCrystals)
-        ? 'bg-sky-900/90 text-sky-200 px-2 py-0.5 rounded-md border border-sky-400/50 text-[11px]'
-        : 'bg-emerald-900/90 text-emerald-200 px-2 py-0.5 rounded-md border border-emerald-400/50 text-[11px]';
+      if (daily.totalCrystalsToday > 0) {
+        dailyHud.textContent = `✅ 今日水晶已領 (${daily.totalCrystalsToday}💎) | 繼續做獎 +$10/$20`;
+        dailyHud.className = 'bg-emerald-900/90 text-emerald-200 px-2 py-0.5 rounded-md border border-emerald-400/50 text-[11px]';
+      } else {
+        const superText = superStatus.canEarnCrystals ? '超級可領3💎' : `超級${superStatus.daysRemaining}日後領💎`;
+        dailyHud.textContent = `⭐今日星級可領1💎 | 🔥${superText}`;
+        dailyHud.className = 'bg-sky-900/90 text-sky-200 px-2 py-0.5 rounded-md border border-sky-400/50 text-[11px]';
+      }
 
       const cityBar = document.getElementById('city-selector-bar');
       cityBar.innerHTML = CITIES_DATA.map((city, idx) => {
@@ -2892,7 +3048,7 @@
 
       document.getElementById('grade-target-badge').textContent = `目標：累積答對 ${state.targetCorrectNeeded} 題`;
       document.getElementById('star-btn-grade-tag').textContent = GRADE_INFO[state.selectedGrade].label;
-      document.getElementById('star-btn-goal-text').textContent = daily.starCrystalsEarned < 1
+      document.getElementById('star-btn-goal-text').textContent = daily.totalCrystalsToday === 0
         ? `累積答對 ${state.targetCorrectNeeded} 題（今日首張 +1 水晶）`
         : `今日已領水晶：累積答對 ${state.targetCorrectNeeded} 題獎 +$10`;
 
@@ -2902,7 +3058,7 @@
         superTag.textContent = '可領 3 水晶 + $20';
         superGoal.textContent = '動態奧數推理（本次完成可獲 3 顆水晶 + $20）';
       } else {
-        superTag.textContent = `${superStatus.daysRemaining}日後可再領水晶`;
+        superTag.textContent = superStatus.reason || `${superStatus.daysRemaining}日後可再領水晶`;
         superGoal.textContent = '無限次挑戰（每完成一張即獎 +$20 Maths Dollars）';
       }
 
@@ -3276,160 +3432,206 @@
       if (isCorrect) {
         playSFX('correct');
         state.wsCorrectCount++;
-        if (state.wsAdaptiveLevel === 1) state.wsAdaptiveLevel = 2;
+        state.wsWrongCount = 0;
 
-        if (state.wsMode === 'super') {
-          fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-          fbBox.innerHTML = `🎉 太神了！這題超高難度挑戰都難不倒你！正在生成專屬學習成績單...`;
-          setTimeout(() => showDiagnosticReport(3), 1300);
-          return;
-        }
-
-        if (state.wsCorrectCount >= state.targetCorrectNeeded) {
-          fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-          fbBox.innerHTML = `🎉 恭喜你已成功答對 ${state.targetCorrectNeeded} 題！正在生成學習成績單...`;
-          setTimeout(() => showDiagnosticReport(1), 1300);
+        if (state.wsMode === 'star') {
+          if (state.wsCorrectCount >= state.targetCorrectNeeded) {
+            fbBox.className = 'bg-emerald-100 border-2 border-emerald-500 text-emerald-950 rounded-2xl p-3.5 text-sm font-black';
+            fbBox.innerHTML = `🎉 太棒了！你已成功答對 ${state.targetCorrectNeeded} 題，完成「星級工作紙」！正在生成學習成績單...`;
+            setTimeout(() => completeWorksheetSuccess(), 950);
+          } else {
+            fbBox.className = 'bg-emerald-100 border-2 border-emerald-500 text-emerald-950 rounded-2xl p-3 text-xs sm:text-sm font-black';
+            fbBox.innerHTML = `✅ 答對了！水晶能量充能中（${state.wsCorrectCount} / ${state.targetCorrectNeeded} 題）...`;
+            setTimeout(() => loadNextWorksheetQuestion(), 750);
+          }
         } else {
-          fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-          fbBox.innerHTML = `✅ 答對了！累積答對 ${state.wsCorrectCount} / ${state.targetCorrectNeeded} 題，繼續下一題！`;
-          setTimeout(() => loadNextWorksheetQuestion(), 1100);
+          fbBox.className = 'bg-amber-100 border-2 border-amber-500 text-amber-950 rounded-2xl p-3.5 text-sm font-black';
+          fbBox.innerHTML = `🔥 驚人的奧數推理力！「超級工作紙」挑戰成功！正在生成學習成績單...`;
+          setTimeout(() => completeWorksheetSuccess(), 950);
         }
       } else {
         playSFX('wrong');
         state.wsWrongCount++;
-        state.wsAdaptiveLevel = 1;
-        if (state.wsCurrentQ.concept && !state.wsSessionWeaknesses.includes(state.wsCurrentQ.concept)) {
-          state.wsSessionWeaknesses.push(state.wsCurrentQ.concept);
+
+        const strandObj = CURRICULUM.find(s => s.strandId === state.selectedStrandId);
+        const topicObj = (strandObj.topics[state.selectedGrade] || []).find(t => t.id === state.selectedTopicId) || (strandObj.topics[state.selectedGrade] || [])[0];
+        const conceptTitle = state.wsCurrentQ.concept || (topicObj ? topicObj.name : '數學綜合應用');
+        const adviceText = topicObj ? topicObj.weaknessNote : state.wsCurrentQ.hint;
+
+        if (!state.wsSessionWeaknesses.some(w => w.concept === conceptTitle)) {
+          state.wsSessionWeaknesses.push({
+            concept: conceptTitle,
+            advice: adviceText,
+            hint: state.wsCurrentQ.hint
+          });
         }
 
-        const activeHint = state.questionLang === 'en'
-          ? (state.wsCurrentQ.hint_en || state.wsCurrentQ.hint)
-          : state.wsCurrentQ.hint;
-
-        if (state.wsMode === 'super') {
-          openStepHintPanel();
-          fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-rose-100 border-rose-400 text-rose-950';
-          fbBox.innerHTML = `❌ 還差一點點喔！（絕不直接公佈答案）<br>💡 <strong>系統已為你打開上方「逐步引導解題階梯」</strong>，跟著步驟一步一步推導出來吧！`;
-          state.wsAnswer = '';
-          document.getElementById('ws-answer-display').textContent = '?';
-          state.questionShownAt = Date.now();
-          return;
+        if (state.wsMode === 'star') {
+          if (state.wsWrongCount >= 2) {
+            state.wsAdaptiveLevel = 1;
+            fbBox.className = 'bg-amber-100 border-2 border-amber-500 text-amber-950 rounded-2xl p-3.5 text-xs sm:text-sm font-bold space-y-2';
+            fbBox.innerHTML = `
+              <div>💡 <strong>Professor π 魔法提示：</strong>${state.wsCurrentQ.hint}</div>
+              <div class="text-purple-800 font-black">🌱 別擔心！系統已為你切換為「基礎適異題 + 三選一魔法選項卡」，陪你一步一步闖關！</div>
+              <button type="button" onclick="loadNextWorksheetQuestion()" class="game-btn game-btn-gold px-4 py-1.5 rounded-xl text-xs font-black">挑戰提示選項題 ▶</button>
+            `;
+          } else {
+            fbBox.className = 'bg-rose-100 border-2 border-rose-400 text-rose-950 rounded-2xl p-3 text-xs sm:text-sm font-bold';
+            fbBox.innerHTML = `❌ 還差一點點喔！<strong>提示：</strong>${state.wsCurrentQ.hint}（你可以擦掉重算再試一次！）`;
+          }
+        } else {
+          const hasSteps = Array.isArray(state.wsCurrentQ.steps) && state.wsCurrentQ.steps.length > 0;
+          fbBox.className = 'bg-rose-100 border-2 border-rose-400 text-rose-950 rounded-2xl p-3.5 text-xs sm:text-sm font-bold space-y-2';
+          fbBox.innerHTML = `
+            <div>❌ 奧數題目很有挑戰性喔！<strong>推理提示：</strong>${state.wsCurrentQ.hint}</div>
+            ${hasSteps ? `<button type="button" onclick="openStepHintPanel()" class="game-btn bg-indigo-600 text-white px-3.5 py-1.5 rounded-xl text-xs font-black">🧭 開啟奧數「逐步引導解題階梯」▶</button>` : ''}
+          `;
         }
-
-        fbBox.className = 'rounded-2xl p-3.5 text-xs sm:text-sm font-bold border-2 bg-rose-100 border-rose-400 text-rose-950';
-        fbBox.innerHTML = `❌ 這題還差一點點喔！（不直接公佈答案，先記住提示：<strong>${activeHint}</strong>）<br>🌱 系統已為你調整為基礎適異題，繼續加油！`;
-        setTimeout(() => loadNextWorksheetQuestion(), 2200);
       }
     }
 
-    let pendingCrystalsReward = 0;
+    // ---------------------------------------------------------
+    // 7. 結算水晶（嚴格 18 日上限鎖死）、獎勵發放、成績單與城池覺醒
+    // ---------------------------------------------------------
+    let pendingAwakenCityName = null;
 
-    function showDiagnosticReport(rawCrystalsEarned) {
+    function completeWorksheetSuccess() {
+      stopSpeech();
       document.getElementById('worksheet-modal').classList.add('hidden');
-
       const player = getPlayer(state.userKey);
-      const daily = ensureDailyStats(player);
-      const superStatus = getSuperWorksheetStatus(player);
       const city = CITIES_DATA.find(c => c.id === state.activeCityId);
       const energy = ENERGIES.find(e => e.id === state.activeEnergyId);
       const strandObj = CURRICULUM.find(s => s.strandId === state.selectedStrandId);
       const topicObj = (strandObj.topics[state.selectedGrade] || []).find(t => t.id === state.selectedTopicId) || (strandObj.topics[state.selectedGrade] || [])[0];
 
+      const daily = ensureDailyStats(player);
+      const todayStr = getTodayDateStr();
+      const yesterdayStr = getYesterdayDateStr();
+      const superStatus = getSuperWorksheetStatus(player);
+
+      let crystalsAdded = 0;
+      let dollarsAdded = 0;
+      let rewardSummaryTitle = '';
+      let quotaNote = '';
+
       if (state.wsMode === 'star') {
-        player.strandCounts[state.selectedStrandId] = (player.strandCounts[state.selectedStrandId] || 0) + 1;
+        if (daily.totalCrystalsToday === 0) {
+          crystalsAdded = 1;
+          daily.starCrystalsEarned = 1;
+          daily.totalCrystalsToday = 1;
+          rewardSummaryTitle = '+1 顆 ◇ 魔法水晶（今日首張星級工作紙）';
+          quotaNote = '已領取今日 1 顆水晶！今日若繼續挑戰星級工作紙，每張可額外獲得 +$10 Maths Dollars；超級工作紙每張可獲 +$20（每日水晶上限不疊加）。';
+        } else {
+          crystalsAdded = 0;
+          dollarsAdded = 10;
+          daily.extraDollarsEarned += 10;
+          player.dollars += 10;
+          rewardSummaryTitle = '💰 +$10 Maths Dollars（今日加碼練習獎金）';
+          quotaNote = '你今天已經領取過魔法水晶了（確保 18 日扎實修煉），因此本次星級工作紙改為頒發 +$10 Maths Dollars 獎勵！';
+        }
+      } else {
+        dollarsAdded = 20;
+        daily.extraDollarsEarned += 20;
+        player.dollars += 20;
+
+        if (superStatus.canEarnCrystals && daily.totalCrystalsToday === 0) {
+          crystalsAdded = 3;
+          daily.superCrystalsEarned = 3;
+          daily.totalCrystalsToday = 3;
+          player.lastSuperCrystalDate = todayStr;
+          rewardSummaryTitle = '+3 顆 ◇ 魔法水晶 + 💰 +$20 Maths Dollars';
+          quotaNote = '🔥 太厲害了！你成功攻克奧數推理挑戰，一次奪得 3 顆水晶 + $20！下次領取超級水晶將於 3 日後開放（期間仍可無限次挑戰每次賺 $20）。';
+        } else {
+          crystalsAdded = 0;
+          rewardSummaryTitle = '💰 +$20 Maths Dollars（超級工作紙無限挑戰獎金）';
+          quotaNote = daily.totalCrystalsToday > 0
+            ? '🔥 挑戰成功！由於你今日已領取過水晶（每日水晶不疊加），本次頒發 +$20 Maths Dollars！'
+            : `🔥 挑戰成功！超級工作紙每完成一張即獎 +$20 Maths Dollars！（超級水晶將於 ${superStatus.daysRemaining} 日後再度開放領取）`;
+        }
       }
 
-      let actualCrystals = 0;
-      let earnedDollars = 0;
-      const quotaNoteEl = document.getElementById('rep-daily-quota-note');
-      quotaNoteEl.classList.remove('hidden');
-      const today = getTodayDateStr();
-      const yesterday = getYesterdayDateStr();
-
-      const updateDailyStreak = () => {
+      let streakBonusMsg = '';
+      if (crystalsAdded > 0) {
         if (!player.streak) player.streak = { count: 0, lastCrystalDate: '' };
-        let streakMsg = '';
-        if (player.streak.lastCrystalDate !== today) {
-          if (player.streak.lastCrystalDate === yesterday) player.streak.count += 1;
-          else player.streak.count = 1;
-          player.streak.lastCrystalDate = today;
-
-          if (player.streak.count > 0 && player.streak.count % 5 === 0) {
-            earnedDollars += 50;
-            streakMsg = `<br>🔥 <strong>連續打卡 ${player.streak.count} 天連勝大獎！</strong>額外獲贈 <strong>+$50 Maths Dollars</strong>！`;
-          } else if (player.streak.count === 3) {
-            earnedDollars += 30;
-            streakMsg = `<br>🔥 <strong>連續打卡 3 天連勝獎勵！</strong>額外獲贈 <strong>+$30 Maths Dollars</strong>！`;
+        if (player.streak.lastCrystalDate !== todayStr) {
+          if (player.streak.lastCrystalDate === yesterdayStr) {
+            player.streak.count += 1;
           } else {
-            const nextTarget = player.streak.count < 3 ? 3 : Math.ceil((player.streak.count + 1) / 5) * 5;
-            streakMsg = `<br>🔥 目前連續打卡 <strong>${player.streak.count} 天</strong>（達成 ${nextTarget} 天可領連勝獎金）！`;
+            player.streak.count = 1;
+          }
+          player.streak.lastCrystalDate = todayStr;
+
+          if (player.streak.count === 3) {
+            player.dollars += 30;
+            dollarsAdded += 30;
+            streakBonusMsg = ' 🔥 達成【連續 3 天打卡修煉】額外獎勵 +$30 Maths Dollars！';
+          } else if (player.streak.count > 0 && player.streak.count % 5 === 0) {
+            player.dollars += 50;
+            dollarsAdded += 50;
+            streakBonusMsg = ` 🔥 達成【連續 ${player.streak.count} 天毅力連勝】額外獎勵 +$50 Maths Dollars！`;
           }
         }
-        return streakMsg;
-      };
+      }
 
-      if (state.wsMode === 'super') {
-        earnedDollars = 20;
-        if (superStatus.canEarnCrystals) {
-          actualCrystals = 3;
-          player.lastSuperCrystalDate = today;
-          const streakMsg = updateDailyStreak();
-          document.getElementById('rep-reward-label').textContent = '獲得超級水晶與獎金';
-          document.getElementById('rep-crystals-earned').textContent = `+3 顆 ◇ & +$${earnedDollars} 💰`;
-          quotaNoteEl.innerHTML = `🔥 <strong>恭喜完成超級工作紙！獲得 +3 粒魔法水晶 與 +$20 Maths Dollars！</strong>（每 3 日可新增 3 粒水晶，下次可領水晶為 <strong>3 日後</strong>）${streakMsg}<br>你現在仍可繼續不停挑戰超級工作紙，<strong>每做完一張都會獲得 +$20 Maths Dollars</strong>！`;
-        } else {
-          actualCrystals = 0;
-          document.getElementById('rep-reward-label').textContent = '超級挑戰獎金';
-          document.getElementById('rep-crystals-earned').textContent = `+$20 💰`;
-          quotaNoteEl.innerHTML = `💰 <strong>完成超級工作紙，獲得 +$20 Maths Dollars！</strong>（水晶冷卻中，還有 <strong>${superStatus.daysRemaining} 日</strong> 可再次新增 3 粒水晶，期間可繼續無限挑戰賺取 Maths Dollars！）`;
+      if (crystalsAdded > 0) {
+        const cityProg = player.cities[city.id];
+        let remaining = crystalsAdded;
+
+        const curSeal = cityProg.crystals[energy.id] || 0;
+        const addToCur = Math.min(3 - curSeal, remaining);
+        cityProg.crystals[energy.id] = curSeal + addToCur;
+        remaining -= addToCur;
+
+        if (remaining > 0) {
+          for (const e of ENERGIES) {
+            if (remaining <= 0) break;
+            const val = cityProg.crystals[e.id] || 0;
+            if (val < 3) {
+              const add = Math.min(3 - val, remaining);
+              cityProg.crystals[e.id] = val + add;
+              remaining -= add;
+            }
+          }
         }
-      } else {
-        if (daily.starCrystalsEarned < 1) {
-          actualCrystals = 1;
-          daily.starCrystalsEarned = 1;
-          const streakMsg = updateDailyStreak();
-          document.getElementById('rep-reward-label').textContent = '獲得今日星級水晶';
-          document.getElementById('rep-crystals-earned').textContent = earnedDollars > 0 ? `+1 顆 ◇ & +$${earnedDollars}` : `+1 顆 ◇`;
-          quotaNoteEl.innerHTML = `⭐ <strong>今日星級工作紙水晶已領取（1 / 1 粒）！</strong>${streakMsg}<br>今日你仍可繼續做星級工作紙，之後同日內每完成一張<strong>不會加水晶</strong>，改為直接獎賞 <strong>+$10 Maths Dollars</strong>！`;
-        } else {
-          actualCrystals = 0;
-          earnedDollars = 10;
-          daily.extraDollarsEarned = (daily.extraDollarsEarned || 0) + 10;
-          document.getElementById('rep-reward-label').textContent = '星級額外完成獎勵';
-          document.getElementById('rep-crystals-earned').textContent = `+$10 💰`;
-          quotaNoteEl.innerHTML = `📅 <strong>今日星級工作紙已做過 1 張（每日限領 1 粒水晶）</strong>：本次不再增加水晶，系統已改為直接獎賞 <strong>+$10 Maths Dollars</strong>！`;
+
+        if (remaining > 0) {
+          for (const nextCity of CITIES_DATA) {
+            if (remaining <= 0) break;
+            const nProg = player.cities[nextCity.id];
+            for (const e of ENERGIES) {
+              if (remaining <= 0) break;
+              const val = nProg.crystals[e.id] || 0;
+              if (val < 3) {
+                const add = Math.min(3 - val, remaining);
+                nProg.crystals[e.id] = val + add;
+                remaining -= add;
+              }
+            }
+          }
         }
       }
 
-      if (earnedDollars > 0) {
-        player.dollars = (player.dollars || 0) + earnedDollars;
-      }
+      if (!player.strandCounts) player.strandCounts = { number: 0, measure: 0, shape: 0, data: 0 };
+      player.strandCounts[state.selectedStrandId] = (player.strandCounts[state.selectedStrandId] || 0) + 1;
+
+      pendingAwakenCityName = null;
+      CITIES_DATA.forEach(c => {
+        const cProg = player.cities[c.id];
+        const allLit = ENERGIES.every(e => (cProg.crystals[e.id] || 0) >= 3);
+        if (allLit && !cProg.awakened) {
+          cProg.awakened = true;
+          player.dollars += 500;
+          dollarsAdded += 500;
+          pendingAwakenCityName = c.name;
+        }
+      });
+
       saveLocalDB();
-      pendingCrystalsReward = actualCrystals;
 
-      const acc = Math.round((state.wsCorrectCount / Math.max(1, state.wsTotalAttempts)) * 100);
-      document.getElementById('rep-student-info').textContent = `${player.class} 班 ${player.number} 號 • ${city.name}（${energy.name}能量）`;
-      document.getElementById('rep-topic-info').textContent = state.wsMode === 'star'
-        ? `挑戰年級：${GRADE_INFO[state.selectedGrade].label} | 範疇：${strandObj.strandName} | 課題：${topicObj.name}`
-        : `模式：超級工作紙（動態奧數推理挑戰）`;
-      document.getElementById('rep-total-attempts').textContent = `${state.wsTotalAttempts} 題`;
-      document.getElementById('rep-correct-count').textContent = `${state.wsCorrectCount} 題`;
-      document.getElementById('rep-accuracy').textContent = `${acc}%`;
-      document.getElementById('rep-learning-focus').textContent = state.wsMode === 'star' ? topicObj.focus : state.wsCurrentQ.concept;
-
-      const weakListEl = document.getElementById('rep-weakness-list');
-      let weaknessSummaryText = '表現優秀，無明顯失分難點';
-      if (state.wsSessionWeaknesses.length === 0) {
-        weakListEl.innerHTML = `<div class="text-emerald-800 font-bold">🌟 太棒了！你在本次工作紙一次答對所有題目，完全掌握了「${state.wsMode === 'star' ? topicObj.name : state.wsCurrentQ.concept}」的核心概念！</div>`;
-      } else {
-        weaknessSummaryText = state.wsSessionWeaknesses.join('；');
-        weakListEl.innerHTML = state.wsSessionWeaknesses.map(w => `
-          <div class="bg-white p-2.5 rounded-xl border border-rose-200">
-            <div class="font-bold text-rose-800">• 易錯概念：${w}</div>
-            <div class="text-slate-600 mt-0.5">💡 建議複習：${state.wsMode === 'star' ? topicObj.weaknessNote : state.wsCurrentQ.hint}</div>
-          </div>
-        `).join('');
-      }
+      const accuracyPct = Math.round((state.wsCorrectCount / Math.max(1, state.wsTotalAttempts)) * 100);
+      const topicLabel = state.wsMode === 'star'
+        ? `${GRADE_INFO[state.selectedGrade].label} • ${strandObj.strandName}（${topicObj.name}）`
+        : `${city.name} • 奧數推理超級挑戰`;
 
       syncToGoogleSheets({
         timestamp: new Date().toLocaleString('zh-HK'),
@@ -3437,14 +3639,55 @@
         number: player.number,
         city: city.name,
         energy: energy.name,
-        mode: state.wsMode === 'star' ? `星級工作紙(${state.selectedGrade})` : '超級工作紙(奧數)',
-        strand: state.wsMode === 'star' ? strandObj.strandName : '奧數推理',
-        topic: state.wsMode === 'star' ? topicObj.name : state.wsCurrentQ.concept,
-        crystalsEarned: actualCrystals,
-        dollarsEarned: earnedDollars,
-        accuracy: `${acc}%`,
-        weaknesses: weaknessSummaryText
+        mode: state.wsMode === 'star' ? `星級(${state.selectedGrade})` : '超級奧數',
+        topic: topicLabel,
+        crystalsEarned: crystalsAdded,
+        dollarsEarned: dollarsAdded,
+        accuracy: `${accuracyPct}%`,
+        weaknesses: state.wsSessionWeaknesses.map(w => w.concept).join('、') || '表現優異，全數掌握'
       });
+
+      playSFX('victory');
+      showReportCard({
+        student: `${player.class} 班 ${player.number} 號`,
+        rewardLabel: state.wsMode === 'star' ? '⭐ 星級工作紙完成獎勵' : '🔥 超級工作紙完成獎勵',
+        rewardTitle: rewardSummaryTitle,
+        quotaNote: quotaNote + streakBonusMsg,
+        topicLabel,
+        totalAttempts: state.wsTotalAttempts,
+        correctCount: state.wsCorrectCount,
+        accuracyPct,
+        focus: state.wsMode === 'star' ? topicObj.focus : '綜合運用奧數邏輯推理、模式識別與多步驟分析解題。',
+        weaknesses: state.wsSessionWeaknesses
+      });
+    }
+
+    function showReportCard(info) {
+      document.getElementById('rep-student-info').textContent = `學員：${info.student} ｜ 日期：${getTodayDateStr()}`;
+      document.getElementById('rep-reward-label').textContent = info.rewardLabel;
+      document.getElementById('rep-crystals-earned').textContent = info.rewardTitle;
+      document.getElementById('rep-daily-quota-note').textContent = info.quotaNote;
+      document.getElementById('rep-topic-info').textContent = `修煉課題：${info.topicLabel}`;
+      document.getElementById('rep-total-attempts').textContent = `${info.totalAttempts} 題`;
+      document.getElementById('rep-correct-count').textContent = `${info.correctCount} 題`;
+      document.getElementById('rep-accuracy').textContent = `${info.accuracyPct}%`;
+      document.getElementById('rep-learning-focus').textContent = info.focus;
+
+      const weakEl = document.getElementById('rep-weakness-list');
+      if (!info.weaknesses || info.weaknesses.length === 0) {
+        weakEl.innerHTML = `
+          <div class="bg-emerald-100 border border-emerald-400 text-emerald-950 p-3 rounded-xl font-bold">
+            🌟 <strong>零失誤完美通關！</strong>你在本次挑戰中思路清晰、計算準確，完全掌握了本課題的核心概念！
+          </div>
+        `;
+      } else {
+        weakEl.innerHTML = info.weaknesses.map(w => `
+          <div class="bg-white border border-rose-300 p-2.5 rounded-xl">
+            <div class="font-black text-rose-800">⚠️ 需留意難點：${w.concept}</div>
+            <div class="text-slate-700 mt-0.5">💡 <strong>Professor π 建議：</strong>${w.advice}</div>
+          </div>
+        `).join('');
+      }
 
       document.getElementById('report-modal').classList.remove('hidden');
     }
@@ -3452,55 +3695,30 @@
     function closeReportAndCollect() {
       playSFX('click');
       document.getElementById('report-modal').classList.add('hidden');
-      awardCrystals(pendingCrystalsReward);
-      pendingCrystalsReward = 0;
-    }
-
-    function awardCrystals(amount) {
-      const player = getPlayer(state.userKey);
-      const cityProg = player.cities[state.activeCityId];
-
-      if (amount > 0) {
-        const cur = cityProg.crystals[state.activeEnergyId] || 0;
-        cityProg.crystals[state.activeEnergyId] = Math.min(3, cur + amount);
-      }
-
-      let lit = 0;
-      ENERGIES.forEach(e => { if ((cityProg.crystals[e.id] || 0) >= 3) lit++; });
-
-      const justAwakened = (lit === 6 && !cityProg.awakened);
-      if (justAwakened) {
-        cityProg.awakened = true;
-        player.dollars = (player.dollars || 0) + 500;
-      }
-
-      saveLocalDB();
       renderGameWorld();
 
-      if (justAwakened) {
+      if (pendingAwakenCityName) {
         playSFX('victory');
-        const city = CITIES_DATA.find(c => c.id === state.activeCityId);
-        const curIdx = CITIES_DATA.findIndex(c => c.id === state.activeCityId);
-        const nextCity = CITIES_DATA[curIdx + 1];
-        document.getElementById('awaken-title').textContent = nextCity
-          ? `${city.name} • 城市覺醒！（下一站「${nextCity.name}」已解鎖！）`
-          : `${city.name} • 城市覺醒！（全部六大城市圓滿通關！）`;
+        document.getElementById('awaken-title').textContent = `${pendingAwakenCityName} • 城市覺醒！`;
         document.getElementById('awaken-modal').classList.remove('hidden');
+        pendingAwakenCityName = null;
       }
     }
 
     function closeAwakenModal() {
       playSFX('click');
       document.getElementById('awaken-modal').classList.add('hidden');
+      renderGameWorld();
     }
 
     // ---------------------------------------------------------
-    // 6C. Maths Dollars 魔法兌換舖
+    // 8. 魔法兌換舖（Emoji 商店）與 41 景點明信片相簿
     // ---------------------------------------------------------
     function openShopModal() {
       playSFX('click');
-      document.getElementById('shop-feedback-banner').classList.add('hidden');
-      renderShopModal();
+      const banner = document.getElementById('shop-feedback-banner');
+      if (banner) banner.classList.add('hidden');
+      renderShopItems();
       document.getElementById('shop-modal').classList.remove('hidden');
     }
 
@@ -3509,14 +3727,24 @@
       document.getElementById('shop-modal').classList.add('hidden');
     }
 
-    function renderShopModal() {
+    function showShopFeedback(msg, isSuccess) {
+      const banner = document.getElementById('shop-feedback-banner');
+      if (!banner) return;
+      banner.classList.remove('hidden');
+      banner.className = isSuccess
+        ? 'rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2 bg-emerald-100 border-emerald-500 text-emerald-950'
+        : 'rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2 bg-rose-100 border-rose-400 text-rose-950';
+      banner.textContent = msg;
+    }
+
+    function renderShopItems() {
       const player = getPlayer(state.userKey);
       if (!player) return;
       if (!Array.isArray(player.ownedEmojis)) player.ownedEmojis = [];
       if (typeof player.equippedEmoji !== 'string') player.equippedEmoji = '';
 
       document.getElementById('shop-balance-disp').textContent = `$${player.dollars || 0}`;
-      document.getElementById('shop-equipped-disp').textContent = player.equippedEmoji || '無';
+      document.getElementById('shop-equipped-disp').textContent = player.equippedEmoji || '尚未佩戴';
 
       const grid = document.getElementById('shop-items-grid');
       grid.innerHTML = EMOJI_SHOP_ITEMS.map(item => {
@@ -3524,193 +3752,129 @@
         const equipped = player.equippedEmoji === item.emoji;
         const canAfford = (player.dollars || 0) >= item.price;
 
-        let actionBtnHtml = '';
+        let btnHtml = '';
         if (equipped) {
-          actionBtnHtml = `<button type="button" onclick="unequipEmoji()" class="w-full py-2 rounded-xl bg-emerald-600 text-white font-black text-xs shadow">✅ 佩戴中（點擊卸下）</button>`;
+          btnHtml = `<button type="button" onclick="unequipShopEmoji()" class="w-full py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-amber-300 font-black text-xs">✨ 佩戴中（點擊卸下）</button>`;
         } else if (owned) {
-          actionBtnHtml = `<button type="button" onclick="equipEmoji('${item.emoji}')" class="game-btn w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-black text-xs">✨ 點擊裝備佩戴</button>`;
-        } else if (canAfford) {
-          actionBtnHtml = `<button type="button" onclick="buyEmojiItem('${item.id}')" class="game-btn game-btn-gold w-full py-2 rounded-xl font-black text-xs">💰 兌換 ($${item.price})</button>`;
+          btnHtml = `<button type="button" onclick="equipShopEmoji('${item.emoji}')" class="game-btn game-btn-emerald w-full py-2 rounded-xl font-black text-xs">🎽 立即裝備</button>`;
         } else {
-          actionBtnHtml = `<button type="button" disabled class="w-full py-2 rounded-xl bg-slate-200 text-slate-400 font-bold text-xs cursor-not-allowed">💰 尚欠 $${item.price - (player.dollars || 0)}</button>`;
+          btnHtml = `<button type="button" onclick="buyShopEmoji('${item.id}')" class="game-btn ${canAfford ? 'game-btn-gold' : 'bg-slate-200 text-slate-500 border border-slate-300'} w-full py-2 rounded-xl font-black text-xs">💰 $${item.price} 購買</button>`;
         }
 
         return `
-          <div class="rounded-2xl border-2 p-3 flex flex-col items-center text-center justify-between transition ${
-            equipped ? 'bg-amber-50 border-amber-500 shadow-md' : owned ? 'bg-indigo-50/50 border-indigo-300' : 'bg-white border-slate-200'
+          <div class="rounded-2xl p-3 border-2 flex flex-col items-center text-center justify-between transition ${
+            equipped ? 'bg-amber-50 border-amber-500 shadow-md' : owned ? 'bg-emerald-50/60 border-emerald-300' : 'bg-white border-slate-200'
           }">
             <div class="w-full flex justify-between items-center text-[10px] font-black">
-              <span class="bg-slate-800 text-amber-300 px-2 py-0.5 rounded-full">${item.rarity}</span>
-              <span class="text-amber-700">$${item.price}</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800">${item.rarity}</span>
+              ${owned ? '<span class="text-emerald-700">✔ 已擁有</span>' : `<span class="text-amber-700">$${item.price}</span>`}
             </div>
-            <div class="text-4xl my-2.5 drop-shadow">${item.emoji}</div>
+            <div class="text-4xl sm:text-5xl my-2.5 drop-shadow">${item.emoji}</div>
             <div class="font-serif-tc font-black text-xs sm:text-sm text-slate-900 mb-2">${item.name}</div>
-            ${actionBtnHtml}
+            ${btnHtml}
           </div>
         `;
       }).join('');
     }
 
-    function buyEmojiItem(itemId) {
+    function buyShopEmoji(itemId) {
       const player = getPlayer(state.userKey);
       const item = EMOJI_SHOP_ITEMS.find(i => i.id === itemId);
       if (!player || !item) return;
 
-      const banner = document.getElementById('shop-feedback-banner');
-      banner.classList.remove('hidden');
-
-      if ((player.dollars || 0) < item.price) {
-        playSFX('wrong');
-        banner.className = 'rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2 bg-rose-100 border-rose-400 text-rose-900';
-        banner.textContent = `❌ Maths Dollars 不足，無法兌換「${item.emoji} ${item.name}」！`;
+      if (!Array.isArray(player.ownedEmojis)) player.ownedEmojis = [];
+      if (player.ownedEmojis.includes(item.emoji)) {
+        equipShopEmoji(item.emoji);
         return;
       }
 
-      if (!Array.isArray(player.ownedEmojis)) player.ownedEmojis = [];
-      if (!player.ownedEmojis.includes(item.emoji)) {
-        player.dollars -= item.price;
-        player.ownedEmojis.push(item.emoji);
-        player.equippedEmoji = item.emoji;
-        saveLocalDB();
-        playSFX('victory');
-
-        banner.className = 'rounded-xl p-3 text-xs sm:text-sm font-black text-center border-2 bg-emerald-100 border-emerald-500 text-emerald-950';
-        banner.textContent = `🎉 兌換成功！已扣除 $${item.price} Maths Dollars，並自動為你佩戴「${item.emoji} ${item.name}」！`;
-
-        renderShopModal();
-        renderGameWorld();
-
-        syncToGoogleSheets({
-          timestamp: new Date().toLocaleString('zh-HK'),
-          class: player.class,
-          number: player.number,
-          city: '魔法兌換舖',
-          energy: '商店兌換',
-          mode: `兌換徽章(${item.emoji}${item.name})`,
-          strand: '商店系統',
-          topic: `花費 $${item.price}`,
-          crystalsEarned: 0,
-          dollarsEarned: -item.price,
-          accuracy: '100%',
-          weaknesses: '無'
-        });
+      if ((player.dollars || 0) < item.price) {
+        playSFX('wrong');
+        showShopFeedback(`⚠️ 你的 Maths Dollars 不足！（需要 $${item.price}，目前持有 $${player.dollars || 0}）`, false);
+        return;
       }
+
+      playSFX('victory');
+      player.dollars -= item.price;
+      player.ownedEmojis.push(item.emoji);
+      player.equippedEmoji = item.emoji;
+      saveLocalDB();
+
+      renderShopItems();
+      renderGameWorld();
+      showShopFeedback(`🎉 兌換成功！已扣除 $${item.price}，並為你自動佩戴「${item.emoji} ${item.name}」！`, true);
+
+      syncToGoogleSheets({
+        timestamp: new Date().toLocaleString('zh-HK'),
+        class: player.class,
+        number: player.number,
+        city: '魔法兌換舖',
+        energy: '商店購買',
+        mode: 'Emoji商店',
+        topic: `購買並裝備 ${item.emoji} ${item.name} (-$${item.price})`,
+        crystalsEarned: 0,
+        dollarsEarned: -item.price,
+        accuracy: '-',
+        weaknesses: '-'
+      });
     }
 
-    function equipEmoji(emojiChar) {
-      playSFX('correct');
+    function equipShopEmoji(emojiChar) {
+      playSFX('click');
       const player = getPlayer(state.userKey);
       if (!player) return;
       player.equippedEmoji = emojiChar;
       saveLocalDB();
-      renderShopModal();
+      renderShopItems();
       renderGameWorld();
+      showShopFeedback(`✨ 已成功裝備專屬徽章「${emojiChar}」！`, true);
     }
 
-    function unequipEmoji() {
+    function unequipShopEmoji() {
       playSFX('click');
       const player = getPlayer(state.userKey);
       if (!player) return;
       player.equippedEmoji = '';
       saveLocalDB();
-      renderShopModal();
+      renderShopItems();
       renderGameWorld();
+      showShopFeedback('已卸下目前佩戴的 Emoji 徽章。', true);
     }
 
-    // ---------------------------------------------------------
-    // 7. 魔法草稿計算畫板
-    // ---------------------------------------------------------
-    let scratchOpen = false, isDrawing = false, ctx = null;
-
-    function toggleScratchpad() {
-      playSFX('click');
-      scratchOpen = !scratchOpen;
-      const mainCol = document.getElementById('ws-main-col');
-      const scratchCol = document.getElementById('ws-scratch-col');
-      if (scratchOpen) {
-        mainCol.className = 'col-span-12 lg:col-span-7 flex flex-col justify-between space-y-4';
-        scratchCol.classList.remove('hidden');
-        setTimeout(initCanvasSize, 50);
-      } else {
-        mainCol.className = 'col-span-12 lg:col-span-12 flex flex-col justify-between space-y-4';
-        scratchCol.classList.add('hidden');
-      }
-    }
-
-    function initCanvasSize() {
-      const canvas = document.getElementById('scratch-canvas');
-      if (!canvas) return;
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-      ctx = canvas.getContext('2d');
-      ctx.lineWidth = 3;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = '#1E293B';
-    }
-
-    function clearScratchpad() {
-      playSFX('click');
-      const canvas = document.getElementById('scratch-canvas');
-      if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
-    }
-
-    function setupScratchpadEvents() {
-      const canvas = document.getElementById('scratch-canvas');
-      if (!canvas) return;
-      const getPos = (e) => {
-        const r = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - r.left, y: clientY - r.top };
-      };
-      const start = (e) => { isDrawing = true; const p = getPos(e); if (ctx) { ctx.beginPath(); ctx.moveTo(p.x, p.y); } };
-      const move = (e) => { if (!isDrawing || !ctx) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
-      const end = () => { isDrawing = false; };
-
-      canvas.addEventListener('mousedown', start);
-      canvas.addEventListener('mousemove', move);
-      window.addEventListener('mouseup', end);
-      canvas.addEventListener('touchstart', start, { passive: false });
-      canvas.addEventListener('touchmove', move, { passive: false });
-      window.addEventListener('touchend', end);
-    }
-
-    // ---------------------------------------------------------
-    // 8. 41大景點明信片相簿
-    // ---------------------------------------------------------
     function openAlbumModal() {
       playSFX('click');
       const player = getPlayer(state.userKey);
       const grid = document.getElementById('album-grid');
-      let html = '';
+      let cardsHtml = '';
 
       CITIES_DATA.forEach(city => {
+        const cityProg = player.cities[city.id];
         city.landmarks.forEach(lm => {
-          const unlocked = (player.cities[city.id].crystals[lm.unlockEnergy] || 0) >= 3;
-          const energyName = ENERGIES.find(e => e.id === lm.unlockEnergy).name;
-          html += `
-            <div class="rounded-2xl overflow-hidden border-2 ${unlocked ? 'border-amber-500 bg-amber-50' : 'border-slate-300 bg-slate-100'} shadow">
-              <div class="aspect-[4/3] bg-slate-900 relative">
+          const unlocked = (cityProg.crystals[lm.unlockEnergy] || 0) >= 3;
+          const eName = ENERGIES.find(e => e.id === lm.unlockEnergy).name;
+          cardsHtml += `
+            <div class="rounded-2xl overflow-hidden border-2 ${unlocked ? 'border-amber-400 bg-white shadow-md' : 'border-slate-300 bg-slate-100'} flex flex-col">
+              <div class="aspect-[4/3] bg-slate-900 relative overflow-hidden">
                 <img src="${lm.img}" alt="${lm.name}" 
-                     onerror="this.onerror=null; this.src='https://placehold.co/400x300/1E293B/FBBF24?text=${encodeURIComponent(lm.name)}';"
-                     class="w-full h-full object-cover ${unlocked ? '' : 'grayscale opacity-65'}">
-                <span class="absolute top-2 left-2 bg-slate-950/80 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full">
-                  ${city.name} • P.${String(lm.page).padStart(2, '0')}
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x450/1E293B/FBBF24?text=${encodeURIComponent(lm.name)}';"
+                     class="w-full h-full object-cover ${unlocked ? '' : 'grayscale brightness-75'}">
+                <span class="absolute top-2 left-2 bg-slate-900/85 text-amber-300 text-[10px] font-black px-2 py-0.5 rounded-full">
+                  ${city.name} • P.${lm.page}
                 </span>
+                ${unlocked 
+                  ? '<span class="absolute bottom-2 right-2 bg-emerald-500 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">已收藏</span>'
+                  : `<span class="absolute bottom-2 right-2 bg-slate-900/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">🔒 需${eName}印章</span>`
+                }
               </div>
-              <div class="p-2.5">
-                <div class="font-serif-tc font-black text-xs sm:text-sm text-slate-900 truncate">${lm.name}</div>
-                <div class="text-[11px] font-bold mt-0.5 ${unlocked ? 'text-emerald-700' : 'text-slate-500'}">
-                  ${unlocked ? '✨ 彩色手繪版已解鎖' : `🔒 點亮「${energyName}能量」解鎖`}
-                </div>
+              <div class="p-2.5 text-center font-serif-tc font-black text-xs sm:text-sm text-slate-900">
+                ${lm.name}
               </div>
             </div>
           `;
         });
       });
 
-      grid.innerHTML = html;
+      grid.innerHTML = cardsHtml;
       document.getElementById('album-modal').classList.remove('hidden');
     }
 
@@ -3720,15 +3884,12 @@
     }
 
     // ---------------------------------------------------------
-    // 8B. 同班龍虎榜與個人進步軌跡
+    // 8B. 同班龍虎榜與個人進步軌跡面板
     // ---------------------------------------------------------
     function openLeaderboardModal() {
       playSFX('click');
-      renderLeaderboardContent();
+      renderLeaderboardUI();
       document.getElementById('leaderboard-modal').classList.remove('hidden');
-      if (GOOGLE_SHEETS_WEBHOOK_URL) {
-        refreshCloudLeaderboard();
-      }
     }
 
     function closeLeaderboardModal() {
@@ -3737,142 +3898,151 @@
     }
 
     async function refreshCloudLeaderboard() {
+      playSFX('click');
       const btn = document.getElementById('lb-sync-btn');
-      if (btn) btn.textContent = '⏳ 同步中...';
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ 同步中...';
+      }
       await fetchCloudLeaderboardFromSheets();
-      if (btn) btn.textContent = '🔄 同步雲端排名';
-      renderLeaderboardContent();
+      renderLeaderboardUI();
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '🔄 同步雲端排名';
+      }
     }
 
-    function renderLeaderboardContent() {
+    function renderLeaderboardUI() {
       const player = getPlayer(state.userKey);
       if (!player) return;
 
-      const cls = player.class;
-      document.getElementById('lb-modal-title').textContent = `🏆 ${cls} 班數學魔法龍虎榜與個人進步`;
-      document.getElementById('lb-my-header').textContent = `${cls} 班 ${player.number} 號 • 個人進步軌跡`;
+      const myClass = player.class;
+      const myNum = String(player.number).padStart(2, '0');
+      document.getElementById('lb-modal-title').textContent = `🏆 ${myClass} 班數學魔法龍虎榜與個人進步`;
+      document.getElementById('lb-my-header').textContent = `${myClass} 班 ${myNum} 號 • 個人成長檔案`;
 
-      let myCrystals = 0, myAwakened = 0;
-      CITIES_DATA.forEach(c => {
-        Object.values(player.cities[c.id].crystals).forEach(v => myCrystals += v);
-        if (player.cities[c.id].awakened) myAwakened++;
+      const rosterMap = new Map();
+      Object.values(state.db).forEach(p => {
+        if (p.class !== myClass || String(p.number).includes('教師')) return;
+        let cSum = 0, aSum = 0;
+        CITIES_DATA.forEach(c => {
+          Object.values(p.cities[c.id].crystals).forEach(v => cSum += v);
+          if (p.cities[c.id].awakened) aSum++;
+        });
+        const pNum = String(p.number).padStart(2, '0');
+        rosterMap.set(pNum, {
+          number: pNum,
+          crystals: cSum,
+          awakened: aSum,
+          dollars: p.dollars || 0,
+          equippedEmoji: p.equippedEmoji || ''
+        });
       });
 
-      const logs = player.logs || [];
-      const accValues = logs.map(l => parseInt(String(l.accuracy || '0').replace('%', ''), 10)).filter(n => !isNaN(n));
-      const avgAcc = accValues.length > 0 ? Math.round(accValues.reduce((a, b) => a + b, 0) / accValues.length) : null;
-
-      document.getElementById('lb-my-crystals').textContent = `${myCrystals} 顆`;
-      document.getElementById('lb-my-sessions').textContent = `${logs.length} 次`;
-      document.getElementById('lb-my-acc').textContent = avgAcc !== null ? `${avgAcc}%` : '--%';
-
-      const trendEl = document.getElementById('lb-my-trend');
-      if (accValues.length >= 2) {
-        const diff = accValues[accValues.length - 1] - accValues[0];
-        if (diff > 0) {
-          trendEl.textContent = `進步 +${diff}% 🚀`;
-          trendEl.className = 'text-sm sm:text-base font-black text-emerald-300 mt-1';
-        } else if (diff === 0) {
-          trendEl.textContent = '保持高水準 ⭐';
-          trendEl.className = 'text-sm sm:text-base font-black text-amber-300 mt-1';
-        } else {
-          trendEl.textContent = '持續挑戰中 💪';
-          trendEl.className = 'text-sm sm:text-base font-black text-sky-300 mt-1';
-        }
-      } else {
-        trendEl.textContent = '穩步啟航 ✨';
-        trendEl.className = 'text-sm sm:text-base font-black text-pink-300 mt-1';
+      let usingCloud = false;
+      if (Array.isArray(state.cloudLeaderboard)) {
+        usingCloud = true;
+        state.cloudLeaderboard.forEach(row => {
+          if (String(row.class) !== myClass) return;
+          const pNum = String(row.number).padStart(2, '0');
+          const localItem = rosterMap.get(pNum);
+          let cloudEmoji = '';
+          try {
+            if (row.saveData) {
+              const parsed = typeof row.saveData === 'string' ? JSON.parse(row.saveData) : row.saveData;
+              cloudEmoji = parsed.equippedEmoji || '';
+            }
+          } catch (e) {}
+          const cVal = Number(row.totalCrystals || 0);
+          const aVal = Number(row.awakenedCities || 0);
+          const dVal = Number(row.dollars || 0);
+          if (!localItem || cVal >= localItem.crystals) {
+            rosterMap.set(pNum, {
+              number: pNum,
+              crystals: Math.max(cVal, localItem ? localItem.crystals : 0),
+              awakened: Math.max(aVal, localItem ? localItem.awakened : 0),
+              dollars: Math.max(dVal, localItem ? localItem.dollars : 0),
+              equippedEmoji: (localItem && localItem.equippedEmoji) ? localItem.equippedEmoji : cloudEmoji
+            });
+          }
+        });
       }
 
-      const recentLogs = logs.slice(-5);
+      const sortedRoster = Array.from(rosterMap.values()).sort((a, b) => {
+        if (b.crystals !== a.crystals) return b.crystals - a.crystals;
+        if (b.awakened !== a.awakened) return b.awakened - a.awakened;
+        if (b.dollars !== a.dollars) return b.dollars - a.dollars;
+        return a.number.localeCompare(b.number);
+      });
+
+      const myRankIdx = sortedRoster.findIndex(r => r.number === myNum);
+      const myRankText = myRankIdx >= 0 ? `班內排名：第 ${myRankIdx + 1} 名（共 ${sortedRoster.length} 位同學已參與）` : '班內排名：暫未上榜';
+      document.getElementById('lb-my-rank-badge').textContent = myRankText;
+
+      let myCrystals = 0;
+      CITIES_DATA.forEach(c => Object.values(player.cities[c.id].crystals).forEach(v => myCrystals += v));
+      const myLogs = player.logs || [];
+      document.getElementById('lb-my-crystals').textContent = `${myCrystals} 顆`;
+      document.getElementById('lb-my-sessions').textContent = `${myLogs.length} 次`;
+
+      const accNums = myLogs.map(l => parseInt(String(l.accuracy || '0').replace('%', ''), 10)).filter(n => !isNaN(n) && n > 0);
+      if (accNums.length > 0) {
+        const avgAcc = Math.round(accNums.reduce((s, v) => s + v, 0) / accNums.length);
+        document.getElementById('lb-my-acc').textContent = `${avgAcc}%`;
+        if (accNums.length >= 2) {
+          const last = accNums[accNums.length - 1];
+          const prev = accNums[accNums.length - 2];
+          document.getElementById('lb-my-trend').textContent = last > prev ? `進步 +${last - prev}% 🚀` : (last === prev ? '保持穩定 ✨' : '繼續加油 💪');
+        } else {
+          document.getElementById('lb-my-trend').textContent = '嶄露頭角 🌟';
+        }
+      } else {
+        document.getElementById('lb-my-acc').textContent = '--%';
+        document.getElementById('lb-my-trend').textContent = '等待首戰 🧭';
+      }
+
+      const recentLogs = myLogs.slice(-5);
       const barsEl = document.getElementById('lb-recent-bars');
       if (recentLogs.length === 0) {
-        barsEl.innerHTML = `<div class="text-slate-400 italic">尚未有完成工作紙紀錄，快去點亮第一顆水晶吧！</div>`;
+        barsEl.innerHTML = `<div class="text-slate-400 italic">尚未有作答紀錄，完成第一張工作紙即可看到你的進步曲線！</div>`;
       } else {
-        barsEl.innerHTML = recentLogs.map((item, idx) => {
-          const pct = Math.min(100, Math.max(10, parseInt(String(item.accuracy || '100').replace('%', ''), 10) || 100));
+        barsEl.innerHTML = recentLogs.map((l, idx) => {
+          const pct = Math.min(100, Math.max(10, parseInt(String(l.accuracy || '100').replace('%', ''), 10) || 100));
           return `
             <div class="flex items-center gap-2">
-              <span class="w-16 text-slate-300 shrink-0">第 ${logs.length - recentLogs.length + idx + 1} 次</span>
-              <span class="w-28 truncate text-amber-200 shrink-0">${item.topic || item.mode}</span>
+              <span class="w-14 text-slate-300 shrink-0">第 ${myLogs.length - recentLogs.length + idx + 1} 次</span>
               <div class="flex-1 h-2.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 rounded-full" style="width: ${pct}%"></div>
               </div>
-              <span class="w-10 text-right font-black text-emerald-300">${pct}%</span>
+              <span class="w-10 text-right font-black text-amber-300">${pct}%</span>
+              <span class="hidden sm:inline text-[11px] text-slate-400 truncate max-w-[160px]">${l.topic || ''}</span>
             </div>
           `;
         }).join('');
       }
 
-      const classRosterMap = new Map();
-
-      if (Array.isArray(state.cloudLeaderboard)) {
-        state.cloudLeaderboard
-          .filter(row => String(row.class) === cls)
-          .forEach(row => {
-            const numStr = String(row.number).padStart(2, '0');
-            let rowEmoji = '';
-            try {
-              if (row.saveData) {
-                const parsed = typeof row.saveData === 'string' ? JSON.parse(row.saveData) : row.saveData;
-                rowEmoji = parsed.equippedEmoji || '';
-              }
-            } catch (e) {}
-            classRosterMap.set(numStr, {
-              number: numStr,
-              crystals: Number(row.totalCrystals || 0),
-              awakened: Number(row.awakenedCities || 0),
-              dollars: Number(row.dollars || 0),
-              equippedEmoji: rowEmoji
-            });
-          });
-        document.getElementById('lb-source-tag').textContent = '資料來源：Google Sheets 全班即時雲端總表 ☁️';
-      } else {
-        document.getElementById('lb-source-tag').textContent = '資料來源：本機裝置紀錄';
-      }
-
-      Object.values(state.db)
-        .filter(p => p.class === cls)
-        .forEach(p => {
-          let cSum = 0, aSum = 0;
-          CITIES_DATA.forEach(c => {
-            Object.values(p.cities[c.id].crystals).forEach(v => cSum += v);
-            if (p.cities[c.id].awakened) aSum++;
-          });
-          const existing = classRosterMap.get(p.number);
-          if (!existing || cSum >= existing.crystals) {
-            classRosterMap.set(p.number, {
-              number: p.number,
-              crystals: cSum,
-              awakened: aSum,
-              dollars: p.dollars || 0,
-              equippedEmoji: p.equippedEmoji || ''
-            });
-          }
-        });
-
-      const sortedList = Array.from(classRosterMap.values()).sort((a, b) => {
-        if (b.crystals !== a.crystals) return b.crystals - a.crystals;
-        if (b.awakened !== a.awakened) return b.awakened - a.awakened;
-        return b.dollars - a.dollars;
-      });
-
-      const myRankIdx = sortedList.findIndex(r => r.number === player.number);
-      const myRankNum = myRankIdx >= 0 ? myRankIdx + 1 : 1;
-      document.getElementById('lb-my-rank-badge').textContent = `班內排名：第 ${myRankNum} 名 / 共 ${sortedList.length} 人`;
+      document.getElementById('lb-source-tag').textContent = usingCloud
+        ? '✅ 已連線 Google Sheets 全班雲端排名'
+        : '📱 目前顯示本機裝置紀錄（按右上角同步雲端排名）';
 
       const tbody = document.getElementById('lb-tbody');
-      tbody.innerHTML = sortedList.map((row, idx) => {
-        const isMe = row.number === player.number;
-        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-        const badgeStr = row.equippedEmoji ? ` ${row.equippedEmoji}` : '';
+      if (sortedRoster.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400 font-bold">目前尚無同學紀錄，快成為第一位登榜的魔法師吧！</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sortedRoster.map((row, idx) => {
+        const isMe = row.number === myNum;
+        const medal = idx === 0 ? '🥇 1' : idx === 1 ? '🥈 2' : idx === 2 ? '🥉 3' : `#${idx + 1}`;
+        const badgeTitle = getRankBadgeTitle(row.crystals, row.awakened, idx);
+        const emojiSuffix = row.equippedEmoji ? ` <span class="text-base">${row.equippedEmoji}</span>` : '';
         return `
-          <tr class="${isMe ? 'bg-amber-100/90 font-black text-slate-950' : 'hover:bg-amber-50/40 text-slate-800'}">
-            <td class="py-2.5 px-3 font-black">${medal}</td>
-            <td class="py-2.5 px-3">${cls} 班 ${row.number} 號${badgeStr} ${isMe ? '<span class="ml-1 text-[10px] bg-indigo-600 text-white px-1.5 py-0.5 rounded">我</span>' : ''}</td>
-            <td class="py-2.5 px-3 text-xs font-bold text-indigo-900">${getRankBadgeTitle(row.crystals, row.awakened, idx)}</td>
-            <td class="py-2.5 px-3 font-black text-sky-700">💎 ${row.crystals} 顆</td>
-            <td class="py-2.5 px-3 font-bold text-emerald-700">👑 ${row.awakened} / 6</td>
+          <tr class="${isMe ? 'bg-amber-100/90 font-black' : 'hover:bg-amber-50/50'}">
+            <td class="py-2.5 px-3 font-black text-slate-900">${medal}</td>
+            <td class="py-2.5 px-3 font-bold text-indigo-950">${myClass} 班 ${row.number} 號${emojiSuffix} ${isMe ? '<span class="ml-1 text-[10px] bg-amber-500 text-slate-950 px-1.5 py-0.5 rounded">我</span>' : ''}</td>
+            <td class="py-2.5 px-3 text-xs font-bold text-slate-700">${badgeTitle}</td>
+            <td class="py-2.5 px-3 font-black text-sky-700">${row.crystals} 顆</td>
+            <td class="py-2.5 px-3 font-bold text-emerald-700">${row.awakened} / 6 城</td>
             <td class="py-2.5 px-3 font-bold text-amber-700">$${row.dollars}</td>
           </tr>
         `;
@@ -3880,10 +4050,409 @@
     }
 
     // ---------------------------------------------------------
-    // 9. 資料持久化與教師後台 (密碼: 257626)
+    // 9. 教師密碼鎖與全覽管理總控台 (All-in-One God View)
     // ---------------------------------------------------------
+    const TEACHER_SECRET_CODE = '257626';
+    let teacherPwInput = '';
+
+    function openTeacherModal() {
+      playSFX('click');
+      teacherPwInput = '';
+      document.getElementById('teacher-pw-disp').textContent = '______';
+      document.getElementById('teacher-pw-err').textContent = '';
+      document.getElementById('teacher-auth-modal').classList.remove('hidden');
+    }
+
+    function pressTeacherPw(digit) {
+      playSFX('click');
+      if (teacherPwInput.length >= 6) return;
+      teacherPwInput += digit;
+      document.getElementById('teacher-pw-disp').textContent = '*'.repeat(teacherPwInput.length).padEnd(6, '_');
+      document.getElementById('teacher-pw-err').textContent = '';
+    }
+
+    function clearTeacherPw() {
+      playSFX('click');
+      teacherPwInput = '';
+      document.getElementById('teacher-pw-disp').textContent = '______';
+      document.getElementById('teacher-pw-err').textContent = '';
+    }
+
+    function closeTeacherAuthModal() {
+      playSFX('click');
+      document.getElementById('teacher-auth-modal').classList.add('hidden');
+    }
+
+    async function submitTeacherPw() {
+      if (teacherPwInput !== TEACHER_SECRET_CODE) {
+        playSFX('wrong');
+        document.getElementById('teacher-pw-err').textContent = '❌ 密碼錯誤！請輸入正確的教師專用密碼。';
+        teacherPwInput = '';
+        document.getElementById('teacher-pw-disp').textContent = '______';
+        return;
+      }
+
+      playSFX('correct');
+      document.getElementById('teacher-auth-modal').classList.add('hidden');
+      switchTeacherTab('overview');
+      renderTeacherTable();
+      renderTeacherAllLogs();
+      renderTeacherHotspots();
+      document.getElementById('teacher-modal').classList.remove('hidden');
+
+      if (GOOGLE_SHEETS_WEBHOOK_URL) {
+        syncTeacherCloudRoster();
+      }
+    }
+
+    function switchTeacherTab(tab) {
+      playSFX('click');
+      ['overview', 'logs', 'hotspots'].forEach(t => {
+        const btn = document.getElementById(`ttab-${t}`);
+        const panel = document.getElementById(`tpanel-${t}`);
+        if (btn && panel) {
+          if (t === tab) {
+            btn.className = 'px-3.5 py-2 rounded-xl text-xs font-black bg-slate-900 text-amber-300';
+            panel.classList.remove('hidden');
+          } else {
+            btn.className = 'px-3.5 py-2 rounded-xl text-xs font-black bg-slate-100 text-slate-700 hover:bg-slate-200';
+            panel.classList.add('hidden');
+          }
+        }
+      });
+    }
+
+    async function syncTeacherCloudRoster() {
+      const btn = document.getElementById('teacher-sync-btn');
+      const statusEl = document.getElementById('teacher-sync-status');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步雲端總表中...'; }
+      if (statusEl) statusEl.textContent = '⏳ 正在向 Google Sheets 讀取全班最新資料...';
+
+      const board = await fetchCloudLeaderboardFromSheets();
+      if (Array.isArray(board)) {
+        if (statusEl) statusEl.textContent = `✅ 已成功從 Google Sheets 同步共 ${board.length} 位同學的最新紀錄！`;
+      } else {
+        if (statusEl) statusEl.textContent = '⚠️ 暫未能讀取雲端總表，目前顯示本機裝置所有學生紀錄。';
+      }
+      renderTeacherTable();
+      renderTeacherAllLogs();
+      renderTeacherHotspots();
+      if (btn) { btn.disabled = false; btn.textContent = '🔄 同步 Google Sheets'; }
+    }
+
+    async function testSheetsConnection() {
+      playSFX('click');
+      const statusEl = document.getElementById('teacher-sync-status');
+      if (statusEl) statusEl.textContent = '🔌 正在測試與 Google Apps Script 總表的連線...';
+      const board = await fetchCloudLeaderboardFromSheets();
+      if (Array.isArray(board)) {
+        playSFX('correct');
+        if (statusEl) statusEl.textContent = `✅ 連線成功！Google Sheets 總表正常運作中（目前雲端共有 ${board.length} 筆學生檔案）。`;
+      } else {
+        playSFX('wrong');
+        if (statusEl) statusEl.textContent = '⚠️ 連線測試未收到回應（請檢查網絡連線或 Google Apps Script 部署權限）。';
+      }
+    }
+
+    function setTeacherHotspotFilter(cls) {
+      playSFX('click');
+      state.teacherHotspotClass = cls;
+      ['ALL', '4A', '5A'].forEach(c => {
+        const btn = document.getElementById(`hs-filter-${c}`);
+        if (!btn) return;
+        btn.className = c === cls
+          ? 'px-2.5 py-1 rounded-lg text-xs font-black bg-rose-600 text-white'
+          : 'px-2.5 py-1 rounded-lg text-xs font-black bg-white text-rose-900 border border-rose-300';
+      });
+      renderTeacherHotspots();
+    }
+
+    function getMergedTeacherPlayers() {
+      const mergedMap = new Map();
+
+      Object.values(state.db).forEach(p => {
+        if (String(p.number).includes('教師')) return;
+        let totalC = 0, awakenedC = 0;
+        CITIES_DATA.forEach(c => {
+          Object.values(p.cities[c.id].crystals).forEach(v => totalC += v);
+          if (p.cities[c.id].awakened) awakenedC++;
+        });
+        const daily = ensureDailyStats(p);
+        const key = `${p.class}-${String(p.number).padStart(2, '0')}`;
+        mergedMap.set(key, {
+          key,
+          class: p.class,
+          number: String(p.number).padStart(2, '0'),
+          totalCrystals: totalC,
+          awakenedCities: awakenedC,
+          dollars: p.dollars || 0,
+          dailyCrystals: daily.totalCrystalsToday || 0,
+          logs: p.logs || [],
+          cities: p.cities,
+          ownedEmojis: p.ownedEmojis || [],
+          equippedEmoji: p.equippedEmoji || ''
+        });
+      });
+
+      if (Array.isArray(state.cloudLeaderboard)) {
+        state.cloudLeaderboard.forEach(row => {
+          const key = `${row.class}-${String(row.number).padStart(2, '0')}`;
+          const existing = mergedMap.get(key);
+          let parsedSave = null;
+          try {
+            if (row.saveData) parsedSave = typeof row.saveData === 'string' ? JSON.parse(row.saveData) : row.saveData;
+          } catch (e) {}
+
+          if (!existing) {
+            mergedMap.set(key, {
+              key,
+              class: row.class,
+              number: String(row.number).padStart(2, '0'),
+              totalCrystals: Number(row.totalCrystals || 0),
+              awakenedCities: Number(row.awakenedCities || 0),
+              dollars: Number(row.dollars || 0),
+              dailyCrystals: parsedSave && parsedSave.dailyStats && parsedSave.dailyStats.date === getTodayDateStr() ? (parsedSave.dailyStats.totalCrystalsToday || 0) : 0,
+              logs: parsedSave && Array.isArray(parsedSave.logs) ? parsedSave.logs : [],
+              cities: parsedSave && parsedSave.cities ? parsedSave.cities : null,
+              ownedEmojis: parsedSave && parsedSave.ownedEmojis ? parsedSave.ownedEmojis : [],
+              equippedEmoji: parsedSave && parsedSave.equippedEmoji ? parsedSave.equippedEmoji : ''
+            });
+          } else {
+            existing.totalCrystals = Math.max(existing.totalCrystals, Number(row.totalCrystals || 0));
+            existing.awakenedCities = Math.max(existing.awakenedCities, Number(row.awakenedCities || 0));
+            existing.dollars = Math.max(existing.dollars, Number(row.dollars || 0));
+            if (parsedSave && Array.isArray(parsedSave.logs) && parsedSave.logs.length > existing.logs.length) {
+              existing.logs = parsedSave.logs;
+            }
+          }
+        });
+      }
+
+      return Array.from(mergedMap.values()).sort((a, b) => a.key.localeCompare(b.key));
+    }
+
+    function renderTeacherHotspots() {
+      const listEl = document.getElementById('teacher-hotspot-list');
+      if (!listEl) return;
+
+      const filterCls = state.teacherHotspotClass || 'ALL';
+      const players = getMergedTeacherPlayers();
+      const freqMap = {};
+
+      players.forEach(p => {
+        if (filterCls !== 'ALL' && p.class !== filterCls) return;
+        (p.logs || []).forEach(log => {
+          if (!log.weaknesses || log.weaknesses === '表現優異，全數掌握' || log.weaknesses === '-') return;
+          const items = String(log.weaknesses).split('、').map(s => s.trim()).filter(Boolean);
+          items.forEach(concept => {
+            if (!freqMap[concept]) freqMap[concept] = { count: 0, students: new Set() };
+            freqMap[concept].count += 1;
+            freqMap[concept].students.add(`${p.class}-${String(p.number).padStart(2, '0')}`);
+          });
+        });
+      });
+
+      const sorted = Object.entries(freqMap).sort((a, b) => b[1].count - a[1].count);
+      if (sorted.length === 0) {
+        listEl.innerHTML = `<div class="col-span-3 text-center py-3 text-slate-500 font-bold">目前該篩選範圍內暫無高頻錯題紀錄。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = sorted.slice(0, 9).map(([concept, info], idx) => {
+        const medal = idx === 0 ? '🔥 最高頻 #1' : idx === 1 ? '⚠️ 高頻 #2' : idx === 2 ? '📌 高頻 #3' : `#${idx + 1}`;
+        return `
+          <div class="bg-white rounded-xl p-3 border border-rose-300 shadow-xs flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full">${medal}</span>
+              <span class="text-[11px] font-black text-rose-700">累計失分 ${info.count} 次</span>
+            </div>
+            <div class="font-black text-slate-900 text-xs sm:text-sm my-1">${concept}</div>
+            <div class="text-[11px] text-slate-600">涉及學生數：<strong>${info.students.size} 人</strong></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTeacherTable() {
+      const tbody = document.getElementById('teacher-tbody');
+      const players = getMergedTeacherPlayers();
+      if (players.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 font-bold">暫無學生紀錄，學生登入並完成練習後將自動顯示於此。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = players.map(p => {
+        const emojiBadge = p.equippedEmoji ? ` ${p.equippedEmoji}` : '';
+        return `
+          <tr class="hover:bg-amber-50">
+            <td class="py-3 px-3 font-black text-indigo-950">${p.class} 班 ${p.number} 號${emojiBadge}</td>
+            <td class="py-3 px-3 font-bold text-sky-700">${p.totalCrystals} 顆</td>
+            <td class="py-3 px-3 font-bold text-emerald-700">${p.awakenedCities} / 6 城</td>
+            <td class="py-3 px-3 font-bold text-amber-700">$${p.dollars}</td>
+            <td class="py-3 px-3 font-bold">${p.dailyCrystals > 0 ? `✅ 已領 ${p.dailyCrystals} 顆` : '未領取'}</td>
+            <td class="py-3 px-3 text-slate-600">${p.logs.length} 次</td>
+            <td class="py-3 px-3">
+              <button type="button" onclick="inspectTeacherStudent('${p.key}')" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black px-2.5 py-1 rounded-lg">
+                👁️ 查看全部
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function inspectTeacherStudent(key) {
+      playSFX('click');
+      const players = getMergedTeacherPlayers();
+      const p = players.find(item => item.key === key);
+      if (!p) return;
+
+      const box = document.getElementById('teacher-student-inspector');
+      const titleEl = document.getElementById('inspector-title');
+      const bodyEl = document.getElementById('inspector-body');
+
+      titleEl.textContent = `👁️ ${p.class} 班 ${p.number} 號 ${p.equippedEmoji || ''} — 完整城池印章與作答紀錄`;
+
+      let citiesHtml = '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">';
+      CITIES_DATA.forEach(c => {
+        const cProg = p.cities ? p.cities[c.id] : null;
+        const awakened = cProg && cProg.awakened;
+        const sealsText = ENERGIES.map(e => `${e.icon}${cProg ? (cProg.crystals[e.id] || 0) : 0}/3`).join(' ');
+        citiesHtml += `
+          <div class="bg-white p-2.5 rounded-xl border ${awakened ? 'border-emerald-400' : 'border-slate-200'}">
+            <div class="font-black text-slate-900 flex justify-between">
+              <span>${c.name}</span>
+              <span>${awakened ? '👑 已覺醒' : '修煉中'}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-1">${sealsText}</div>
+          </div>
+        `;
+      });
+      citiesHtml += '</div>';
+
+      const logsHtml = p.logs.length === 0
+        ? '<div class="text-slate-500 italic">該學生暫無作答紀錄。</div>'
+        : `<div class="max-h-48 overflow-y-auto bg-white rounded-xl border border-slate-200 divide-y divide-slate-100">
+            ${p.logs.slice().reverse().map(l => `
+              <div class="p-2 flex flex-wrap justify-between gap-2 text-[11px]">
+                <span class="font-bold text-slate-500">${l.timestamp || ''}</span>
+                <span class="font-black text-indigo-900">${l.city || ''} (${l.energy || ''}) - ${l.mode || ''}</span>
+                <span class="text-slate-700">${l.topic || ''}</span>
+                <span class="font-black text-sky-700">+${l.crystalsEarned || 0}💎 / $${l.dollarsEarned || 0}</span>
+                <span class="font-bold text-emerald-700">準確率:${l.accuracy || '-'}</span>
+              </div>
+            `).join('')}
+          </div>`;
+
+      bodyEl.innerHTML = `
+        <div class="font-bold text-slate-800">已擁有 Emoji 徽章：${p.ownedEmojis.length > 0 ? p.ownedEmojis.join(' ') : '無'}</div>
+        ${citiesHtml}
+        <div class="font-black text-slate-900 pt-1">📜 個人完整作答歷史（共 ${p.logs.length} 筆）：</div>
+        ${logsHtml}
+      `;
+      box.classList.remove('hidden');
+    }
+
+    function renderTeacherAllLogs() {
+      const tbody = document.getElementById('teacher-all-logs-tbody');
+      if (!tbody) return;
+      const players = getMergedTeacherPlayers();
+      const allLogs = [];
+
+      players.forEach(p => {
+        (p.logs || []).forEach(l => {
+          allLogs.push({
+            ...l,
+            studentLabel: `${p.class} 班 ${p.number} 號`
+          });
+        });
+      });
+
+      if (Array.isArray(state.cloudLogs)) {
+        state.cloudLogs.forEach(cl => {
+          allLogs.push({
+            ...cl,
+            studentLabel: `${cl.class || ''} 班 ${String(cl.number || '').padStart(2, '0')} 號`
+          });
+        });
+      }
+
+      if (allLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400 font-bold">暫無作答明細紀錄。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allLogs.slice().reverse().map(l => `
+        <tr class="hover:bg-amber-50">
+          <td class="py-2 px-3 text-slate-500 whitespace-nowrap">${l.timestamp || '-'}</td>
+          <td class="py-2 px-3 font-black text-indigo-950 whitespace-nowrap">${l.studentLabel}</td>
+          <td class="py-2 px-3 font-bold">${l.city || '-'} / ${l.energy || '-'}</td>
+          <td class="py-2 px-3 font-bold text-sky-800">${l.mode || '-'}</td>
+          <td class="py-2 px-3 text-slate-700">${l.topic || '-'}</td>
+          <td class="py-2 px-3 font-black text-sky-700">+${l.crystalsEarned || 0}</td>
+          <td class="py-2 px-3 font-black text-amber-700">$${l.dollarsEarned || 0}</td>
+          <td class="py-2 px-3 font-bold text-emerald-700">${l.accuracy || '-'}</td>
+          <td class="py-2 px-3 text-rose-700">${l.weaknesses || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function exportAllRecordsCSV() {
+      playSFX('click');
+      const players = getMergedTeacherPlayers();
+      let csv = '\uFEFF班別,學號,累積水晶,覺醒城市數,Maths Dollars,今日已領水晶,作答次數,已購Emoji\n';
+      players.forEach(p => {
+        csv += `${p.class},${p.number},${p.totalCrystals},${p.awakenedCities},${p.dollars},${p.dailyCrystals},${p.logs.length},"${(p.ownedEmojis || []).join(' ')}"\n`;
+      });
+      csv += '\n時間,班別,學號,城市,能量,工作紙模式,課題,獲得水晶,獲得金幣,準確率,難點診斷\n';
+      players.forEach(p => {
+        (p.logs || []).forEach(l => {
+          csv += `"${l.timestamp || ''}",${p.class},${p.number},"${l.city || ''}","${l.energy || ''}","${l.mode || ''}","${l.topic || ''}",${l.crystalsEarned || 0},${l.dollarsEarned || 0},"${l.accuracy || ''}","${l.weaknesses || ''}"\n`;
+        });
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `數學魔法遊中國_全班總紀錄_${getTodayDateStr()}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function closeTeacherModal() {
+      playSFX('click');
+      document.getElementById('teacher-modal').classList.add('hidden');
+    }
+
+    function demoAlmostAwaken() {
+      const targetKey = state.userKey || '4A-01';
+      const p = getPlayer(targetKey);
+      ENERGIES.forEach((e, idx) => { p.cities.hk.crystals[e.id] = idx < 5 ? 3 : 2; });
+      p.cities.hk.awakened = false;
+      p.dailyStats = { date: getTodayDateStr(), starCrystalsEarned: 0, superCrystalsEarned: 0, totalCrystalsToday: 0, extraDollarsEarned: 0 };
+      p.lastSuperCrystalDate = '';
+      p.dollars += 200;
+      saveLocalDB();
+      renderTeacherTable();
+      if (state.userKey) renderGameWorld();
+      document.getElementById('teacher-sync-status').textContent = `✨ 已為 ${targetKey} 設定「香港站 5 印章點亮 + 第 6 印章 2 顆水晶 + $200 測試幣」！`;
+    }
+
+    function resetGameStorage() {
+      localStorage.removeItem('magic_china_rpg_v3');
+      localStorage.removeItem(HISTORY_STORAGE_KEY);
+      state.db = {};
+      generatedHistory.clear();
+      renderTeacherTable();
+      renderTeacherAllLogs();
+      renderTeacherHotspots();
+      document.getElementById('teacher-sync-status').textContent = '🗑️ 已清除本機所有測試紀錄！';
+    }
+
     function getPlayer(key) {
-      if (!key) return null;
       if (!state.db[key]) {
         const [cls, num] = key.split('-');
         const cities = {};
@@ -3896,7 +4465,7 @@
           dollars: 0,
           cities,
           strandCounts: { number: 0, measure: 0, shape: 0, data: 0 },
-          dailyStats: { date: getTodayDateStr(), starCrystalsEarned: 0, extraDollarsEarned: 0 },
+          dailyStats: { date: getTodayDateStr(), starCrystalsEarned: 0, superCrystalsEarned: 0, totalCrystalsToday: 0, extraDollarsEarned: 0 },
           lastSuperCrystalDate: '',
           streak: { count: 0, lastCrystalDate: '' },
           ownedEmojis: [],
@@ -3905,19 +4474,6 @@
         };
         saveLocalDB();
       }
-      if (!state.db[key].strandCounts) {
-        state.db[key].strandCounts = { number: 0, measure: 0, shape: 0, data: 0 };
-      }
-      if (typeof state.db[key].lastSuperCrystalDate !== 'string') {
-        state.db[key].lastSuperCrystalDate = '';
-      }
-      if (!Array.isArray(state.db[key].ownedEmojis)) {
-        state.db[key].ownedEmojis = [];
-      }
-      if (typeof state.db[key].equippedEmoji !== 'string') {
-        state.db[key].equippedEmoji = '';
-      }
-      ensureDailyStats(state.db[key]);
       return state.db[key];
     }
 
@@ -3925,237 +4481,56 @@
       localStorage.setItem('magic_china_rpg_v3', JSON.stringify(state.db));
     }
 
-    let teacherPwInput = '';
+    // ---------------------------------------------------------
+    // 10. 魔法手寫草稿紙 Canvas
+    // ---------------------------------------------------------
+    let scratchOpen = false, isDrawing = false;
+    const canvas = document.getElementById('scratch-canvas');
+    const ctx = canvas.getContext('2d');
 
-    function openTeacherModal() {
+    function toggleScratchpad() {
       playSFX('click');
-      teacherPwInput = '';
-      updateTeacherPwDisplay();
-      document.getElementById('teacher-pw-err').textContent = '';
-      document.getElementById('teacher-auth-modal').classList.remove('hidden');
-    }
-
-    function closeTeacherAuthModal() {
-      playSFX('click');
-      teacherPwInput = '';
-      document.getElementById('teacher-auth-modal').classList.add('hidden');
-    }
-
-    function pressTeacherPw(digit) {
-      playSFX('click');
-      if (teacherPwInput.length >= 6) return;
-      teacherPwInput += digit;
-      updateTeacherPwDisplay();
-      document.getElementById('teacher-pw-err').textContent = '';
-      if (teacherPwInput.length === 6) {
-        submitTeacherPw();
-      }
-    }
-
-    function clearTeacherPw() {
-      playSFX('click');
-      teacherPwInput = '';
-      updateTeacherPwDisplay();
-      document.getElementById('teacher-pw-err').textContent = '';
-    }
-
-    function updateTeacherPwDisplay() {
-      const disp = document.getElementById('teacher-pw-disp');
-      if (!disp) return;
-      const masked = '●'.repeat(teacherPwInput.length).padEnd(6, '_');
-      disp.textContent = masked;
-    }
-
-    function submitTeacherPw() {
-      if (teacherPwInput === '257626') {
-        playSFX('correct');
-        document.getElementById('teacher-auth-modal').classList.add('hidden');
-        teacherPwInput = '';
-        renderTeacherTable();
-        document.getElementById('teacher-modal').classList.remove('hidden');
-        if (GOOGLE_SHEETS_WEBHOOK_URL) {
-          syncTeacherCloudRoster();
-        }
+      scratchOpen = !scratchOpen;
+      const mainCol = document.getElementById('ws-main-col');
+      const scratchCol = document.getElementById('ws-scratch-col');
+      if (scratchOpen) {
+        mainCol.className = 'col-span-12 lg:col-span-7 flex flex-col justify-between space-y-4';
+        scratchCol.classList.remove('hidden');
+        setTimeout(resizeCanvas, 30);
       } else {
-        playSFX('wrong');
-        document.getElementById('teacher-pw-err').textContent = '❌ 密碼錯誤！請重新輸入 6 位教師密碼。';
-        teacherPwInput = '';
-        updateTeacherPwDisplay();
+        mainCol.className = 'col-span-12 lg:col-span-12 flex flex-col justify-between space-y-4';
+        scratchCol.classList.add('hidden');
       }
     }
 
-    function closeTeacherModal() {
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = rect.width;
+      canvas.height = Math.max(220, rect.height);
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#1E3A8A';
+    }
+
+    function clearScratchpad() {
       playSFX('click');
-      document.getElementById('teacher-modal').classList.add('hidden');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    async function syncTeacherCloudRoster() {
-      const btn = document.getElementById('teacher-sync-btn');
-      const statusEl = document.getElementById('teacher-sync-status');
-      if (btn) btn.textContent = '⏳ 正在從 Google Sheets 讀取...';
-      if (statusEl) statusEl.textContent = '正在連線至 Google Sheets 同步全班最新進度...';
-
-      const board = await fetchCloudLeaderboardFromSheets();
-      if (btn) btn.textContent = '🔄 同步全班 Google Sheets 總表';
-
-      if (Array.isArray(board)) {
-        if (statusEl) statusEl.textContent = `✅ 已成功同步 Google Sheets 總表（共 ${board.length} 位學生紀錄，更新時間：${new Date().toLocaleTimeString('zh-HK')}）`;
-      } else {
-        if (statusEl) statusEl.textContent = '⚠️ 未設定雲端網址或暫時離線，目前顯示本機裝置學生紀錄';
-      }
-      renderTeacherTable();
+    function getPos(e) {
+      const r = canvas.getBoundingClientRect();
+      const t = e.touches ? e.touches[0] : e;
+      return { x: t.clientX - r.left, y: t.clientY - r.top };
     }
 
-    function setTeacherHotspotFilter(clsFilter) {
-      playSFX('click');
-      state.teacherHotspotClass = clsFilter;
-      ['ALL', '4A', '5A'].forEach(f => {
-        const btn = document.getElementById(`hs-filter-${f}`);
-        if (!btn) return;
-        if (f === clsFilter) {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-black bg-rose-600 text-white';
-        } else {
-          btn.className = 'px-2.5 py-1 rounded-lg text-xs font-black bg-white text-rose-900 border border-rose-300';
-        }
-      });
-      renderTeacherHotspots();
-    }
+    canvas.addEventListener('mousedown', e => { isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener('mousemove', e => { if (!isDrawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener('mouseup', () => { isDrawing = false; });
 
-    function renderTeacherHotspots() {
-      const container = document.getElementById('teacher-hotspot-list');
-      if (!container) return;
-
-      const filterCls = state.teacherHotspotClass;
-      const allLogs = [];
-
-      Object.values(state.db).forEach(p => {
-        if (filterCls === 'ALL' || p.class === filterCls) {
-          (p.logs || []).forEach(l => allLogs.push({ ...l, class: p.class }));
-        }
-      });
-
-      if (Array.isArray(state.cloudLogs)) {
-        state.cloudLogs.forEach(l => {
-          if (filterCls === 'ALL' || String(l.class) === filterCls) {
-            allLogs.push(l);
-          }
-        });
-      }
-
-      const counts = {};
-      allLogs.forEach(log => {
-        const wStr = String(log.weaknesses || '').trim();
-        if (!wStr || wStr === '無' || wStr.includes('表現優秀')) return;
-        wStr.split(/[；;、]/).forEach(part => {
-          const clean = part.trim();
-          if (clean) counts[clean] = (counts[clean] || 0) + 1;
-        });
-      });
-
-      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
-      if (sorted.length === 0) {
-        container.innerHTML = `<div class="col-span-full bg-white/80 rounded-xl p-3 text-slate-600 font-bold text-center border border-rose-200">目前暫無累積錯題失分紀錄（學生答題表現非常穩健！✨）</div>`;
-        return;
-      }
-
-      container.innerHTML = sorted.map(([concept, cnt], idx) => `
-        <div class="bg-white rounded-xl p-3 border border-rose-300 shadow-xs flex items-start justify-between gap-2">
-          <div>
-            <span class="inline-block text-[10px] font-black bg-rose-600 text-white px-2 py-0.5 rounded-full mb-1">TOP ${idx + 1} 高頻錯題</span>
-            <div class="font-black text-slate-900 leading-snug">${concept}</div>
-          </div>
-          <div class="text-right shrink-0">
-            <div class="text-lg font-black text-rose-700">${cnt} 次</div>
-            <div class="text-[10px] text-slate-500 font-bold">失分紀錄</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderTeacherTable() {
-      renderTeacherHotspots();
-      const tbody = document.getElementById('teacher-tbody');
-      const mergedMap = new Map();
-
-      if (Array.isArray(state.cloudLeaderboard)) {
-        state.cloudLeaderboard.forEach(row => {
-          const cls = String(row.class || '');
-          const num = String(row.number || '').padStart(2, '0');
-          if (!cls || !num) return;
-          mergedMap.set(`${cls}-${num}`, {
-            class: cls,
-            number: num,
-            crystals: Number(row.totalCrystals || 0),
-            awakened: Number(row.awakenedCities || 0),
-            dollars: Number(row.dollars || 0),
-            sessions: '雲端同步'
-          });
-        });
-      }
-
-      Object.values(state.db).forEach(p => {
-        let crystals = 0, awakened = 0;
-        CITIES_DATA.forEach(c => {
-          Object.values(p.cities[c.id].crystals).forEach(v => crystals += v);
-          if (p.cities[c.id].awakened) awakened++;
-        });
-        const key = `${p.class}-${p.number}`;
-        const existing = mergedMap.get(key);
-        if (!existing || crystals >= existing.crystals) {
-          mergedMap.set(key, {
-            class: p.class,
-            number: p.number,
-            crystals,
-            awakened,
-            dollars: p.dollars || 0,
-            sessions: `${(p.logs || []).length} 次`
-          });
-        }
-      });
-
-      const players = Array.from(mergedMap.values()).sort((a, b) => `${a.class}-${a.number}`.localeCompare(`${b.class}-${b.number}`));
-
-      if (players.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400 font-bold">尚無學生登入紀錄</td></tr>';
-        return;
-      }
-
-      tbody.innerHTML = players.map(p => `
-        <tr class="hover:bg-amber-50/50">
-          <td class="py-3 px-4 font-black text-slate-900">${p.class} 班 ${p.number} 號</td>
-          <td class="py-3 px-4 font-bold text-indigo-700">${p.class === '4A' ? '小四' : '小五'}</td>
-          <td class="py-3 px-4 font-black text-sky-700">💎 ${p.crystals} 顆</td>
-          <td class="py-3 px-4 font-bold text-emerald-700">👑 ${p.awakened} / 6</td>
-          <td class="py-3 px-4 font-bold text-amber-700">$${p.dollars}</td>
-          <td class="py-3 px-4 font-bold text-slate-600">${p.sessions}</td>
-        </tr>
-      `).join('');
-    }
-
-    function demoAlmostAwaken() {
-      const targetKey = state.userKey || '4A-01';
-      const p = getPlayer(targetKey);
-      p.cities.hk.crystals = { courage: 3, growth: 3, wisdom: 3, breakthrough: 3, persist: 3, shine: 2 };
-      saveLocalDB();
-      renderTeacherTable();
-      if (state.userKey) {
-        state.activeCityId = 'hk';
-        renderGameWorld();
-      }
-      alert(`已為 ${targetKey} 設定香港站 5 個滿水晶印章 + 星耀 2 顆水晶，再完成 1 次香港站挑戰即可觸發「城市覺醒」與解鎖成都站！`);
-    }
-
-    function resetGameStorage() {
-      if (confirm('確定要清除所有學生本地紀錄嗎？')) {
-        localStorage.removeItem('magic_china_rpg_v3');
-        state.db = {};
-        renderTeacherTable();
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      setupScratchpadEvents();
-    });
+    canvas.addEventListener('touchstart', e => { e.preventDefault(); isDrawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: false });
+    canvas.addEventListener('touchmove', e => { e.preventDefault(); if (!isDrawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: false });
+    window.addEventListener('touchend', () => { isDrawing = false; });
   </script>
 </body>
 </html>
